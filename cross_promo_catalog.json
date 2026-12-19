@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20",
+  "remote": {
+    "url": "https://cswpd.github.io/cross_promo_catalog.json",
+    "timeoutMs": 2500,
+    "cacheTtlMinutes": 360
+  },
+  "placements": {
+    "settings": [
+      "roguearcher",
+      "soullog",
+      "zombiesquad",
+      "savingmoneyplus",
+      "locknote",
+      "mintswipe",
+      "savingmoney",
+      "clearsector",
+      "duowarden",
+      "vocachime",
+      "snowbastion",
+      "mythrilsword"
+    ],
+    "home": [
+      "roguearcher",
+      "zombiesquad",
+      "soullog",
+      "locknote",
+      "mintswipe",
+      "savingmoneyplus"
+    ],
+    "exit": [
+      "zombiesquad",
+      "roguearcher",
+      "soullog",
+      "savingmoneyplus",
+      "locknote",
+      "mintswipe",
+      "duowarden",
+      "clearsector"
+    ],
+    "gameover": [
+      "roguearcher",
+      "soullog",
+      "zombiesquad",
+      "clearsector",
+      "duowarden",
+      "snowbastion",
+      "mythrilsword"
+    ]
+  },
+  "apps": [
+    {
+      "id": "zombiesquad",
+      "name": {
+        "ko": "좀비특공대",
+        "en": "Zombie Squad"
+      },
+      "tagline": {
+        "ko": "무한 좀비 서바이벌 · 10종 무기 진화",
+        "en": "Endless zombie survival · 10 weapon evolutions"
+      },
+      "category": "game",
+      "status": "live",
+      "badge": {
+        "ko": "신작",
+        "en": "New"
+      },
+      "iosUrl": "https://apps.apple.com/app/id6847444009",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#7C3AED",
+      "priority": 100
+    },
+    {
+      "id": "roguearcher",
+      "name": {
+        "ko": "로그아처",
+        "en": "Rogue Archer"
+      },
+      "tagline": {
+        "ko": "원터치 무빙샷 로그라이크 아처 RPG",
+        "en": "One-touch roguelike archer RPG"
+      },
+      "category": "game",
+      "status": "live",
+      "badge": null,
+      "iosUrl": "https://apps.apple.com/app/id6839607430",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#22C55E",
+      "priority": 95
+    },
+    {
+      "id": "soullog",
+      "name": {
+        "ko": "소울로그",
+        "en": "SoulLog"
+      },
+      "tagline": {
+        "ko": "탄막 액션 로그라이크 RPG",
+        "en": "Bullet-hell roguelike action RPG"
+      },
+      "category": "game",
+      "status": "live",
+      "badge": null,
+      "iosUrl": "https://apps.apple.com/app/id6842487609",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#3B82F6",
+      "priority": 90
+    },
+    {
+      "id": "savingmoneyplus",
+      "name": {
+        "ko": "무소비가계부+",
+        "en": "SavingMoney+"
+      },
+      "tagline": {
+        "ko": "무지출 캘린더·예산 관리 가계부",
+        "en": "No-spend calendar & budget tracker"
+      },
+      "category": "finance",
+      "status": "live",
+      "badge": {
+        "ko": "신규",
+        "en": "New"
+      },
+      "iosUrl": "https://apps.apple.com/app/id6841354800",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#10B981",
+      "priority": 85
+    },
+    {
+      "id": "locknote",
+      "name": {
+        "ko": "락노트",
+        "en": "LockNote"
+      },
+      "tagline": {
+        "ko": "AES-256 암호화 메모·할 일",
+        "en": "AES-256 encrypted notes & to-dos"
+      },
+      "category": "productivity",
+      "status": "live",
+      "badge": {
+        "ko": "신규",
+        "en": "New"
+      },
+      "iosUrl": "https://apps.apple.com/app/id6847136381",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#F59E0B",
+      "priority": 80
+    },
+    {
+      "id": "mintswipe",
+      "name": {
+        "ko": "MintSwipe",
+        "en": "MintSwipe"
+      },
+      "tagline": {
+        "ko": "스와이프로 사진 정리·용량 확보",
+        "en": "Swipe to clear photos & free up space"
+      },
+      "category": "utility",
+      "status": "live",
+      "badge": null,
+      "iosUrl": "https://apps.apple.com/app/id6840821284",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#14B8A6",
+      "priority": 80
+    },
+    {
+      "id": "savingmoney",
+      "name": {
+        "ko": "무소비가계부 (광고제거)",
+        "en": "Saving Money (No Ads)"
+      },
+      "tagline": {
+        "ko": "광고 없는 한 달 예산 가계부",
+        "en": "Ad-free monthly budget book"
+      },
+      "category": "finance",
+      "status": "live",
+      "badge": {
+        "ko": "광고 없음",
+        "en": "No ads"
+      },
+      "iosUrl": "https://apps.apple.com/app/id1670071216",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#34D399",
+      "priority": 70
+    },
+    {
+      "id": "clearsector",
+      "name": {
+        "ko": "클리어 섹터",
+        "en": "ClearSector"
+      },
+      "tagline": {
+        "ko": "도면에 경로를 긋는 전술 돌입 시뮬레이션",
+        "en": "Tactical blueprint breach simulator"
+      },
+      "category": "strategy",
+      "status": "upcoming",
+      "badge": {
+        "ko": "곧 출시",
+        "en": "Coming soon"
+      },
+      "iosUrl": null,
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#0EA5E9",
+      "priority": 60
+    },
+    {
+      "id": "duowarden",
+      "name": {
+        "ko": "듀오 워든",
+        "en": "DuoWarden"
+      },
+      "tagline": {
+        "ko": "둘이 지키는 룬 성벽 협동 타워 디펜스",
+        "en": "Co-op tower defense on twin rune lanes"
+      },
+      "category": "strategy",
+      "status": "upcoming",
+      "badge": {
+        "ko": "곧 출시",
+        "en": "Coming soon"
+      },
+      "iosUrl": null,
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#F97316",
+      "priority": 60
+    },
+    {
+      "id": "vocachime",
+      "name": {
+        "ko": "보카차임",
+        "en": "VocaChime"
+      },
+      "tagline": {
+        "ko": "자동 음성 다회독 단어 암기",
+        "en": "Hands-free echo vocabulary flashcards"
+      },
+      "category": "education",
+      "status": "upcoming",
+      "badge": {
+        "ko": "곧 출시",
+        "en": "Coming soon"
+      },
+      "iosUrl": null,
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#8B5CF6",
+      "priority": 60
+    },
+    {
+      "id": "snowbastion",
+      "name": {
+        "ko": "스노우 배스천",
+        "en": "SnowBastion"
+      },
+      "tagline": {
+        "ko": "용광로를 지키는 설원 영지 생존 전략",
+        "en": "Frozen estate survival strategy"
+      },
+      "category": "strategy",
+      "status": "upcoming",
+      "badge": {
+        "ko": "곧 출시",
+        "en": "Coming soon"
+      },
+      "iosUrl": null,
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#38BDF8",
+      "priority": 60
+    },
+    {
+      "id": "mythrilsword",
+      "name": {
+        "ko": "미스릴 소드",
+        "en": "MythrilSword"
+      },
+      "tagline": {
+        "ko": "거대 검 진화 방치형 성장 RPG",
+        "en": "Colossal sword evolution idle RPG"
+      },
+      "category": "rpg",
+      "status": "upcoming",
+      "badge": {
+        "ko": "곧 출시",
+        "en": "Coming soon"
+      },
+      "iosUrl": null,
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#EAB308",
+      "priority": 60
+    }
+  ]
+}

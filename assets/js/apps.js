@@ -1,0 +1,528 @@
+/*
+ * ChoiBrad Apps — 앱 카탈로그 데이터
+ * 새 앱을 추가할 때는 아래 배열에 객체 하나를 추가하면 카드·필터·상세 모달이 자동으로 반영됩니다.
+ *  - status: 'live' (App Store 출시) | 'soon' (출시 예정)
+ *  - cat:    'game' (게임·전략) | 'arcade' (퍼즐·아케이드) | 'util' (유틸리티·생산성)
+ *  - store:  출시 앱은 국가별 App Store URL, 출시 예정 앱은 빈 문자열("")로 두면 "출시 준비 중"으로 표시됩니다.
+ *  - feature: 피처 그래픽이 없으면 null (아이콘 + 그라데이션 커버로 표시)
+ */
+window.CB_APPS = [
+  /* ───────────────────────── App Store 출시 ───────────────────────── */
+  {
+    id: 'zombie',
+    status: 'live',
+    cat: 'game',
+    name: { ko: '좀비특공대', en: 'Zombie Commando' },
+    sub: { ko: 'Zombie Commando', en: '좀비특공대' },
+    tagline: {
+      ko: '끝없이 몰려오는 좀비를 10종 무기 진화와 5명의 영웅으로 막아내는 2D 탑뷰 서바이벌',
+      en: 'Hold the line against endless zombie hordes with 10 evolving weapons and 5 heroes'
+    },
+    genre: { ko: '액션 · 서바이벌', en: 'Action · Survival' },
+    accent: '#FF5A3C',
+    accent2: '#FFB020',
+    icon: 'assets/icons/zombie.png',
+    feature: null,
+    shots: ['assets/screens/zombie-1.jpg', 'assets/screens/zombie-2.jpg', 'assets/screens/zombie-3.jpg'],
+    desc: {
+      ko: '좀비특공대는 2D 탑뷰 무한 서바이벌 & 디펜스 게임입니다. 4개 챕터와 무한 모드에서 무기를 진화시키고, 영웅의 궁극기로 방어 신호기를 지켜내세요. 콤보와 피버 모드로 연속 처치할수록 공격력과 치명타, 이동 속도가 치솟습니다.',
+      en: 'Zombie Commando is a 2D top-down endless survival and defense game. Fight through 4 chapters and an endless mode, evolve your weapons, and hold the beacon with each hero’s ultimate. Chain kills into combo and fever mode to boost attack, crit chance and movement speed.'
+    },
+    bullets: {
+      ko: [
+        '4개 챕터 캠페인 + 무한 모드',
+        '10종 무기 · 10종 진화 (무기 Lv.5 + 패시브 1:1)',
+        '레온·마야·볼트·람보·노바 — 5명의 영웅, 각자 고유 궁극기',
+        '방어 신호기 7초 방어 성공 시 보석·골드·포탑·보급 상자 획득',
+        '6슬롯 장비 · 가챠 · 3:1 일괄 합성, 에픽 등급 보장',
+        '콤보·피버 모드, 일일 순찰·미션, 7일 출석 보상'
+      ],
+      en: [
+        '4-chapter campaign plus Endless mode',
+        '10 weapons with 10 evolutions (weapon Lv.5 + passive 1:1)',
+        '5 heroes — Leon, Maya, Volt, Rambo, Nova — each with a unique ultimate',
+        'Defend the beacon for 7 seconds to earn gems, gold, turrets and supply crates',
+        '6-slot gear, gacha and 3:1 batch fusion with epic guarantee',
+        'Combo & Fever mode, daily patrols and missions, 7-day login rewards'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id6847444009',
+      en: 'https://apps.apple.com/us/app/id6847444009'
+    },
+    badge: null
+  },
+  {
+    id: 'roguearcher',
+    status: 'live',
+    cat: 'game',
+    name: { ko: '로그아처', en: 'Rogue Archer' },
+    sub: { ko: '원터치 로그라이크 아처 RPG', en: '원터치 로그라이크 아처 RPG' },
+    tagline: {
+      ko: '드래그로 이동, 손을 떼면 자동 사격 — 원터치 무빙샷 로그라이크 아처 RPG',
+      en: 'Drag to move, release to auto-fire — a one-touch move-and-shoot roguelike archer RPG'
+    },
+    genre: { ko: '액션 · 로그라이크 RPG', en: 'Action · Roguelike RPG' },
+    accent: '#8BD450',
+    accent2: '#FACC15',
+    icon: 'assets/icons/roguearcher.png',
+    feature: null,
+    shots: ['assets/screens/roguearcher-1.jpg', 'assets/screens/roguearcher-2.jpg', 'assets/screens/roguearcher-3.jpg', 'assets/screens/roguearcher-4.jpg'],
+    desc: {
+      ko: '로그아처는 원터치 무빙샷 로그라이크 액션 RPG입니다. 화면을 드래그하면 이동하고, 손을 떼면 가장 가까운 적을 자동으로 조준·사격합니다. 5개 테마의 100개 스테이지와 끝없이 강해지는 무한의 탑이 언제든 새로운 도전을 기다립니다.',
+      en: 'Rogue Archer is a one-touch move-and-shoot roguelike action RPG. Drag to move; release and your archer automatically aims and fires at the nearest enemy. Five themed chapters, 100 stages and an endlessly scaling Tower of Infinity are always ready for another run.'
+    },
+    bullets: {
+      ko: [
+        '5개 챕터 × 20스테이지 = 100스테이지 + 무한의 탑',
+        '25종 일반 몬스터와 엘리트 변종, 10종 보스의 10가지 공격 패턴',
+        '31가지 스킬(일반·희귀·전설)과 중첩 강화',
+        '14종 장비(무기·갑옷·반지·정령) 강화·합성·판매',
+        '4명의 영웅과 고유 패시브, 천사·악마·룰렛 이벤트',
+        '21개 업적 · 7일 연속 보상 · 일일 출석 보상'
+      ],
+      en: [
+        '5 chapters × 20 stages = 100 stages, plus the Tower of Infinity',
+        '25 monster types with elite variants, 10 bosses with 10 attack patterns',
+        '31 skills (common, rare, legendary) with stacking upgrades',
+        '14 gear types (weapons, armor, rings, spirits) to upgrade, fuse and sell',
+        '4 heroes with unique passives, plus angel, demon and roulette events',
+        '21 achievements, 7-day streak rewards and daily login rewards'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id6839607430',
+      en: 'https://apps.apple.com/us/app/id6839607430'
+    },
+    badge: null
+  },
+  {
+    id: 'soullog',
+    status: 'live',
+    cat: 'arcade',
+    name: { ko: '소울로그', en: 'SoulLog' },
+    sub: { ko: 'SoulLog', en: '소울로그' },
+    tagline: {
+      ko: '탄막을 피하고 무기를 조합하는 로그라이크 액션 RPG — 100% 오프라인',
+      en: 'Dodge bullet patterns and combine weapons in a roguelike action RPG — 100% offline'
+    },
+    genre: { ko: '로그라이크 액션 RPG', en: 'Roguelike Action RPG' },
+    accent: '#A855F7',
+    accent2: '#F472B6',
+    icon: 'assets/icons/soullog.png',
+    feature: null,
+    shots: ['assets/screens/soullog-1.jpg', 'assets/screens/soullog-2.jpg', 'assets/screens/soullog-3.jpg', 'assets/screens/soullog-4.jpg'],
+    desc: {
+      ko: '소울로그는 랜덤 생성 던전을 탐험하며 탄막을 피하고 무기를 조합하는 로그라이크 액션 RPG입니다. 100% 오프라인에서도 완전히 플레이할 수 있고, 소울 젬으로 영웅을 해금하고 무기를 연구하며 한 판 한 판 성장합니다.',
+      en: 'SoulLog is a roguelike action RPG: explore procedurally generated dungeons, dodge bullet-hell patterns and combine weapons. It plays fully offline, and Soul Gems let you unlock heroes and research new weapons between runs.'
+    },
+    bullets: {
+      ko: [
+        '랜덤 생성 던전: 4층, 각 층 8~11개 방이 매번 새로 배치',
+        '6종류 적 AI — 돌격형·사수·산탄·저격수·돌진형·폭탄형',
+        '원형·나선·부채꼴 보스 패턴과 HP 50% 분노 페이즈',
+        '18종 무기 · 8계열(관통·도탄·유도·폭발…) 2슬롯 장착',
+        '성기사·암살자·원소술사·공병 — 4명의 영웅과 고유 스킬',
+        '축복 16종 시너지, 소울 젬 메타 성장, 도감 자동 등록'
+      ],
+      en: [
+        'Procedural dungeons: 4 floors, 8–11 freshly arranged rooms per floor',
+        '6 enemy AI types — chargers, shooters, spread gunners, snipers, dashers and bombers',
+        'Circular, spiral and fan-shaped boss patterns with an enrage phase below 50% HP',
+        '18 weapons across 8 lines (pierce, ricochet, homing, explosive…) in 2 slots',
+        '4 heroes — Paladin, Assassin, Elementalist, Engineer — each with a unique skill',
+        '16 blessings with synergies, Soul Gem meta progression and an auto-filling codex'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id6842487609',
+      en: 'https://apps.apple.com/us/app/id6842487609'
+    },
+    badge: null
+  },
+  {
+    id: 'savingmoney',
+    status: 'live',
+    cat: 'util',
+    name: { ko: '무소비가계부+', en: 'No-Spend Budget+' },
+    sub: { ko: 'No-Spend Budget+', en: '무소비가계부+' },
+    tagline: {
+      ko: '쓰지 않은 하루를 기록하는 가계부 — 예산 안에서 소비 흐름을 한눈에',
+      en: 'A budget-first ledger that turns every no-spend day into progress'
+    },
+    genre: { ko: '가계부 · 금융', en: 'Finance · Budgeting' },
+    accent: '#10B981',
+    accent2: '#6EE7B7',
+    icon: 'assets/icons/savingmoney.png',
+    feature: 'assets/feature/savingmoney.jpg',
+    shots: ['assets/screens/savingmoney-1.jpg', 'assets/screens/savingmoney-2.jpg', 'assets/screens/savingmoney-3.jpg', 'assets/screens/savingmoney-4.jpg'],
+    desc: {
+      ko: '무소비가계부+는 일상적인 지출을 간편하게 기록하고 가계 상황을 한눈에 파악하도록 도와주는 가계부 앱입니다. 수입·지출을 입력하면 카테고리별로 자동 정리되고, 월별·연도별 통계와 무지출 캘린더로 소비 습관을 돌아볼 수 있습니다.',
+      en: 'No-Spend Budget+ makes everyday spending easy to record and your household finances easy to see at a glance. Income and expenses are sorted by category automatically, with monthly and yearly stats and a no-spend calendar to reflect on your habits.'
+    },
+    bullets: {
+      ko: [
+        '손쉬운 수입·지출 입력과 카테고리별 자동 정리',
+        '월별·연도별 통계와 소비 습관 리포트',
+        '무지출 캘린더로 절약한 날을 한눈에',
+        '데이터 백업 및 복원 지원',
+        '무료 버전 — 광고가 포함되며, 광고 제거 유료 버전은 별도 앱'
+      ],
+      en: [
+        'Quick income & expense entry with automatic category sorting',
+        'Monthly and yearly statistics with spending-habit reports',
+        'A no-spend calendar that highlights every day you saved',
+        'Data backup and restore',
+        'Free edition with ads — the ad-free paid edition is a separate app'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id6841354800',
+      en: 'https://apps.apple.com/us/app/id6841354800'
+    },
+    badge: null
+  },
+  {
+    id: 'savingmoney_ads',
+    status: 'live',
+    cat: 'util',
+    name: { ko: '무소비가계부 (광고제거)', en: 'Saving Money (Remove Ads)' },
+    sub: { ko: 'Saving Money', en: '무소비가계부 (광고제거)' },
+    tagline: {
+      ko: '광고 없는 유료 버전 — iCloud 백업과 무(無)소비 캘린더로 예산을 지키는 초심플 가계부',
+      en: 'The ad-free paid edition — an ultra-simple budget keeper with iCloud backup'
+    },
+    genre: { ko: '가계부 · 금융', en: 'Finance · Budgeting' },
+    accent: '#2DD4BF',
+    accent2: '#99F6E4',
+    icon: 'assets/icons/savingmoney_ads.png',
+    feature: null,
+    shots: ['assets/screens/savingmoney_ads-1.jpg', 'assets/screens/savingmoney_ads-2.jpg', 'assets/screens/savingmoney_ads-3.jpg', 'assets/screens/savingmoney_ads-4.jpg'],
+    desc: {
+      ko: '매월 1일 소비 예산을 정하고, 예산 안에서 쓰는 지출만 기록하세요. 나머지는 앱이 알려줍니다 — 남은 예산, 예산 소진율, 그리고 지름신이 강림하지 않은 ‘무소비의 날’. 광고가 없어 더 편리하고, iCloud 백업으로 아이폰을 바꿔도 기록이 이어집니다.',
+      en: 'Set a monthly budget on the 1st, then just log what you spend within it. The app does the rest — remaining balance, budget burn rate and your no-spend days. No ads, plus iCloud backup so your records follow you to a new iPhone.'
+    },
+    bullets: {
+      ko: [
+        '광고 없는 쾌적한 사용 환경',
+        'iCloud 백업 — 기기를 바꿔도 기록 유지',
+        '편리해진 소비 카테고리 관리',
+        '영어 버전으로 달러 소비도 관리',
+        '매월 예산·잔액·소진율·무소비의 날 자동 계산'
+      ],
+      en: [
+        'A clean experience with no ads',
+        'iCloud backup — your records carry over to a new device',
+        'Simplified spending category management',
+        'An English version for tracking spending in dollars',
+        'Automatic monthly budget, balance, burn rate and no-spend day tracking'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id1670071216',
+      en: 'https://apps.apple.com/us/app/id1670071216'
+    },
+    badge: '★ 4.7'
+  },
+  {
+    id: 'locknote',
+    status: 'live',
+    cat: 'util',
+    name: { ko: '락노트', en: 'LockNote' },
+    sub: { ko: 'LockNote', en: '락노트' },
+    tagline: {
+      ko: 'AES‑256‑GCM 암호화와 E2E 동기화로 안전하게 지키는 메모·할 일·노트북',
+      en: 'Notes, to-dos and notebooks protected by AES-256-GCM encryption and E2E sync'
+    },
+    genre: { ko: '메모 · 생산성', en: 'Notes · Productivity' },
+    accent: '#6C7BFF',
+    accent2: '#A5B4FC',
+    icon: 'assets/icons/locknote.png',
+    feature: null,
+    shots: ['assets/screens/locknote-1.jpg', 'assets/screens/locknote-2.jpg', 'assets/screens/locknote-3.jpg'],
+    desc: {
+      ko: '락노트는 로컬 AES‑256‑GCM 암호화와 종단간(E2E) 동기화를 지원하는 메모·할 일·노트북 오거나이저입니다. 암호화 키는 기기의 키체인에 보관되고, 서버에는 암호문만 저장되므로 개발자조차 내용을 볼 수 없습니다. 중요한 아이디어와 업무를 안전하게 기록하세요.',
+      en: 'LockNote is a notes, to-do and notebook organizer with local AES-256-GCM encryption and end-to-end sync. Keys stay in the device keychain, and only ciphertext is stored on the server — not even the developer can read your notes. Keep important ideas and work safely.'
+    },
+    bullets: {
+      ko: [
+        'AES‑256‑GCM 로컬 암호화 — 키는 iOS 키체인·Android Keystore에 보관',
+        'Face ID·지문·기기 비밀번호 앱 잠금',
+        '실시간 E2E 동기화 — 서버에는 암호문만 저장',
+        '홈 대시보드: 빠른 메모, 오늘 할 일, 고정·최근·주간 기록',
+        '마크다운 읽기·편집, #해시태그 자동 인식, 태그·본문 검색',
+        '체크리스트 드래그 정렬·진행률, 다크 모드·9색 팔레트, 회의록·플래너 템플릿',
+        '구독: 월간 ₩2,900 / 연간 ₩19,000 / 평생권 ₩39,000 (앱 내 결제)'
+      ],
+      en: [
+        'Local AES-256-GCM encryption — keys kept in the iOS Keychain / Android Keystore',
+        'App lock with Face ID, fingerprint or device passcode',
+        'Real-time end-to-end sync — only ciphertext is stored on the server',
+        'Home dashboard: quick notes, today’s to-dos, pinned, recent and weekly notes',
+        'Markdown reading and editing, automatic #hashtags, tag and full-text search',
+        'Drag-to-sort checklists with progress, dark mode with 9 palettes, meeting and planner templates',
+        'Subscription: ₩2,900 monthly / ₩19,000 yearly / ₩39,000 lifetime (in-app)'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id6847136381',
+      en: 'https://apps.apple.com/us/app/id6847136381'
+    },
+    badge: null
+  },
+  {
+    id: 'mintswipe',
+    status: 'live',
+    cat: 'util',
+    name: { ko: 'MintSwipe', en: 'MintSwipe' },
+    sub: { ko: '스와이프클린 · 사진 정리', en: 'Photo Cleaner' },
+    tagline: {
+      ko: '좌우 스와이프로 사진첩을 게임처럼 정리하는 스마트 사진 관리 앱',
+      en: 'Declutter your camera roll like a game — one swipe at a time'
+    },
+    genre: { ko: '사진 · 유틸리티', en: 'Photo & Video · Utility' },
+    accent: '#38BDF8',
+    accent2: '#67E8F9',
+    icon: 'assets/icons/mintswipe.png',
+    feature: null,
+    shots: ['assets/screens/mintswipe-1.jpg', 'assets/screens/mintswipe-2.jpg', 'assets/screens/mintswipe-3.jpg', 'assets/screens/mintswipe-4.jpg'],
+    desc: {
+      ko: 'MintSwipe(스와이프클린)는 사진첩을 빠르고 간편하게 정리해 주는 스마트 사진 관리 앱입니다. 좌우 스와이프만으로 수천 장의 사진과 스크린샷을 삭제·보관·나중에 보기로 분류하고, 즉시 저장 용량을 회복하세요.',
+      en: 'MintSwipe is a smart photo manager that makes cleaning your camera roll fast and fun. Swipe left to delete, right to keep, up for later — sort thousands of photos and screenshots and free up storage on the spot.'
+    },
+    bullets: {
+      ko: [
+        '왼쪽 스와이프 삭제 · 오른쪽 스와이프 보관 · 위로 스와이프 나중에 보기',
+        '스마트 정리: 스크린샷, 용량 큰 동영상, 유사·중복 사진 자동 탐지',
+        '정리 모드: 전체 · 월별 · 최근 30일 · 오늘의 그날 · 랜덤 50장 · 나중에 보기',
+        '되돌리기로 이번 세션의 판정을 바로 복구',
+        '진행률 링과 연속 정리 일수 표시',
+        '전체 화면 확대·줌·동영상 재생 지원'
+      ],
+      en: [
+        'Swipe left to delete, right to keep, up for later',
+        'Smart clean: finds screenshots, large videos and similar or duplicate photos',
+        'Clean modes: all, by month, last 30 days, this day in history, random 50, later',
+        'Undo restores any decision from the current session',
+        'Progress ring and consecutive cleanup day streak',
+        'Full-screen zoom and video playback'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id6840821284',
+      en: 'https://apps.apple.com/us/app/id6840821284'
+    },
+    badge: null
+  },
+
+  /* ───────────────────────── 출시 예정 ───────────────────────── */
+  {
+    id: 'clearsector',
+    status: 'soon',
+    cat: 'game',
+    name: { ko: '클리어 섹터', en: 'ClearSector' },
+    sub: { ko: 'ClearSector', en: '클리어 섹터' },
+    tagline: {
+      ko: '방의 도면 위에, 완벽한 돌입을 설계하라 — 도면 전술 돌입 시뮬레이션',
+      en: 'Design the perfect breach on a tactical floor plan'
+    },
+    genre: { ko: '전술 시뮬레이션 · 전략', en: 'Tactical Simulation · Strategy' },
+    accent: '#FFB020',
+    accent2: '#4FD8F0',
+    icon: 'assets/icons/clearsector.png',
+    feature: 'assets/feature/clearsector.jpg',
+    shots: ['assets/screens/clearsector-1.jpg', 'assets/screens/clearsector-2.jpg', 'assets/screens/clearsector-3.jpg', 'assets/screens/clearsector-4.jpg'],
+    desc: {
+      ko: '클리어 섹터는 방·문·창문·엄폐물·인질·폭탄, 그리고 적의 시야각까지 그려진 도면 위에서 분대의 경로를 설계하는 탑다운 전술 시뮬레이션입니다. ALPHA와 BRAVO 두 분대의 웨이포인트를 찍고, 1/60초 단위로 재생되는 돌입을 리플레이하며 완벽한 S등급을 노리세요.',
+      en: 'ClearSector is a top-down tactical simulator played on a blueprint of rooms, doors, windows, cover, hostages, bombs and enemy fields of view. Plot waypoints for the ALPHA and BRAVO teams, replay the 1/60s deterministic breach and chase the perfect S rank.'
+    },
+    bullets: {
+      ko: [
+        '6개 작전 캠페인 — 항만 보관 지대 03-01~03-06 (하역장·냉동실·사무동·보안실·보일러실)',
+        '방·문·창문·엄폐물·인질·폭탄·적 시야각(FOV) 실시간 레이캐스팅',
+        'ALPHA(시안)·BRAVO(앰버) 분대 경로 편집, 웨이포인트 액션(대기·섬광탄·문 폭파·SYNC)',
+        '1/60초 결정론적 돌입 시뮬레이션과 타임라인 스크러버(×0.5 슬로우·×2.0 배속·프레임 스텝)',
+        '3별 조건 자동 판정과 S~C 등급, 작전 리포트',
+        '4인 분대·4병과 무기고(돌격수·방패수·정찰·기술병), 전술 교리 6노드와 분기 시너지',
+        '자체 합성 WAV 사운드·햅틱, 로컬 저장과 JSON/CSV 백업, 한국어/영어 전환'
+      ],
+      en: [
+        '6-operation campaign — Harbor Storage Zone 03-01 to 03-06 (loading dock, freezer, office, security room, boiler room)',
+        'Real-time raycasting for walls, doors, windows, cover, hostages, bombs and enemy fields of view',
+        'Edit ALPHA (cyan) and BRAVO (amber) paths with waypoint actions: wait, flashbang, breach, SYNC',
+        '1/60s deterministic breach simulation with a timeline scrubber (0.5× slow-mo, 2× speed, frame step)',
+        'Automatic three-star objectives, S–C grading and after-action reports',
+        '4 operators, 4 classes (assault, shield, recon, tech), a 6-node doctrine tree and branch synergy',
+        'Self-synthesized WAV audio and haptics, local saves with JSON/CSV backup, Korean/English switch'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  },
+  {
+    id: 'duowarden',
+    status: 'soon',
+    cat: 'game',
+    name: { ko: '듀오 워든', en: 'DuoWarden' },
+    sub: { ko: 'DuoWarden', en: '듀오 워든' },
+    tagline: {
+      ko: '둘이 지키는 성벽, 하나의 전설 — AI 파트너와 2인 협동 타워 디펜스',
+      en: 'Two wardens, one wall — co-op tower defense with an AI partner or a friend'
+    },
+    genre: { ko: '타워 디펜스 · 협동', en: 'Tower Defense · Co-op' },
+    accent: '#F2B63C',
+    accent2: '#4FE3F0',
+    icon: 'assets/icons/duowarden.png',
+    feature: 'assets/feature/duowarden.jpg',
+    shots: ['assets/screens/duowarden-1.jpg', 'assets/screens/duowarden-2.jpg', 'assets/screens/duowarden-3.jpg', 'assets/screens/duowarden-4.jpg'],
+    desc: {
+      ko: '듀오 워든은 고대 룬 성벽을 지키는 협동 타워 디펜스입니다. 솔로로 플레이하면 3종의 AI 파트너가 함께 싸우고, 같은 기기에서 두 명이 교차 레인을 나눠 2인 협동 플레이도 즐길 수 있습니다. 변칙 웨이브와 3페이즈 보스를 뚫고 룬 각성과 시너지로 성벽을 단단히 굳히세요.',
+      en: 'DuoWarden is a co-op tower defense game set on an ancient rune wall. Play solo alongside one of three AI partners, or share one device for a two-player cross-lane mode. Beat trick waves and three-phase bosses, awaken runes and stack synergies to hold the wall.'
+    },
+    bullets: {
+      ko: [
+        '솔로 AI 파트너 3종(에코 워든·불꽃 수호자·서리 파수꾼)과 같은 기기 2인 교차 레인 협동',
+        '일반 30 / 어려움 40 / 지옥 50웨이브, 10웨이브마다 변칙 웨이브',
+        '보스 4종(MAULGOR·서리 군주·심연 거신·룬 골렘 왕)의 3페이즈 텔레그래프',
+        '신화·전설·희귀 수호자 도감 60종과 6슬롯 편성',
+        '화염·서리·심연 3단계 룬 각성, 시너지 3종(뇌빙 폭풍·철벽 축복·야간 사격)',
+        '1/60초 고정 타임스텝 엔진, 80ms 히트 스톱·햅틱, 자체 합성 WAV 사운드'
+      ],
+      en: [
+        'Three AI partners for solo play (Echo Warden, Flame Guardian, Frost Sentinel) and same-device 2-player cross-lane co-op',
+        'Normal 30 / Hard 40 / Hell 50 waves, with a trick wave every 10 waves',
+        '4 bosses (MAULGOR, Frost Lord, Abyssal Colossus, Rune Golem King) with three-phase telegraphs',
+        'A 60-warden codex across mythic, legendary and rare tiers, with 6-slot loadouts',
+        'Flame, frost and abyss rune awakening in 3 tiers, plus 3 synergies (Thunderfrost Storm, Ironwall Blessing, Night Volley)',
+        '1/60s fixed-timestep engine, 80ms hit-stop and haptics, self-synthesized WAV audio'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  },
+  {
+    id: 'snowbastion',
+    status: 'soon',
+    cat: 'game',
+    name: { ko: '스노우 배스천', en: 'SnowBastion' },
+    sub: { ko: 'SnowBastion', en: '스노우 배스천' },
+    tagline: {
+      ko: '영하 38℃의 설원, 용광로를 지켜 살아남는 생존 영지 SLG',
+      en: 'Snow, −38°C, and one furnace to keep alive — a survival base-building SLG'
+    },
+    genre: { ko: '영지 경영 · 생존 SLG', en: 'Base Building · Survival SLG' },
+    accent: '#7DD3FC',
+    accent2: '#FF8A3D',
+    icon: 'assets/icons/snowbastion.png',
+    feature: 'assets/feature/snowbastion.jpg',
+    shots: ['assets/screens/snowbastion-1.jpg', 'assets/screens/snowbastion-2.jpg', 'assets/screens/snowbastion-3.jpg', 'assets/screens/snowbastion-4.jpg'],
+    desc: {
+      ko: '스노우 배스천은 혹한의 설원에 터를 잡은 생존자들의 이야기입니다. 대형 용광로의 불을 지키고, 10개 시설을 세우고, 5인 영웅 부대를 이끌어 20개 이상의 스테이지를 원정하세요. 한파가 몰아치는 밤에도 영지는 꺼지지 않아야 합니다.',
+      en: 'SnowBastion is the story of survivors holding ground in a frozen wilderness. Keep the great furnace burning, raise 10 facilities and lead a five-hero squad through 20+ expedition stages. Even when cold waves hit, the bastion must not go dark.'
+    },
+    bullets: {
+      ko: [
+        '중앙 대형 용광로 — 온도·출력·연료·오버드라이브·Lv.1~15·코어 모듈 3슬롯',
+        '10개 시설(벌목소·제련소·의무실·대장간·주방·병영·석탄광·사냥꾼 오두막·창고·망루) 건설·업그레이드',
+        '생존자 4직업의 배치·교대, 온도·사기·건강 3지표, 한파 폭풍 경보',
+        '20+ 스테이지 설원 원정과 5인 영웅 부대, 5개 액티브 스킬',
+        '영지 발전·생존·전투 3트리 헥스 연구와 일일 보급·시즌 보상',
+        '오프라인 방치 생산 복원, JSON/CSV 백업, 한국어/영어 전환'
+      ],
+      en: [
+        'A great central furnace with temperature, output, fuel, overdrive, Lv.1–15 and 3 core module slots',
+        'Build and upgrade 10 facilities — sawmill, smelter, infirmary, forge, kitchen, barracks, coal mine, hunter’s cabin, warehouse, watchtower',
+        'Assign and rotate 4 survivor jobs; manage temperature, morale and health; respond to cold-wave alerts',
+        '20+ snowfield expedition stages with a five-hero squad and 5 active skills',
+        'A three-tree hex research web (development, survival, combat), daily supply and season rewards',
+        'Offline idle production, JSON/CSV backup and a Korean/English switch'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  },
+  {
+    id: 'mythrilsword',
+    status: 'soon',
+    cat: 'game',
+    name: { ko: '미스릴 소드', en: 'MythrilSword' },
+    sub: { ko: 'MythrilSword', en: '미스릴 소드' },
+    tagline: {
+      ko: '청동에서 아르카까지, 거대 검을 진화시키는 방치형 성장 RPG',
+      en: 'Forge a giant blade from bronze to arca in this idle growth RPG'
+    },
+    genre: { ko: '방치형 RPG · 판타지', en: 'Idle RPG · Fantasy' },
+    accent: '#F5C451',
+    accent2: '#9F7AEA',
+    icon: 'assets/icons/mythrilsword.png',
+    feature: 'assets/feature/mythrilsword.jpg',
+    shots: ['assets/screens/mythrilsword-1.jpg', 'assets/screens/mythrilsword-2.jpg', 'assets/screens/mythrilsword-3.jpg', 'assets/screens/mythrilsword-4.jpg'],
+    desc: {
+      ko: '미스릴 소드는 거대한 검을 키워 나가는 방치형 성장 RPG입니다. 150개 이상의 스테이지에서 자동 전투와 6개 액티브 스킬로 적을 베고, 대장간에서 강화·재련·초월 각성으로 검을 진화시키세요. 룬 성좌와 전직, 심연 군주 아비도스 레이드, 100층 무한의 탑이 성장을 기다립니다.',
+      en: 'MythrilSword is an idle growth RPG built around a single giant blade. Cut through 150+ stages with auto-battle and six active skills, then evolve your sword at the forge through enhancement, reforge and transcendence. A rune constellation, class advancements, the Abydos raid and a 100-floor tower await.'
+    },
+    bullets: {
+      ko: [
+        '150+ 스테이지, 자동 사냥 ON/OFF·배속(×1~×3), 6개 액티브 스킬',
+        '5단계 검 외형 진화(청동→강철→미스릴→용린→아르카)와 +1~+30 강화',
+        '재련 3옵션 확률 롤·잠금, 12별 초월 각성, 진화 전후 DPS 비교',
+        '육각 노드 6종·다이아 시너지 4종 룬 성좌와 4단계 클래스 전직',
+        '심연 군주 아비도스 레이드, 100+층 무한의 탑, 도감 컬렉션',
+        '오프라인 방치 보상, JSON/CSV 백업, 자체 합성 WAV 사운드·햅틱'
+      ],
+      en: [
+        '150+ stages, auto-hunt on/off, ×1–×3 speed and 6 active skills',
+        '5 visual sword evolutions (bronze → steel → mythril → dragonscale → arca) and enhancement +1 to +30',
+        'Reforge with 3 random option rolls and locking, 12-star transcendence, before/after DPS comparison',
+        'A rune constellation with 6 hex nodes and 4 diamond synergies, plus 4 class advancement tiers',
+        'The Abyssal Lord Abydos raid, a 100+ floor Tower of Infinity and a collection codex',
+        'Offline idle rewards, JSON/CSV backup, self-synthesized WAV audio and haptics'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  },
+  {
+    id: 'vocachime',
+    status: 'soon',
+    cat: 'util',
+    name: { ko: '보카차임', en: 'VocaChime' },
+    sub: { ko: 'VocaChime', en: '보카차임' },
+    tagline: {
+      ko: '귀에 새기는 단어, 손이 가는 회독 — FSRS 간격 반복 어휘 학습',
+      en: 'Words that stick and reviews that flow — spaced-repetition vocabulary study'
+    },
+    genre: { ko: '교육 · 학습', en: 'Education · Study' },
+    accent: '#D0852A',
+    accent2: '#F1E4C8',
+    icon: 'assets/icons/vocachime.png',
+    feature: 'assets/feature/vocachime.jpg',
+    shots: ['assets/screens/vocachime-1.jpg', 'assets/screens/vocachime-2.jpg', 'assets/screens/vocachime-3.jpg', 'assets/screens/vocachime-4.jpg'],
+    desc: {
+      ko: '보카차임은 FSRS/SM-2 스케줄링으로 복습 시점을 계산하는 간격 반복 어휘 학습 앱입니다. 단어→뜻→예문을 자동 음성으로 반복해 듣는 핸즈프리 다회독 모드, CSV/JSON 가져오기, 12주 기억 히트맵까지 — 종이 단어장처럼 편안한 저널 디자인이 함께합니다.',
+      en: 'VocaChime is a spaced-repetition vocabulary app that schedules reviews with FSRS/SM-2. It offers a hands-free repeat mode that reads the word, meaning and example aloud, CSV/JSON import and a 12-week memory heatmap — all in a calm editorial-journal design.'
+    },
+    bullets: {
+      ko: [
+        'FSRS·SM-2 로컬 스케줄러 — 다시/어려움/좋음/쉬움 4단계 응답',
+        '목표 유지율 설정과 망각 곡선 예측',
+        '자동 음성·핸즈프리 다회독(속도 0.8~1.0×, 반복 1~5회, 간격 설정)',
+        '기본 내장 덱 4종 — 일본어 N2 어휘·비즈니스 영어·여행 회화·내 단어장',
+        'CSV/JSON 일괄 가져오기·내보내기, 태그 필터·검색·카드 편집기',
+        '12주 기억 히트맵, 시간대별 복습 차트, 연속 학습 스트릭',
+        '자체 합성 WAV 오디오 톤·햅틱, JSON 오프라인 백업'
+      ],
+      en: [
+        'Local FSRS / SM-2 scheduler driven by four answers: Again, Hard, Good, Easy',
+        'Target retention setting and forgetting-curve forecasts',
+        'Auto voice and hands-free repeat mode (0.8–1.0× speed, 1–5 repeats, interval control)',
+        '4 built-in decks: Japanese N2 vocabulary, business English, travel phrases, My Words',
+        'Bulk CSV/JSON import and export, tag filters, search and a card editor',
+        '12-week memory heatmap, time-of-day review chart and study streak',
+        'Self-synthesized WAV audio tones and haptics, JSON offline backup'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  }
+];

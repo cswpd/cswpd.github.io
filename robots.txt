@@ -1,0 +1,5 @@
+# ChoiBrad Apps — robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://cswpd.github.io/sitemap.xml
