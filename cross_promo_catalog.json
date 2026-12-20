@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-20",
   "remote": {
-    "url": "https://cswpd.github.io/cross_promo_catalog.json",
+    "url": "https://azlabsapp.com/cross_promo_catalog.json",
     "timeoutMs": 2500,
     "cacheTtlMinutes": 360
   },

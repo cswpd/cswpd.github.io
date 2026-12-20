@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cswpd.github.io/sitemap.xml
+Sitemap: https://azlabsapp.com/sitemap.xml

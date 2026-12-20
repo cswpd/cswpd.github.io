@@ -15,6 +15,7 @@ app_hub_website/
 ├── cross_promo_catalog.json # 앱 간 크로스 프로모션 원격 카탈로그 (모듈이 원격 갱신용으로 읽음)
 ├── robots.txt              # 검색엔진 크롤링 허용 + sitemap 위치
 ├── sitemap.xml             # 색인용 사이트맵 (배포 후 도메인에 맞게 수정)
+├── CNAME                   # GitHub Pages 커스텀 도메인 (azlabsapp.com)
 ├── DEPLOY_GUIDE.md         # 이 문서
 └── assets/
     ├── css/style.css       # 전체 스타일 (반응형 · 다크 테마 · 모달)
@@ -42,14 +43,24 @@ app_hub_website/
 
 ## 2. 무료 배포 (둘 중 하나만 하면 됩니다)
 
+### 현재 배포 구성 (2026-12-20 기준 · 라이브)
+
+- **저장소**: `cswpd/cswpd.github.io` (`main` 브랜치 루트) → GitHub Pages, 커스텀 도메인 **`https://azlabsapp.com`**
+- **`CNAME` 파일**: 저장소 루트에 `azlabsapp.com` 한 줄 (GitHub Pages Settings → Custom domain에도 `azlabsapp.com` 설정)
+- **Cloudflare DNS** (`azlabsapp.com` 영역 · 모두 **DNS only / 회색 구름**):
+  - `@` A `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `www` CNAME `cswpd.github.io`
+- 사이트의 모든 절대 주소(`canonical`, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`, `cross_promo_catalog.json`의 `remote.url` 등)는 `https://azlabsapp.com` 기준입니다.
+
 ### 방법 A — GitHub Pages (추천 · 기존 GitHub 계정 `cswpd` 사용)
 
-> **중요**: `app-ads.txt`는 도메인 **루트**(`https://도메인/app-ads.txt`)에서 접근되어야 AdMob가 인식합니다. GitHub Pages에서는 저장소 이름을 **`cswpd.github.io`** 로 만들 때만 루트 주소(`https://cswpd.github.io/`)가 됩니다.
+> **중요**: `app-ads.txt`는 도메인 **루트**(`https://도메인/app-ads.txt`)에서 접근되어야 AdMob가 인식합니다. GitHub Pages에서 루트 주소를 쓰려면 저장소 이름을 `cswpd.github.io`로 만들거나, 커스텀 도메인(`CNAME` + Pages Custom domain)을 연결해야 합니다. 현재는 `https://azlabsapp.com/app-ads.txt` 로 루트에 노출됩니다.
 
 1. GitHub에서 새 저장소 `cswpd.github.io` 를 **Public**으로 만듭니다.
 2. 이 폴더(`app_hub_website/`) **안의 파일 전체**를 저장소 루트에 업로드합니다. (폴더째 올리면 `…/app_hub_website/index.html` 이 되어 주소가 어긋납니다.)
 3. 저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save**.
-4. 1~2분 뒤 `https://cswpd.github.io/` 에서 확인합니다.
+4. 커스텀 도메인을 쓴다면 **Settings → Pages → Custom domain**에 `azlabsapp.com`을 입력하고(루트의 `CNAME` 파일과 같은 값), DNS에 GitHub Pages 레코드(A 4개 · `www` CNAME `cswpd.github.io`)를 **DNS only**로 설정합니다.
+5. 1~2분 뒤 `https://azlabsapp.com/` 에서 확인합니다.
 
 터미널에서 한 번에 올리려면 (git 사용 시):
 
@@ -62,7 +73,7 @@ git remote add origin https://github.com/cswpd/cswpd.github.io.git
 git push -u origin main
 ```
 
-- 저장소 이름을 꼭 `cswpd.github.io` 로 쓸 수 없다면(예: `app-hub`), 주소가 `https://cswpd.github.io/app-hub/` 가 됩니다. 이 경우 ① 사이트는 정상 동작하지만 ② `app-ads.txt`는 루트가 아니라 `/app-hub/app-ads.txt`에 놓이므로 **AdMob 인식을 위해 방법 B(Cloudflare Pages) 또는 사용자 도메인**을 함께 쓰는 것을 권장합니다.
+- 저장소 이름을 꼭 `cswpd.github.io` 로 쓸 수 없다면(예: `app-hub`), 기본 주소가 `https://cswpd.github.io/app-hub/` 가 됩니다. 이 경우 ① 사이트는 정상 동작하지만 ② `app-ads.txt`는 루트가 아니라 `/app-hub/app-ads.txt`에 놓이므로 **AdMob 인식을 위해 방법 B(Cloudflare Pages) 또는 사용자 도메인(`CNAME` + Pages Custom domain)**을 함께 쓰는 것을 권장합니다.
 
 ### 방법 B — Cloudflare Pages (1분 · 루트 도메인 · 대시보드 드래그앤드롭)
 
@@ -72,7 +83,7 @@ git push -u origin main
 
 ### 도메인 주소가 바뀌면 수정할 곳
 
-기본값은 `https://cswpd.github.io` 로 적혀 있습니다. 다른 주소로 배포한다면 아래를 **찾아서 바꾸기** 하세요.
+기본값은 `https://azlabsapp.com` 로 적혀 있습니다. 다른 주소로 배포한다면 아래를 **찾아서 바꾸기** 하세요.
 
 | 파일 | 바꿀 내용 |
 |---|---|
@@ -83,11 +94,11 @@ git push -u origin main
 
 ```bash
 # 예: Cloudflare Pages 주소로 일괄 변경 (macOS/Linux)
-grep -rl "https://cswpd.github.io" . | xargs sed -i '' 's#https://cswpd.github.io#https://choibrad-apps.pages.dev#g'   # macOS
+grep -rl "https://azlabsapp.com" . | xargs sed -i '' 's#https://azlabsapp.com#https://choibrad-apps.pages.dev#g'   # macOS
 # Linux는 sed -i '' 대신 sed -i 를 사용하세요.
 ```
 
-- **사용자 도메인**(예: `choibrad.app`)을 연결하면 위 주소를 그 도메인으로 바꾸고, GitHub Pages라면 저장소 루트에 `CNAME` 파일(도메인 한 줄), Cloudflare라면 **Custom domains** 에서 연결하면 됩니다.
+- **사용자 도메인**(현재: `azlabsapp.com`)을 연결하면 위 주소를 그 도메인으로 바꾸고, GitHub Pages라면 저장소 루트에 `CNAME` 파일(도메인 한 줄), Cloudflare라면 **Custom domains** 에서 연결하면 됩니다.
 
 ---
 
@@ -110,14 +121,14 @@ grep -rl "https://cswpd.github.io" . | xargs sed -i '' 's#https://cswpd.github.i
 
 ## 4. App Store Connect · Google Play Console에 웹사이트 연결
 
-배포한 주소를 기준으로 아래 표에 적었습니다(예: `https://cswpd.github.io`).
+배포한 주소를 기준으로 아래 표에 적었습니다(예: `https://azlabsapp.com`).
 
 ### App Store Connect (앱별)
 
 | 위치 | 입력할 값 | 비고 |
 |---|---|---|
 | 앱 정보 → **지원 URL** (필수) | `…/support.html` | 문의·FAQ 페이지 |
-| 앱 정보 → **마케팅 URL** (선택) | `https://cswpd.github.io/` | 앱 소개·스토어 링크가 모인 공식 사이트. AdMob 크롤러가 참고하는 "개발자 웹사이트" 역할도 합니다 |
+| 앱 정보 → **마케팅 URL** (선택) | `https://azlabsapp.com/` | 앱 소개·스토어 링크가 모인 공식 사이트. AdMob 크롤러가 참고하는 "개발자 웹사이트" 역할도 합니다 |
 | 앱 정보 → **개인정보처리방침 URL** | `…/privacy.html` | 앱 내·App Store 데이터 사용 표시와 함께 사용. 기존에 블로그(nonowned.blogspot.com) 주소를 쓰던 앱은 다음 버전 제출 전에 이 주소로 바꾸면 일관됩니다 |
 | 버전 정보 → 설명 하단 (선택) | `개인정보처리방침: https://…/privacy.html` | 구독(EULA) 링크는 그대로 Apple 표준 EULA 유지 |
 
@@ -129,9 +140,9 @@ grep -rl "https://cswpd.github.io" . | xargs sed -i '' 's#https://cswpd.github.i
 
 | 위치 | 입력할 값 |
 |---|---|
-| 스토어 등록정보 → **웹사이트** | `https://cswpd.github.io/` |
-| 스토어 등록정보 → **개인정보처리방침** | `https://cswpd.github.io/privacy.html` |
-| 앱 콘텐츠 → **개인정보처리방침** | `https://cswpd.github.io/privacy.html` |
+| 스토어 등록정보 → **웹사이트** | `https://azlabsapp.com/` |
+| 스토어 등록정보 → **개인정보처리방침** | `https://azlabsapp.com/privacy.html` |
+| 앱 콘텐츠 → **개인정보처리방침** | `https://azlabsapp.com/privacy.html` |
 | 스토어 등록정보 → **지원 이메일** | `cswpd80@gmail.com` |
 
 ---
