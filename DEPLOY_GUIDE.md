@@ -194,11 +194,20 @@ store: {
 - 아이콘은 256×256 PNG, 스크린샷은 폭 640px 내외 JPG면 충분합니다(현재 파일들이 이 규격).
 - `sitemap.xml`의 `lastmod`를 수정 날짜로 바꿔 주세요.
 
+### 딥링크 · 공유 · 구조화 데이터 (2026-12-20 업그레이드)
+
+- **앱 딥링크:** `https://azlabsapp.com/?app=<id>` — `<id>`는 `apps.js`의 `id` 값(예: `?app=zombie`, `?app=locknote`, `?app=clearsector`). 페이지를 열면 해당 앱의 상세 모달이 자동으로 열리고, 모달을 열고 닫을 때 주소창이 `?app=<id>` ↔ `/`로 자동 동기화됩니다.
+  - 보조 매칭: `#app=<id>`, 영문 슬러그(`?app=zombie-commando`, `?app=clear-sector`), 영문·한글 앱 이름(`?app=Zombie Commando`)도 같은 앱으로 열리며, 주소는 항상 정식 `?app=<id>`로 정리됩니다. 없는 id는 무시되고 홈이 그대로 보입니다.
+- **공유 버튼:** 히어로 · 푸터 · 앱 상세 모달에 `링크 복사` · `X` · `Threads` · (모바일에서 `navigator.share` 지원 시) 시스템 공유 버튼이 있습니다. 앱 모달의 공유 링크는 그 앱의 딥링크(`?app=<id>`)이고, 링크 복사 시 하단에 “링크가 복사되었어요” 토스트가 뜹니다.
+- **JSON-LD:** `index.html` `<head>`에 Organization(ChoiBrad Apps) · WebSite · CollectionPage · ItemList(12개 앱 `SoftwareApplication`) 구조화 데이터가 들어 있습니다. 앱을 추가·변경하면 이 JSON-LD의 `ItemList`(이름·설명·카테고리·주소·이미지)도 함께 맞춰 주세요.
+
 ---
 
 ## 6. SEO · 배포 후 체크리스트
 
 - [ ] `https://<도메인>/` 접속 시 한국어 히어로와 앱 아이콘 선반이 정상 표시되는지
+- [ ] `https://<도메인>/?app=zombie` 접속 시 좀비특공대 상세 모달이 바로 열리고, 닫으면 주소에서 `?app=`이 사라지는지
+- [ ] 히어로·푸터·모달의 공유 버튼(링크 복사 토스트·X·Threads)이 동작하고, 페이지 소스에 JSON-LD(`application/ld+json`)가 있는지
 - [ ] `https://<도메인>/privacy.html`, `/support.html`, `/app-ads.txt`, `/robots.txt`, `/sitemap.xml` 모두 200 OK 인지
 - [ ] `KO / EN` 토글 후 새로고침해도 선택 언어가 유지되는지(브라우저 localStorage)
 - [ ] Google Search Console에 도메인 등록 → `sitemap.xml` 제출(색인까지 며칠 소요)

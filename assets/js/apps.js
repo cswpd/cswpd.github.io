@@ -1,6 +1,7 @@
 /*
  * ChoiBrad Apps — 앱 카탈로그 데이터
  * 새 앱을 추가할 때는 아래 배열에 객체 하나를 추가하면 카드·필터·상세 모달이 자동으로 반영됩니다.
+ *  - slug:   딥링크 보조 별칭(영문 슬러그). 정식 딥링크는 id 사용: https://azlabsapp.com/?app=<id> (예: ?app=zombie) — slug·영문/한글 이름도 함께 매칭됩니다
  *  - status: 'live' (App Store 출시) | 'soon' (출시 예정)
  *  - cat:    'game' (게임·전략) | 'arcade' (퍼즐·아케이드) | 'util' (유틸리티·생산성)
  *  - store:  출시 앱은 국가별 App Store URL, 출시 예정 앱은 빈 문자열("")로 두면 "출시 준비 중"으로 표시됩니다.
@@ -10,6 +11,7 @@ window.CB_APPS = [
   /* ───────────────────────── App Store 출시 ───────────────────────── */
   {
     id: 'zombie',
+    slug: 'zombie-commando',
     status: 'live',
     cat: 'game',
     name: { ko: '좀비특공대', en: 'Zombie Commando' },
@@ -54,6 +56,7 @@ window.CB_APPS = [
   },
   {
     id: 'roguearcher',
+    slug: 'rogue-archer',
     status: 'live',
     cat: 'game',
     name: { ko: '로그아처', en: 'Rogue Archer' },
@@ -98,6 +101,7 @@ window.CB_APPS = [
   },
   {
     id: 'soullog',
+    slug: 'soullog',
     status: 'live',
     cat: 'arcade',
     name: { ko: '소울로그', en: 'SoulLog' },
@@ -142,6 +146,7 @@ window.CB_APPS = [
   },
   {
     id: 'savingmoney',
+    slug: 'no-spend-budget',
     status: 'live',
     cat: 'util',
     name: { ko: '무소비가계부+', en: 'No-Spend Budget+' },
@@ -184,6 +189,7 @@ window.CB_APPS = [
   },
   {
     id: 'savingmoney_ads',
+    slug: 'saving-money',
     status: 'live',
     cat: 'util',
     name: { ko: '무소비가계부 (광고제거)', en: 'Saving Money (Remove Ads)' },
@@ -226,6 +232,7 @@ window.CB_APPS = [
   },
   {
     id: 'locknote',
+    slug: 'locknote',
     status: 'live',
     cat: 'util',
     name: { ko: '락노트', en: 'LockNote' },
@@ -272,6 +279,7 @@ window.CB_APPS = [
   },
   {
     id: 'mintswipe',
+    slug: 'mintswipe',
     status: 'live',
     cat: 'util',
     name: { ko: 'MintSwipe', en: 'MintSwipe' },
@@ -318,6 +326,7 @@ window.CB_APPS = [
   /* ───────────────────────── 출시 예정 ───────────────────────── */
   {
     id: 'clearsector',
+    slug: 'clear-sector',
     status: 'soon',
     cat: 'game',
     name: { ko: '클리어 섹터', en: 'ClearSector' },
@@ -361,6 +370,7 @@ window.CB_APPS = [
   },
   {
     id: 'duowarden',
+    slug: 'duo-warden',
     status: 'soon',
     cat: 'game',
     name: { ko: '듀오 워든', en: 'DuoWarden' },
@@ -402,6 +412,7 @@ window.CB_APPS = [
   },
   {
     id: 'snowbastion',
+    slug: 'snow-bastion',
     status: 'soon',
     cat: 'game',
     name: { ko: '스노우 배스천', en: 'SnowBastion' },
@@ -443,6 +454,7 @@ window.CB_APPS = [
   },
   {
     id: 'mythrilsword',
+    slug: 'mythril-sword',
     status: 'soon',
     cat: 'game',
     name: { ko: '미스릴 소드', en: 'MythrilSword' },
@@ -484,6 +496,7 @@ window.CB_APPS = [
   },
   {
     id: 'vocachime',
+    slug: 'voca-chime',
     status: 'soon',
     cat: 'util',
     name: { ko: '보카차임', en: 'VocaChime' },

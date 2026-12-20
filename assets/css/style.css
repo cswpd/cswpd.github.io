@@ -246,6 +246,84 @@ section[id], [id^="ko-"], [id^="en-"] { scroll-margin-top: 92px; }
 .btn .arrow { transition: transform 0.18s ease; }
 .btn:hover .arrow { transform: translateX(3px); }
 
+/* ── Share buttons ─────────────────────────────────────────────────── */
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.share-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.share-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+.share-btn:active { transform: translateY(0); }
+.share-btn svg { width: 13px; height: 13px; flex: 0 0 auto; }
+.share-btn.is-copied {
+  color: var(--cyan);
+  border-color: rgba(110, 231, 242, 0.5);
+  background: rgba(110, 231, 242, 0.1);
+}
+.share-native { display: none; }
+html.can-native-share .share-native { display: inline-flex; }
+.hero-share { margin-top: 22px; }
+.footer-share { margin-top: 18px; }
+.modal-share { margin-top: 16px; }
+.modal-share .share-btn { height: 36px; }
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 18px));
+  z-index: 300;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 231, 242, 0.42);
+  background: rgba(14, 18, 32, 0.96);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(110, 231, 242, 0.55);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 /* ── Hero ─────────────────────────────────────────────────────────── */
 .hero { padding: 84px 0 76px; }
 .hero-grid {

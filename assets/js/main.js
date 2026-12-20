@@ -1,4 +1,4 @@
-/* ChoiBrad Apps — index page logic (i18n, catalogue, filters, modal) */
+/* ChoiBrad Apps — index page logic (i18n, catalogue, filters, modal, deep links, share) */
 (function () {
   'use strict';
 
@@ -6,6 +6,12 @@
   var CATS = ['all', 'game', 'arcade', 'util'];
   var FEATURED_ORDER = ['clearsector', 'duowarden', 'snowbastion', 'mythrilsword', 'vocachime'];
   var SUPPORT_MAIL = 'cswpd80@gmail.com';
+
+  /* ── Share icons (inline SVG, inherit currentColor) ─────────────── */
+  var ICON_COPY = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  var ICON_X = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>';
+  var ICON_THREADS = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>';
+  var ICON_NATIVE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 
   /* ── Translations ─────────────────────────────────────────────── */
   var I18N = {
@@ -47,6 +53,11 @@
       'modal.soonBtn': '출시 준비 중', 'modal.soonNote': '지금 막바지 다듬기를 하고 있습니다. App Store에 올라오면 이 페이지에서 가장 먼저 소개할게요. 출시 소식을 먼저 받고 싶다면 이메일로 알려주세요.',
       'modal.soonMail': '출시 소식 문의하기', 'modal.close': '닫기', 'modal.hint': '스크린샷을 누르면 원본 크기로 열립니다.',
       'modal.aboutApp': '이 앱은 App Store에서 만나보실 수 있습니다.',
+      'share.label': '공유', 'share.pageLabel': '이 페이지 공유', 'share.modalShare': '이 앱 공유',
+      'share.copy': '링크 복사', 'share.x': 'X', 'share.threads': 'Threads', 'share.native': '공유하기',
+      'share.aria.copy': '링크 복사', 'share.aria.x': 'X에 공유', 'share.aria.threads': 'Threads에 공유', 'share.aria.native': '공유하기',
+      'share.copied': '링크가 복사되었어요', 'share.copyFail': '링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.',
+      'share.pageText': 'ChoiBrad Apps — 게임부터 생활 도구까지, 한 사람이 직접 만든 앱 컬렉션',
       'mail.subject': '[ChoiBrad Apps] 출시 소식 문의: ',
       'title': 'ChoiBrad Apps — 게임부터 생활 도구까지, 직접 만든 앱 포트폴리오',
       'desc': '게임부터 가계부·메모·사진 정리까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 ChoiBrad Apps. App Store 출시 7종과 출시 예정 신작 5종을 만나보세요.'
@@ -89,6 +100,11 @@
       'modal.soonBtn': 'Coming soon', 'modal.soonNote': 'This app is in final polish. It will be introduced here as soon as it goes live on the App Store. Want a heads-up when it launches? Send us an email.',
       'modal.soonMail': 'Ask about release news', 'modal.close': 'Close', 'modal.hint': 'Tap a screenshot to open it full size.',
       'modal.aboutApp': 'This app is available on the App Store.',
+      'share.label': 'Share', 'share.pageLabel': 'Share this page', 'share.modalShare': 'Share this app',
+      'share.copy': 'Copy link', 'share.x': 'X', 'share.threads': 'Threads', 'share.native': 'Share',
+      'share.aria.copy': 'Copy link', 'share.aria.x': 'Share on X', 'share.aria.threads': 'Share on Threads', 'share.aria.native': 'Share',
+      'share.copied': 'Link copied!', 'share.copyFail': 'Couldn’t copy the link. Please copy it from the address bar.',
+      'share.pageText': 'ChoiBrad Apps — games, utilities and everyday tools, crafted by one developer',
       'mail.subject': '[ChoiBrad Apps] Release news request: ',
       'title': 'ChoiBrad Apps — Games, utilities and everyday tools by one developer',
       'desc': 'From games to budgeting, notes and photo cleanup — apps conceived, designed, built and shipped by one developer. 7 live on the App Store, 5 coming soon.'
@@ -100,6 +116,8 @@
   var filter = 'all';
   var lastFocus = null;
   var openAppId = null;
+  var toastTimer = null;
+  var APP_LOOKUP = null;
 
   try {
     var saved = localStorage.getItem('cb_lang');
@@ -111,10 +129,170 @@
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      .replace(/\"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function byId(id) { for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i]; return null; }
   function el(id) { return document.getElementById(id); }
+
+  /* ── Deep-link lookup: canonical ?app=<id>; slug / English·Korean name accepted as fallback ── */
+  function normKey(s) {
+    return String(s == null ? '' : s).trim().toLowerCase()
+      .replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function nameSlug(s) {
+    return String(s == null ? '' : s).trim().toLowerCase()
+      .replace(/[^0-9a-z\uac00-\ud7a3]+/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function buildLookup() {
+    APP_LOOKUP = {};
+    APPS.forEach(function (a) {
+      var keys = [
+        a.id, a.slug,
+        nameSlug(a.name && a.name.en), (a.name && a.name.en) || '',
+        nameSlug(a.name && a.name.ko), (a.name && a.name.ko) || ''
+      ].concat(a.aliases || []);
+      keys.forEach(function (k) {
+        if (!k) return;
+        var nk = normKey(nameSlug(k));
+        if (!nk) return;
+        if (!APP_LOOKUP[nk]) APP_LOOKUP[nk] = a.id;
+        var compact = nk.replace(/-/g, '');
+        if (compact && !APP_LOOKUP[compact]) APP_LOOKUP[compact] = a.id;
+      });
+    });
+  }
+  function resolveAppId(raw) {
+    if (raw == null) return null;
+    var s = String(raw).trim();
+    if (!s) return null;
+    if (byId(s)) return s;
+    if (!APP_LOOKUP) buildLookup();
+    var nk = normKey(nameSlug(s));
+    return APP_LOOKUP[nk] || APP_LOOKUP[nk.replace(/-/g, '')] || null;
+  }
+  function parseDeepLink() {
+    var raw = null;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      raw = params.get('app');
+    } catch (e) { /* URLSearchParams unavailable */ }
+    if (!raw && window.location.hash) {
+      var m = window.location.hash.match(/^#app[=\/](.+)$/i);
+      if (m) {
+        try { raw = decodeURIComponent(m[1]); } catch (e) { raw = m[1]; }
+      }
+    }
+    return raw;
+  }
+  /* Canonical deep-link value is the app's real id (used by launch posts): ?app=<id> */
+  function appSlug(a) { return a.id; }
+
+  function syncUrl(app) {
+    if (window.location.protocol === 'file:') return;
+    try {
+      var u = new URL(window.location.href);
+      if (app) u.searchParams.set('app', appSlug(app));
+      else u.searchParams.delete('app');
+      u.hash = '';
+      window.history.replaceState(null, '', u.pathname + u.search);
+    } catch (e) { /* history unavailable */ }
+  }
+
+  /* ── Share helpers ────────────────────────────────────────────── */
+  function shareBaseUrl() {
+    var c = document.querySelector('link[rel="canonical"]');
+    if (c && c.href) {
+      try {
+        var u = new URL(c.href);
+        return u.origin + u.pathname;
+      } catch (e) { /* fall through */ }
+    }
+    return window.location.origin + window.location.pathname;
+  }
+  function pageShareUrl() { return shareBaseUrl(); }
+  function pageShareText() { return t('share.pageText'); }
+  function appShareUrl(a) { return shareBaseUrl() + '?app=' + encodeURIComponent(appSlug(a)); }
+  function appShareText(a) { return pick(a.name) + ' — ' + pick(a.tagline); }
+  function xIntent(url, text) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
+  function threadsIntent(url, text) {
+    return 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text + '\n' + url);
+  }
+  function shareRowHTML(app) {
+    var url = app ? appShareUrl(app) : pageShareUrl();
+    var text = app ? appShareText(app) : pageShareText();
+    return '<div class="share-row' + (app ? ' modal-share' : '') + '" role="group" aria-label="' + esc(t(app ? 'share.modalShare' : 'share.pageLabel')) + '"' +
+        (app ? ' data-share-app="' + esc(app.id) + '"' : '') + '>' +
+        '<span class="share-label">' + esc(t('share.label')) + '</span>' +
+        '<button type="button" class="share-btn" data-share="copy" aria-label="' + esc(t('share.aria.copy')) + '">' + ICON_COPY + '<span>' + esc(t('share.copy')) + '</span></button>' +
+        '<a class="share-btn" data-share="x" href="' + esc(xIntent(url, text)) + '" target="_blank" rel="noopener" aria-label="' + esc(t('share.aria.x')) + '">' + ICON_X + '<span>' + esc(t('share.x')) + '</span></a>' +
+        '<a class="share-btn" data-share="threads" href="' + esc(threadsIntent(url, text)) + '" target="_blank" rel="noopener" aria-label="' + esc(t('share.aria.threads')) + '">' + ICON_THREADS + '<span>' + esc(t('share.threads')) + '</span></a>' +
+        '<button type="button" class="share-btn share-native" data-share="native" aria-label="' + esc(t('share.aria.native')) + '">' + ICON_NATIVE + '<span>' + esc(t('share.native')) + '</span></button>' +
+      '</div>';
+  }
+  function updatePageShareLinks() {
+    var url = pageShareUrl();
+    var text = pageShareText();
+    document.querySelectorAll('a[data-share]').forEach(function (a) {
+      if (a.closest('[data-share-app]')) return;
+      var kind = a.getAttribute('data-share');
+      if (kind === 'x') a.setAttribute('href', xIntent(url, text));
+      else if (kind === 'threads') a.setAttribute('href', threadsIntent(url, text));
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (err) { reject(err); }
+    });
+  }
+  function showToast(msg) {
+    var toast = el('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+  function shareContext(node) {
+    var holder = node.closest('[data-share-app]');
+    var app = holder ? byId(holder.getAttribute('data-share-app')) : null;
+    if (app) return { app: app, url: appShareUrl(app), text: appShareText(app), title: pick(app.name) + ' — ChoiBrad Apps' };
+    var url = pageShareUrl();
+    return { app: null, url: url, text: t('title'), title: t('title') };
+  }
+  function nativeShare(ctx) {
+    if (!navigator.share) return copyAndToast(ctx.url);
+    try {
+      var p = navigator.share({ title: ctx.title, text: ctx.text, url: ctx.url });
+      if (p && typeof p.catch === 'function') {
+        p.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyAndToast(ctx.url);
+        });
+      }
+    } catch (e) { copyAndToast(ctx.url); }
+  }
+  function copyAndToast(url) {
+    return copyText(url).then(function () { showToast(t('share.copied')); })
+      .catch(function () { showToast(t('share.copyFail')); });
+  }
 
   /* ── Rendering: icon shelf ───────────────────────────────────── */
   function renderShelf() {
@@ -258,6 +436,7 @@
           '<h4 class="mt">' + esc(t('modal.highlights')) + '</h4>' +
           '<ul class="bullets">' + bullets + '</ul>' +
           '<div class="modal-actions">' + actions + '</div>' +
+          shareRowHTML(a) +
           (!live ? '<p class="soon-note">' + esc(t('modal.soonNote')) + '</p>' : '') +
         '</div>' +
       '</div>';
@@ -266,7 +445,7 @@
   function openModal(id) {
     var a = byId(id);
     if (!a) return;
-    lastFocus = document.activeElement;
+    if (!el('appModal').classList.contains('open')) lastFocus = document.activeElement;
     openAppId = id;
     var modal = el('appModal');
     el('modalContent').innerHTML = modalHTML(a);
@@ -278,6 +457,7 @@
     if (panel) panel.scrollTop = 0;
     var closeBtn = modal.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus();
+    syncUrl(a);
   }
 
   function closeModal() {
@@ -289,6 +469,7 @@
     document.body.style.overflow = '';
     el('modalContent').innerHTML = '';
     openAppId = null;
+    syncUrl(null);
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 
@@ -296,7 +477,7 @@
     if (e.key !== 'Tab') return;
     var modal = el('appModal');
     if (!modal.classList.contains('open')) return;
-    var nodes = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    var nodes = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex=\"-1\"])');
     if (!nodes.length) return;
     var first = nodes[0], last = nodes[nodes.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -309,7 +490,7 @@
     try { localStorage.setItem('cb_lang', lang); } catch (e) { /* ignore */ }
     document.documentElement.lang = lang;
     document.title = t('title');
-    var md = document.querySelector('meta[name="description"]');
+    var md = document.querySelector('meta[name=\"description\"]');
     if (md) md.setAttribute('content', t('desc'));
 
     document.querySelectorAll('[data-i18n]').forEach(function (node) {
@@ -317,6 +498,9 @@
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function (node) {
       node.innerHTML = t(node.getAttribute('data-i18n-html'));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (node) {
+      node.setAttribute('aria-label', t(node.getAttribute('data-i18n-aria')));
     });
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
@@ -335,6 +519,7 @@
         if (cb) cb.focus();
       }
     }
+    updatePageShareLinks();
   }
 
   function setFilter(next) {
@@ -348,6 +533,32 @@
 
   /* ── Events (delegated) ───────────────────────────────────────── */
   document.addEventListener('click', function (e) {
+    var shareBtn = e.target.closest('[data-share]');
+    if (shareBtn) {
+      var kind = shareBtn.getAttribute('data-share');
+      var ctx = shareContext(shareBtn);
+      if (kind === 'copy') {
+        e.preventDefault();
+        copyAndToast(ctx.url);
+        if (!shareBtn.classList.contains('is-copied')) {
+          shareBtn.classList.add('is-copied');
+          setTimeout(function () { shareBtn.classList.remove('is-copied'); }, 1600);
+        }
+        return;
+      }
+      if (kind === 'native') {
+        e.preventDefault();
+        nativeShare(ctx);
+        return;
+      }
+      if (!shareBtn.getAttribute('href')) {
+        e.preventDefault();
+        var link = kind === 'x' ? xIntent(ctx.url, ctx.text) : threadsIntent(ctx.url, ctx.text);
+        window.open(link, '_blank', 'noopener');
+      }
+      return;
+    }
+
     var langBtn = e.target.closest('[data-set-lang]');
     if (langBtn) { applyLang(langBtn.getAttribute('data-set-lang')); return; }
 
@@ -381,7 +592,24 @@
     trapFocus(e);
   });
 
+  window.addEventListener('hashchange', function () {
+    var m = String(window.location.hash || '').match(/^#app[=\/](.+)$/i);
+    if (!m) return;
+    var raw = m[1];
+    try { raw = decodeURIComponent(raw); } catch (e) { /* keep raw */ }
+    var id = resolveAppId(raw);
+    if (id) openModal(id);
+  });
+
   /* ── Boot ─────────────────────────────────────────────────────── */
   updateCounts();
+  buildLookup();
+  if (navigator.share) document.documentElement.classList.add('can-native-share');
   applyLang(lang);
+
+  var deepLink = parseDeepLink();
+  if (deepLink) {
+    var deepId = resolveAppId(deepLink);
+    if (deepId) openModal(deepId);
+  }
 })();
