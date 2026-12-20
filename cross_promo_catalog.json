@@ -19,7 +19,9 @@
       "duowarden",
       "vocachime",
       "snowbastion",
-      "mythrilsword"
+      "mythrilsword",
+      "edgeled",
+      "edgeled_ads"
     ],
     "home": [
       "roguearcher",
@@ -201,6 +203,49 @@
       "iconUrl": null,
       "accent": "#34D399",
       "priority": 70
+    },
+    {
+      "id": "edgeled",
+      "name": {
+        "ko": "엣지 LED",
+        "en": "Edge LED"
+      },
+      "tagline": {
+        "ko": "테두리까지 빛나는 LED 전광판",
+        "en": "Edge-lit LED banner for any crowd"
+      },
+      "category": "utility",
+      "status": "live",
+      "badge": null,
+      "iosUrl": "https://apps.apple.com/app/id1606739964",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#22C55E",
+      "priority": 68
+    },
+    {
+      "id": "edgeled_ads",
+      "name": {
+        "ko": "엣지 LED (광고제거)",
+        "en": "Edge LED (Remove Ads)"
+      },
+      "tagline": {
+        "ko": "광고 없는 유료 LED 전광판",
+        "en": "Ad-free paid LED banner"
+      },
+      "category": "utility",
+      "status": "live",
+      "badge": {
+        "ko": "광고 없음",
+        "en": "No ads"
+      },
+      "iosUrl": "https://apps.apple.com/app/id1670372035",
+      "androidUrl": null,
+      "webUrl": null,
+      "iconUrl": null,
+      "accent": "#FA9C08",
+      "priority": 66
     },
     {
       "id": "clearsector",

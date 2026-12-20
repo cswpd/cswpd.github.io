@@ -322,6 +322,102 @@ window.CB_APPS = [
     },
     badge: null
   },
+  {
+    id: 'edgeled',
+    slug: 'edge-led',
+    status: 'live',
+    cat: 'util',
+    name: { ko: '엣지 LED', en: 'Edge LED' },
+    sub: { ko: 'Edge LED', en: '엣지 LED' },
+    tagline: {
+      ko: '테두리까지 빛나는 LED 전광판 — 콘서트·경기장·클럽·학교에서 꺼내 쓰는 엣지스러운 전광판',
+      en: 'An edge-lit LED banner for concerts, stadiums, clubs and classrooms'
+    },
+    genre: { ko: '유틸리티 · 라이프스타일', en: 'Utilities · Lifestyle' },
+    accent: '#22C55E',
+    accent2: '#FA9C08',
+    icon: 'assets/icons/edgeled.png',
+    feature: null,
+    shots: ['assets/screens/edgeled-1.jpg', 'assets/screens/edgeled-2.jpg', 'assets/screens/edgeled-3.jpg'],
+    desc: {
+      ko: '엣지 LED는 테두리까지 네온빛으로 빛나는 LED 전광판 앱입니다. 콘서트, 경기장, 클럽, 학교처럼 사람들 사이에서 메시지를 띄우고 싶은 순간에 꺼내 쓰세요. 재생 속도와 폰트 크기·컬러, 배경 영상, 이벤트·애니메이션 효과, 폰트 효과를 내 마음대로 조절할 수 있습니다.',
+      en: 'Edge LED is a glowing LED banner app with an edge-lit neon frame. Take it out at concerts, stadiums, clubs or school whenever you want to get a message across. Adjust the play speed, font size and color, background video, event and animation effects, and font effects to make it yours.'
+    },
+    bullets: {
+      ko: [
+        '테두리까지 빛나는 엣지스럽고 예쁜 LED 전광판',
+        '재생 속도 조절',
+        '폰트 크기 조정 · 폰트 컬러 조절',
+        '배경 영상 수정 · 이벤트 효과 · 애니메이션 효과',
+        '폰트 효과 수정',
+        '이모지와 큰 글씨로 메시지 전달',
+        '콘서트 · 경기장 · 클럽 · 학교 등 언제 어디서나',
+        '무료 · 광고 포함 (광고 없는 유료 버전 별도 제공)'
+      ],
+      en: [
+        'An edgy, pretty LED banner that glows around the edges',
+        'Adjust the play speed',
+        'Font size and font color controls',
+        'Edit the background video, with event and animation effects',
+        'Font effects',
+        'Big text and emoji to get your message across',
+        'For concerts, stadiums, clubs, schools and anywhere else',
+        'Free with ads — an ad-free paid edition is available separately'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id1606739964',
+      en: 'https://apps.apple.com/us/app/id1606739964'
+    },
+    badge: '★ 3.7'
+  },
+  {
+    id: 'edgeled_ads',
+    slug: 'edge-led-remove-ads',
+    status: 'live',
+    cat: 'util',
+    name: { ko: '엣지 LED (광고제거)', en: 'Edge LED (Remove Ads)' },
+    sub: { ko: 'Edge LED', en: '엣지 LED (광고제거)' },
+    tagline: {
+      ko: '광고 없는 유료 버전 — 테두리까지 빛나는 엣지 LED 전광판을 더 깔끔하게',
+      en: 'The ad-free paid edition of the edge-lit LED banner'
+    },
+    genre: { ko: '유틸리티 · 라이프스타일', en: 'Utilities · Lifestyle' },
+    accent: '#FA9C08',
+    accent2: '#22C55E',
+    icon: 'assets/icons/edgeled_ads.png',
+    feature: null,
+    shots: ['assets/screens/edgeled_ads-1.jpg', 'assets/screens/edgeled_ads-2.jpg', 'assets/screens/edgeled_ads-3.jpg'],
+    desc: {
+      ko: '엣지 LED (광고제거)는 많은 이용자의 요청으로 출시된 광고 없는 유료 버전입니다. 엣지스럽고 예쁜 LED 전광판을 광고 없이 깔끔하게 사용할 수 있습니다. 재생 속도, 폰트 크기·컬러, 배경 영상, 이벤트·애니메이션 효과, 폰트 효과를 그대로 조절하세요.',
+      en: 'Edge LED (Remove Ads) is the ad-free paid edition released at the request of many users. It keeps the same edgy, pretty LED banner, without ads. Adjust the play speed, font size and color, background video, event and animation effects, and font effects just as before.'
+    },
+    bullets: {
+      ko: [
+        '광고 없는 유료 버전 — ₩7,700 (App Store 유료 앱)',
+        '테두리까지 빛나는 엣지스럽고 예쁜 LED 전광판',
+        '재생 속도 조절 · 폰트 크기 · 폰트 컬러 조절',
+        '배경 영상 수정 · 이벤트 효과 · 애니메이션 효과',
+        '폰트 효과 수정',
+        '이모지와 큰 글씨로 메시지 전달',
+        '콘서트 · 경기장 · 클럽 · 학교 등 언제 어디서나'
+      ],
+      en: [
+        'Ad-free paid edition — $4.99 on the US App Store (₩7,700 in Korea)',
+        'An edgy, pretty LED banner that glows around the edges',
+        'Play speed, font size and font color controls',
+        'Edit the background video, with event and animation effects',
+        'Font effects',
+        'Big text and emoji to get your message across',
+        'For concerts, stadiums, clubs, schools and anywhere else'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id1670372035',
+      en: 'https://apps.apple.com/us/app/id1670372035'
+    },
+    badge: '★ 5.0'
+  },
 
   /* ───────────────────────── 출시 예정 ───────────────────────── */
   {

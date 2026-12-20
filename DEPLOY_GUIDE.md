@@ -8,7 +8,7 @@
 
 ```
 app_hub_website/
-├── index.html              # 메인 (히어로 · 출시 예정 5종 · 전체 앱 12종 · 필터 · 상세 모달 · 한/영)
+├── index.html              # 메인 (히어로 · 출시 예정 5종 · 전체 앱 14종 · 필터 · 상세 모달 · 한/영)
 ├── privacy.html            # 공통 개인정보처리방침 (한/영)
 ├── support.html            # 지원 센터 · FAQ · 버그 제보 체크리스트 (한/영)
 ├── app-ads.txt             # AdMob app-ads.txt (퍼블리셔 ID pub-7786622630279429 반영)
@@ -23,7 +23,7 @@ app_hub_website/
     ├── js/main.js          # 한/영 전환 · 필터 · 모달 렌더링
     ├── js/legal.js         # privacy/support 페이지 한/영 전환
     ├── fonts/              # Pretendard Variable · JetBrains Mono (로컬 번들)
-    ├── icons/              # 앱 아이콘 12종 (256px)
+    ├── icons/              # 앱 아이콘 14종 (256px)
     ├── screens/            # 앱 스크린샷 (출시 앱은 App Store 실물, 신작은 실제 UI)
     ├── feature/            # 피처 그래픽 (출시 예정 5종 + 무소비가계부+)
     └── img/                # favicon.svg · og-cover.jpg (SNS 공유 카드 1200×630)
@@ -132,7 +132,7 @@ grep -rl "https://azlabsapp.com" . | xargs sed -i '' 's#https://azlabsapp.com#ht
 | 앱 정보 → **개인정보처리방침 URL** | `…/privacy.html` | 앱 내·App Store 데이터 사용 표시와 함께 사용. 기존에 블로그(nonowned.blogspot.com) 주소를 쓰던 앱은 다음 버전 제출 전에 이 주소로 바꾸면 일관됩니다 |
 | 버전 정보 → 설명 하단 (선택) | `개인정보처리방침: https://…/privacy.html` | 구독(EULA) 링크는 그대로 Apple 표준 EULA 유지 |
 
-대상 앱: `좀비특공대`(6847444009), `로그아처`(6839607430), `소울로그`(6842487609), `무소비가계부+`(6841354800), `무소비가계부 (광고제거)`(1670071216), `락노트`(6847136381), `MintSwipe`(6840821284).
+대상 앱: `좀비특공대`(6847444009), `로그아처`(6839607430), `소울로그`(6842487609), `무소비가계부+`(6841354800), `무소비가계부 (광고제거)`(1670071216), `락노트`(6847136381), `MintSwipe`(6840821284), `엣지 LED`(1606739964), `엣지 LED (광고제거)`(1670372035).
 
 > **AdMob를 쓰는 앱**(예: `무소비가계부+`)은 App Store Connect의 **마케팅 URL** 또는 Google Play Console의 **웹사이트**를 반드시 이 사이트 주소로 넣어야 `app-ads.txt` 크롤링이 돌아갑니다.
 
@@ -164,7 +164,7 @@ store: {
 
 - `store` 링크가 있으면 카드·모달에 **App Store에서 보기** 버튼이 생깁니다.
 - `FEATURED_ORDER`(main.js 상단)는 "곧 만나요" 섹션에 노출할 앱 순서입니다. 출시한 앱은 이 목록에서 빼면 전체 앱 그리드에만 표시됩니다.
-- 홈의 숫자(12 / 7 / 5)와 필터 개수 배지는 `index.html`의 `.hero-stats` 숫자만 직접 고치면 되고, 필터 개수는 자동 계산됩니다.
+- 홈의 숫자(14 / 9 / 5)와 필터 개수 배지는 `index.html`의 `.hero-stats` 숫자만 직접 고치면 되고, 필터 개수는 자동 계산됩니다.
 - `status: 'soon'` 인 앱은 카드에 `출시 예정` 배지가 붙고 스토어 링크 대신 **출시 소식 문의하기** 메일 링크가 표시됩니다.
 
 ### 새 앱 추가하기
@@ -199,7 +199,7 @@ store: {
 - **앱 딥링크:** `https://azlabsapp.com/?app=<id>` — `<id>`는 `apps.js`의 `id` 값(예: `?app=zombie`, `?app=locknote`, `?app=clearsector`). 페이지를 열면 해당 앱의 상세 모달이 자동으로 열리고, 모달을 열고 닫을 때 주소창이 `?app=<id>` ↔ `/`로 자동 동기화됩니다.
   - 보조 매칭: `#app=<id>`, 영문 슬러그(`?app=zombie-commando`, `?app=clear-sector`), 영문·한글 앱 이름(`?app=Zombie Commando`)도 같은 앱으로 열리며, 주소는 항상 정식 `?app=<id>`로 정리됩니다. 없는 id는 무시되고 홈이 그대로 보입니다.
 - **공유 버튼:** 히어로 · 푸터 · 앱 상세 모달에 `링크 복사` · `X` · `Threads` · (모바일에서 `navigator.share` 지원 시) 시스템 공유 버튼이 있습니다. 앱 모달의 공유 링크는 그 앱의 딥링크(`?app=<id>`)이고, 링크 복사 시 하단에 “링크가 복사되었어요” 토스트가 뜹니다.
-- **JSON-LD:** `index.html` `<head>`에 Organization(ChoiBrad Apps) · WebSite · CollectionPage · ItemList(12개 앱 `SoftwareApplication`) 구조화 데이터가 들어 있습니다. 앱을 추가·변경하면 이 JSON-LD의 `ItemList`(이름·설명·카테고리·주소·이미지)도 함께 맞춰 주세요.
+- **JSON-LD:** `index.html` `<head>`에 Organization(ChoiBrad Apps) · WebSite · CollectionPage · ItemList(14개 앱 `SoftwareApplication`) 구조화 데이터가 들어 있습니다. 앱을 추가·변경하면 이 JSON-LD의 `ItemList`(이름·설명·카테고리·주소·이미지)도 함께 맞춰 주세요.
 
 ---
 
