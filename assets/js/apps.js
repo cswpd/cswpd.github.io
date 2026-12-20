@@ -1,5 +1,5 @@
 /*
- * ChoiBrad Apps — 앱 카탈로그 데이터
+ * AzLabs — 앱 카탈로그 데이터
  * 새 앱을 추가할 때는 아래 배열에 객체 하나를 추가하면 카드·필터·상세 모달이 자동으로 반영됩니다.
  *  - slug:   딥링크 보조 별칭(영문 슬러그). 정식 딥링크는 id 사용: https://azlabsapp.com/?app=<id> (예: ?app=zombie) — slug·영문/한글 이름도 함께 매칭됩니다
  *  - status: 'live' (App Store 출시) | 'soon' (출시 예정)
@@ -7,7 +7,7 @@
  *  - store:  출시 앱은 국가별 App Store URL, 출시 예정 앱은 빈 문자열("")로 두면 "출시 준비 중"으로 표시됩니다.
  *  - feature: 피처 그래픽이 없으면 null (아이콘 + 그라데이션 커버로 표시)
  */
-window.CB_APPS = [
+window.AZ_APPS = [
   /* ───────────────────────── App Store 출시 ───────────────────────── */
   {
     id: 'zombie',

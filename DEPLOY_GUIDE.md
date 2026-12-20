@@ -1,4 +1,4 @@
-# ChoiBrad Apps — 공식 앱 포트폴리오 웹사이트 배포 가이드
+# AzLabs — 공식 앱 포트폴리오 웹사이트 배포 가이드
 
 이 폴더(`app_hub_website/`)는 **외부 CDN 없이** 동작하는 정적 웹사이트입니다. 파일만 올리면 끝나며, 서버·데이터베이스·빌드 과정이 필요 없습니다.
 
@@ -68,7 +68,7 @@ app_hub_website/
 cd app_hub_website
 git init -b main
 git add .
-git commit -m "chore: ChoiBrad Apps portfolio site v1.0"
+git commit -m "chore: AzLabs portfolio site v1.0"
 git remote add origin https://github.com/cswpd/cswpd.github.io.git
 git push -u origin main
 ```
@@ -78,8 +78,8 @@ git push -u origin main
 ### 방법 B — Cloudflare Pages (1분 · 루트 도메인 · 대시보드 드래그앤드롭)
 
 1. [dash.cloudflare.com](https://dash.cloudflare.com) 로그인 → **Workers & Pages → Create → Pages → Upload assets**(또는 "Direct Upload").
-2. 프로젝트 이름을 `choibrad-apps` 등으로 정하고, **`app_hub_website` 폴더 전체를 드래그**해 올린 다음 **Deploy**.
-3. 몇 초 뒤 `https://choibrad-apps.pages.dev` 가 발급됩니다. 이후 파일을 바꾸면 같은 화면에서 새 버전을 다시 올리면 됩니다. (Git 저장소를 연결하면 `git push` 만으로 자동 배포도 가능합니다.)
+2. 프로젝트 이름을 `azlabs-apps` 등으로 정하고, **`app_hub_website` 폴더 전체를 드래그**해 올린 다음 **Deploy**.
+3. 몇 초 뒤 `https://azlabs-apps.pages.dev` 가 발급됩니다. 이후 파일을 바꾸면 같은 화면에서 새 버전을 다시 올리면 됩니다. (Git 저장소를 연결하면 `git push` 만으로 자동 배포도 가능합니다.)
 
 ### 도메인 주소가 바뀌면 수정할 곳
 
@@ -94,7 +94,7 @@ git push -u origin main
 
 ```bash
 # 예: Cloudflare Pages 주소로 일괄 변경 (macOS/Linux)
-grep -rl "https://azlabsapp.com" . | xargs sed -i '' 's#https://azlabsapp.com#https://choibrad-apps.pages.dev#g'   # macOS
+grep -rl "https://azlabsapp.com" . | xargs sed -i '' 's#https://azlabsapp.com#https://azlabs-apps.pages.dev#g'   # macOS
 # Linux는 sed -i '' 대신 sed -i 를 사용하세요.
 ```
 
@@ -199,7 +199,7 @@ store: {
 - **앱 딥링크:** `https://azlabsapp.com/?app=<id>` — `<id>`는 `apps.js`의 `id` 값(예: `?app=zombie`, `?app=locknote`, `?app=clearsector`). 페이지를 열면 해당 앱의 상세 모달이 자동으로 열리고, 모달을 열고 닫을 때 주소창이 `?app=<id>` ↔ `/`로 자동 동기화됩니다.
   - 보조 매칭: `#app=<id>`, 영문 슬러그(`?app=zombie-commando`, `?app=clear-sector`), 영문·한글 앱 이름(`?app=Zombie Commando`)도 같은 앱으로 열리며, 주소는 항상 정식 `?app=<id>`로 정리됩니다. 없는 id는 무시되고 홈이 그대로 보입니다.
 - **공유 버튼:** 히어로 · 푸터 · 앱 상세 모달에 `링크 복사` · `X` · `Threads` · (모바일에서 `navigator.share` 지원 시) 시스템 공유 버튼이 있습니다. 앱 모달의 공유 링크는 그 앱의 딥링크(`?app=<id>`)이고, 링크 복사 시 하단에 “링크가 복사되었어요” 토스트가 뜹니다.
-- **JSON-LD:** `index.html` `<head>`에 Organization(ChoiBrad Apps) · WebSite · CollectionPage · ItemList(14개 앱 `SoftwareApplication`) 구조화 데이터가 들어 있습니다. 앱을 추가·변경하면 이 JSON-LD의 `ItemList`(이름·설명·카테고리·주소·이미지)도 함께 맞춰 주세요.
+- **JSON-LD:** `index.html` `<head>`에 Organization(AzLabs) · WebSite · CollectionPage · ItemList(14개 앱 `SoftwareApplication`) 구조화 데이터가 들어 있습니다. 앱을 추가·변경하면 이 JSON-LD의 `ItemList`(이름·설명·카테고리·주소·이미지)도 함께 맞춰 주세요.
 
 ---
 

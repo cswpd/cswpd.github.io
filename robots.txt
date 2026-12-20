@@ -1,4 +1,4 @@
-# ChoiBrad Apps — robots.txt
+# AzLabs — robots.txt
 User-agent: *
 Allow: /
 

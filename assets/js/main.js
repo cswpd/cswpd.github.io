@@ -1,8 +1,8 @@
-/* ChoiBrad Apps — index page logic (i18n, catalogue, filters, modal, deep links, share) */
+/* AzLabs — index page logic (i18n, catalogue, filters, modal, deep links, share) */
 (function () {
   'use strict';
 
-  var APPS = window.CB_APPS || [];
+  var APPS = window.AZ_APPS || [];
   var CATS = ['all', 'game', 'arcade', 'util'];
   var FEATURED_ORDER = ['clearsector', 'duowarden', 'snowbastion', 'mythrilsword', 'vocachime'];
   var SUPPORT_MAIL = 'cswpd80@gmail.com';
@@ -34,7 +34,7 @@
       'count': '{n}개 앱 표시 중', 'empty': '해당 카테고리의 앱이 아직 없습니다.',
       'card.store': 'App Store', 'card.detail': '자세히', 'card.live': 'App Store', 'card.soon': '출시 예정',
       'about.eyebrow': 'ABOUT', 'about.h2': '만드는 사람',
-      'about.p1': '<b>ChoiBrad Apps</b>는 한 사람이 기획부터 디자인, 개발, 출시까지 끝까지 만드는 1인 앱 스튜디오입니다. 손에 들고 노는 짧은 순간이 조금 더 즐거워지도록, 작아도 완성도 있는 앱을 만듭니다.',
+      'about.p1': '<b>AzLabs</b>는 한 사람이 기획부터 디자인, 개발, 출시까지 끝까지 만드는 1인 앱 스튜디오입니다. 손에 들고 노는 짧은 순간이 조금 더 즐거워지도록, 작아도 완성도 있는 앱을 만듭니다.',
       'about.p2': '수백 개의 프로토타입과 50여 종의 상용화 앱을 거쳐, 지금은 가장 완성도 높은 14종을 이곳에 모았습니다. App Store에는 9종이 올라가 있고, 다섯 개의 신작이 출시를 기다리고 있습니다.',
       'about.p3': '광고는 최소한으로, 오프라인에서도 끊기지 않게, 한국어와 영어를 처음부터 함께. 출시는 끝이 아니라 시작이라고 생각하며 꾸준히 다듬습니다.',
       'about.role': '개발자 · App Store 개발자명 SuWon Choi',
@@ -57,10 +57,10 @@
       'share.copy': '링크 복사', 'share.x': 'X', 'share.threads': 'Threads', 'share.native': '공유하기',
       'share.aria.copy': '링크 복사', 'share.aria.x': 'X에 공유', 'share.aria.threads': 'Threads에 공유', 'share.aria.native': '공유하기',
       'share.copied': '링크가 복사되었어요', 'share.copyFail': '링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.',
-      'share.pageText': 'ChoiBrad Apps — 게임부터 생활 도구까지, 한 사람이 직접 만든 앱 컬렉션',
-      'mail.subject': '[ChoiBrad Apps] 출시 소식 문의: ',
-      'title': 'ChoiBrad Apps — 게임부터 생활 도구까지, 직접 만든 앱 포트폴리오',
-      'desc': '게임부터 가계부·메모·사진 정리, LED 전광판까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 ChoiBrad Apps. App Store 출시 9종과 출시 예정 신작 5종을 만나보세요.'
+      'share.pageText': 'AzLabs — 게임부터 생활 도구까지, 한 사람이 직접 만든 앱 컬렉션',
+      'mail.subject': '[AzLabs] 출시 소식 문의: ',
+      'title': 'AzLabs — 게임부터 생활 도구까지, 직접 만든 앱 포트폴리오',
+      'desc': '게임부터 가계부·메모·사진 정리, LED 전광판까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 AzLabs. App Store 출시 9종과 출시 예정 신작 5종을 만나보세요.'
     },
     en: {
       'skip': 'Skip to content',
@@ -81,7 +81,7 @@
       'count': 'Showing {n} apps', 'empty': 'No apps in this category yet.',
       'card.store': 'App Store', 'card.detail': 'Details', 'card.live': 'App Store', 'card.soon': 'Coming soon',
       'about.eyebrow': 'ABOUT', 'about.h2': 'The maker',
-      'about.p1': '<b>ChoiBrad Apps</b> is a one-person studio where a single developer conceives, designs, builds and ships every app from start to finish. The goal is simple: make the small moments on your phone a little more enjoyable, with apps that are compact but carefully finished.',
+      'about.p1': '<b>AzLabs</b> is a one-person studio where a single developer conceives, designs, builds and ships every app from start to finish. The goal is simple: make the small moments on your phone a little more enjoyable, with apps that are compact but carefully finished.',
       'about.p2': 'After hundreds of prototypes and more than fifty polished releases, the fourteen most complete apps are gathered here — nine live on the App Store today, with five new titles on the way.',
       'about.p3': 'Ads kept to a minimum, apps that work offline, and Korean and English built in from day one. Launch is the start, not the end — updates keep coming.',
       'about.role': 'Developer · App Store seller name SuWon Choi',
@@ -104,9 +104,9 @@
       'share.copy': 'Copy link', 'share.x': 'X', 'share.threads': 'Threads', 'share.native': 'Share',
       'share.aria.copy': 'Copy link', 'share.aria.x': 'Share on X', 'share.aria.threads': 'Share on Threads', 'share.aria.native': 'Share',
       'share.copied': 'Link copied!', 'share.copyFail': 'Couldn’t copy the link. Please copy it from the address bar.',
-      'share.pageText': 'ChoiBrad Apps — games, utilities and everyday tools, crafted by one developer',
-      'mail.subject': '[ChoiBrad Apps] Release news request: ',
-      'title': 'ChoiBrad Apps — Games, utilities and everyday tools by one developer',
+      'share.pageText': 'AzLabs — games, utilities and everyday tools, crafted by one developer',
+      'mail.subject': '[AzLabs] Release news request: ',
+      'title': 'AzLabs — Games, utilities and everyday tools by one developer',
       'desc': 'From games to budgeting, notes and LED banners — apps conceived, designed, built and shipped by one developer. 9 live on the App Store, 5 coming soon.'
     }
   };
@@ -273,7 +273,7 @@
   function shareContext(node) {
     var holder = node.closest('[data-share-app]');
     var app = holder ? byId(holder.getAttribute('data-share-app')) : null;
-    if (app) return { app: app, url: appShareUrl(app), text: appShareText(app), title: pick(app.name) + ' — ChoiBrad Apps' };
+    if (app) return { app: app, url: appShareUrl(app), text: appShareText(app), title: pick(app.name) + ' — AzLabs' };
     var url = pageShareUrl();
     return { app: null, url: url, text: t('title'), title: t('title') };
   }

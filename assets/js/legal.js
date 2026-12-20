@@ -1,4 +1,4 @@
-/* ChoiBrad Apps — language toggle for static pages (privacy / support) */
+/* AzLabs — language toggle for static pages (privacy / support) */
 (function () {
   'use strict';
 
