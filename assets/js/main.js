@@ -134,6 +134,18 @@
   function byId(id) { for (var i = 0; i < APPS.length; i++) if (APPS[i].id === id) return APPS[i]; return null; }
   function el(id) { return document.getElementById(id); }
 
+  /* App Store URL 에 유입 채널 캠페인 파라미터(pt / ct / mt)를 붙인다.
+     tracking.js 미로드 또는 providerToken 미설정 시에는 원본 URL 을 그대로 돌려준다. */
+  function trackedStoreUrl(url, appId) {
+    if (!url) return url;
+    try {
+      if (window.AZ_TRACKING && typeof window.AZ_TRACKING.buildStoreUrl === 'function') {
+        return window.AZ_TRACKING.buildStoreUrl(url, appId);
+      }
+    } catch (e) { /* fall back to the plain store URL */ }
+    return url;
+  }
+
   /* ── Deep-link lookup: canonical ?app=<id>; slug / English·Korean name accepted as fallback ── */
   function normKey(s) {
     return String(s == null ? '' : s).trim().toLowerCase()
@@ -194,6 +206,7 @@
       if (app) u.searchParams.set('app', appSlug(app));
       else u.searchParams.delete('app');
       u.hash = '';
+      /* utm_* / ch / ct 같은 추적 파라미터는 URLSearchParams 에 남아 있으므로 ?app= 변경 시에도 그대로 유지된다. */
       window.history.replaceState(null, '', u.pathname + u.search);
     } catch (e) { /* history unavailable */ }
   }
@@ -357,7 +370,7 @@
 
     grid.innerHTML = list.length ? list.map(function (a) {
       var live = a.status === 'live';
-      var storeUrl = pick(a.store);
+      var storeUrl = trackedStoreUrl(pick(a.store), a.id);
       var storeChip = (live && storeUrl)
         ? '<a class="store-chip" href="' + esc(storeUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(pick(a.name)) + ' ' + esc(t('card.store')) + '">' + esc(t('card.store')) + ' <span aria-hidden="true">↗</span></a>'
         : '';
@@ -394,7 +407,7 @@
   /* ── Modal ────────────────────────────────────────────────────── */
   function modalHTML(a) {
     var live = a.status === 'live';
-    var storeUrl = pick(a.store);
+    var storeUrl = trackedStoreUrl(pick(a.store), a.id);
     var genre = pick(a.genre);
     var shots = (a.shots || []).map(function (src, i) {
       return '<a href="' + src + '" target="_blank" rel="noopener" aria-label="' + esc(pick(a.name)) + ' screenshot ' + (i + 1) + '">' +

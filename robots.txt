@@ -1,5 +1,6 @@
 # AzLabs — robots.txt
 User-agent: *
 Allow: /
+Disallow: /go/
 
 Sitemap: https://azlabsapp.com/sitemap.xml
