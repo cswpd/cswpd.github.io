@@ -17,16 +17,21 @@
  *      When providerToken is empty (or not numeric) the original URL is
  *      returned untouched — no broken `pt=` parameter is ever attached.
  *
- *  ▶ Enable campaign attribution: fill `providerToken` below (one place),
- *    then run `python3 tools/az_tracking_generate.py` and deploy. Every card,
+ *  ▶ Campaign attribution is ON: `providerToken` below holds the account-wide
+ *    numeric Provider Token (verified 2026-12-24 in App Store Connect →
+ *    Analytics → Acquisition → Campaigns → "캠페인 링크 생성" for
+ *    무소비가계부 (광고제거), Apple ID 1670071216). If it ever changes: edit
+ *    below, run `python3 tools/az_tracking_generate.py` and deploy. Every card,
  *    modal button and /go/ page will carry pt / ct / mt=8 immediately.
  */
 (function (window) {
   'use strict';
 
   var CONFIG = {
-    /* ★ Apple App Store Provider Token (계정 고유 숫자). 이 한 곳만 채우면 됩니다. 비어 있으면 기본 URL 그대로. */
-    providerToken: '',
+    /* ★ Apple App Store Provider Token (계정 고유 숫자, 전 앱 공용).
+       출처: App Store Connect → 무소비가계부 (광고제거) → 분석 → 유입 경로 → 캠페인 → "캠페인 링크 생성" (2026-12-24 확인).
+       비어 있으면 기본 URL 그대로. */
+    providerToken: '119709464',
     defaultMt: '8',
     channels: ['threads', 'ppomppu', 'ruliweb', 'blog', 'dreamboat', 'x', 'reddit', 'ph', 'geeknews']
   };
