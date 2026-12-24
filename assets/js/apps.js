@@ -639,8 +639,8 @@ window.AZ_APPS = [
     slug: 'room-tidy-puzzle',
     status: 'soon',
     cat: 'arcade',
-    name: { ko: '싹정리', en: 'Room Tidy Puzzle' },
-    sub: { ko: 'Room Tidy Puzzle', en: '싹정리' },
+    name: { ko: '치우개', en: 'Room Tidy Puzzle' },
+    sub: { ko: 'Room Tidy Puzzle', en: '치우개' },
     tagline: {
       ko: '어질러진 방과 세계 곳곳의 공간을 차근차근 정리하는 오프라인 힐링 퍼즐 게임',
       en: 'A cozy offline room-tidying puzzle game across homes, workshops and imaginative worlds'
@@ -657,7 +657,7 @@ window.AZ_APPS = [
       'assets/screens/ssakjeongri-4.jpg'
     ],
     desc: {
-      ko: '싹정리는 어질러진 방을 내 손으로 말끔히 정리하는 오프라인 힐링 퍼즐 게임입니다. 우리 집 침실과 주방부터 마법사의 연구실, 우주 정거장, 인어의 궁전까지 24개 테마 공간과 25개의 제자리 찾기 방을 여유롭게 즐길 수 있습니다. 끌기(드래그)는 물론 톡 눌러 배치하는 간편 조작과 고대비·물건 이름 표시 등 세심한 접근성 설정을 지원합니다.',
+      ko: '치우개는 어질러진 방을 내 손으로 말끔히 정리하는 오프라인 힐링 퍼즐 게임입니다. 우리 집 침실과 주방부터 마법사의 연구실, 우주 정거장, 인어의 궁전까지 24개 테마 공간과 25개의 제자리 찾기 방을 여유롭게 즐길 수 있습니다. 끌기(드래그)는 물론 톡 눌러 배치하는 간편 조작과 고대비·물건 이름 표시 등 세심한 접근성 설정을 지원합니다.',
       en: 'Room Tidy Puzzle is a cozy offline tidying puzzle game where you sort messy rooms and put every item back in its place. Tidy 24 themed spaces on the World Map — from your bedroom and kitchen to a wizard’s lab, space station and mermaid palace — plus 25 classic rooms. Supports both drag and tap-to-place controls along with thoughtful accessibility options.'
     },
     bullets: {
