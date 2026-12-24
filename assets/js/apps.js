@@ -633,5 +633,52 @@ window.AZ_APPS = [
     },
     store: { ko: '', en: '' },
     badge: null
+  },
+  {
+    id: 'ssakjeongri',
+    slug: 'room-tidy-puzzle',
+    status: 'soon',
+    cat: 'arcade',
+    name: { ko: '싹정리', en: 'Room Tidy Puzzle' },
+    sub: { ko: 'Room Tidy Puzzle', en: '싹정리' },
+    tagline: {
+      ko: '어질러진 방과 세계 곳곳의 공간을 차근차근 정리하는 오프라인 힐링 퍼즐 게임',
+      en: 'A cozy offline room-tidying puzzle game across homes, workshops and imaginative worlds'
+    },
+    genre: { ko: '퍼즐 · 힐링', en: 'Puzzle · Cozy' },
+    accent: '#2A9A93',
+    accent2: '#F5C23C',
+    icon: 'assets/icons/ssakjeongri.png',
+    feature: 'assets/feature/ssakjeongri.jpg',
+    shots: [
+      'assets/screens/ssakjeongri-1.jpg',
+      'assets/screens/ssakjeongri-2.jpg',
+      'assets/screens/ssakjeongri-3.jpg',
+      'assets/screens/ssakjeongri-4.jpg'
+    ],
+    desc: {
+      ko: '싹정리는 어질러진 방을 내 손으로 말끔히 정리하는 오프라인 힐링 퍼즐 게임입니다. 우리 집 침실과 주방부터 마법사의 연구실, 우주 정거장, 인어의 궁전까지 24개 테마 공간과 25개의 제자리 찾기 방을 여유롭게 즐길 수 있습니다. 끌기(드래그)는 물론 톡 눌러 배치하는 간편 조작과 고대비·물건 이름 표시 등 세심한 접근성 설정을 지원합니다.',
+      en: 'Room Tidy Puzzle is a cozy offline tidying puzzle game where you sort messy rooms and put every item back in its place. Tidy 24 themed spaces on the World Map — from your bedroom and kitchen to a wizard’s lab, space station and mermaid palace — plus 25 classic rooms. Supports both drag and tap-to-place controls along with thoughtful accessibility options.'
+    },
+    bullets: {
+      ko: [
+        '세계 지도 모드: 5개 지역 24개 테마 공간 × 5단계 + 황금 열쇠로 여는 숨은 방(총 144스테이지)과 공간 꾸미기',
+        '공간별 20여 가지 고유 규칙 — 먼지 털기·마법약 조합·크기별 짐칸·손전등·무중력·부품 조립·꽃다발·단서 연결 등',
+        '제자리 찾기 모드: 25개 방 · 4가지 방식(일반·타임어택·릴랙스·타임 트라이얼) + 숨은 물건 찾기 · 오늘의 방 · 고객 의뢰',
+        '별로 여는 20종 장식 자유 꾸미기, 가구 세트 4종, 정리 사진 앨범, 업적 38종',
+        '세심한 접근성: 물건 이름 표시·고대비·움직임 줄이기·큰 글씨·타임어택 1.5배 여유·OS 설정 자동 연동',
+        '100% 오프라인 · 광고/계정/인앱 결제 없음 — 모든 도구와 꾸미기는 플레이 코인·별로 획득'
+      ],
+      en: [
+        'World Map: 5 regions, 24 themed spaces × 5 stages plus secret rooms unlocked with golden keys (144 stages total) and room redecorating',
+        '20+ unique space rules — dust wiping, potion recipes, size sorting, flashlight search, zero-gravity drift, robot assembly, bouquets and clues',
+        'Classic Mode: 25 rooms across 4 modes (Normal, Time Attack, Relax, Time Trial) plus Hidden Object, Daily Room and client commissions',
+        '20 star-unlocked decorations for free room decorating, 4 furniture sets, a completed-room photo album and 38 achievements',
+        'Thoughtful accessibility: item name labels, high contrast, reduced motion, large text, 1.5× extra time and OS preference sync',
+        '100% offline with no ads, no accounts and no in-app purchases — all tools and decor earned through play'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
   }
 ];
