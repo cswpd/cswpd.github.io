@@ -33,7 +33,7 @@
        비어 있으면 기본 URL 그대로. */
     providerToken: '119709464',
     defaultMt: '8',
-    channels: ['threads', 'ppomppu', 'ruliweb', 'blog', 'dreamboat', 'x', 'reddit', 'ph', 'geeknews']
+    channels: ['threads', 'ppomppu', 'ruliweb', 'blog', 'dreamboat', 'x', 'reddit', 'ph', 'geeknews', 'instagram', 'facebook', 'youtube']
   };
 
   var CFG = window.AZ_TRACKING || {};

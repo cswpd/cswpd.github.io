@@ -42,6 +42,9 @@ HUB_CHANNELS = [
     ("blog", "네이버 블로그"),
     ("dreamboat", "드림보트"),
     ("x", "X (Twitter)"),
+    ("instagram", "Instagram Reels"),
+    ("facebook", "Facebook Reels"),
+    ("youtube", "YouTube Shorts"),
 ]
 
 # 채널 × 주력 앱 직행(App Store 이동 + ct 캠페인 토큰): /go/<channel>/<appId>/
@@ -52,6 +55,9 @@ APP_ROUTES = {
     "blog": ["savingmoney", "locknote", "zombie"],
     "dreamboat": ["locknote", "savingmoney"],
     "x": ["savingmoney", "locknote", "zombie"],
+    "instagram": ["savingmoney", "locknote", "zombie"],
+    "facebook": ["savingmoney", "locknote", "zombie"],
+    "youtube": ["savingmoney", "locknote", "zombie"],
 }
 
 # 브리프에서 확정된 앱 ID (apps.js 파싱 결과와 대조)
