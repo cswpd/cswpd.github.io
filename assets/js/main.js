@@ -53,6 +53,7 @@
       'modal.soonBtn': '출시 준비 중', 'modal.soonNote': '지금 막바지 다듬기를 하고 있습니다. App Store에 올라오면 이 페이지에서 가장 먼저 소개할게요. 출시 소식을 먼저 받고 싶다면 이메일로 알려주세요.',
       'modal.soonMail': '출시 소식 문의하기', 'modal.close': '닫기', 'modal.hint': '스크린샷을 누르면 원본 크기로 열립니다.',
       'modal.aboutApp': '이 앱은 App Store에서 만나보실 수 있습니다.',
+      'modal.review': '미디어 리뷰', 'modal.reviewMore': '리뷰 읽기',
       'share.label': '공유', 'share.pageLabel': '이 페이지 공유', 'share.modalShare': '이 앱 공유',
       'share.copy': '링크 복사', 'share.x': 'X', 'share.threads': 'Threads', 'share.native': '공유하기',
       'share.aria.copy': '링크 복사', 'share.aria.x': 'X에 공유', 'share.aria.threads': 'Threads에 공유', 'share.aria.native': '공유하기',
@@ -100,6 +101,7 @@
       'modal.soonBtn': 'Coming soon', 'modal.soonNote': 'This app is in final polish. It will be introduced here as soon as it goes live on the App Store. Want a heads-up when it launches? Send us an email.',
       'modal.soonMail': 'Ask about release news', 'modal.close': 'Close', 'modal.hint': 'Tap a screenshot to open it full size.',
       'modal.aboutApp': 'This app is available on the App Store.',
+      'modal.review': 'Featured review', 'modal.reviewMore': 'Read the review',
       'share.label': 'Share', 'share.pageLabel': 'Share this page', 'share.modalShare': 'Share this app',
       'share.copy': 'Copy link', 'share.x': 'X', 'share.threads': 'Threads', 'share.native': 'Share',
       'share.aria.copy': 'Copy link', 'share.aria.x': 'Share on X', 'share.aria.threads': 'Share on Threads', 'share.aria.native': 'Share',
@@ -414,6 +416,16 @@
         '<img src="' + src + '" alt="' + esc(pick(a.name)) + ' screenshot ' + (i + 1) + '" loading="lazy"></a>';
     }).join('');
     var bullets = (pick(a.bullets) || []).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+    var review = a.review && a.review.url ? a.review : null;
+    var reviewHTML = review
+      ? '<div class="modal-review" style="--a:' + a.accent + '">' +
+          '<span class="modal-review-kicker">' + esc(t('modal.review')) + (review.source ? ' · ' + esc(review.source) : '') + '</span>' +
+          '<a class="modal-review-link" href="' + esc(review.url) + '" target="_blank" rel="noopener">' +
+            '<span class="modal-review-title">' + esc(pick(review.title)) + '</span>' +
+            '<span class="modal-review-cta">' + esc(pick(review.cta) || t('modal.reviewMore')) + ' <span aria-hidden="true">↗</span></span>' +
+          '</a>' +
+        '</div>'
+      : '';
 
     var actions = '';
     if (live && storeUrl) {
@@ -448,6 +460,7 @@
             (live && storeUrl ? '<span class="tag">' + esc(t('modal.aboutApp')) + '</span>' : '') + '</div>' +
           '<h4 class="mt">' + esc(t('modal.highlights')) + '</h4>' +
           '<ul class="bullets">' + bullets + '</ul>' +
+          reviewHTML +
           '<div class="modal-actions">' + actions + '</div>' +
           shareRowHTML(a) +
           (!live ? '<p class="soon-note">' + esc(t('modal.soonNote')) + '</p>' : '') +

@@ -1189,6 +1189,52 @@ html.can-native-share .share-native { display: inline-flex; }
   padding-top: 22px;
   border-top: 1px solid var(--line);
 }
+.modal-review {
+  margin-top: 22px;
+  padding: 14px 18px 15px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--a, #6ee7f2) 34%, transparent);
+  background: color-mix(in srgb, var(--a, #6ee7f2) 9%, rgba(255, 255, 255, 0.02));
+}
+.modal-review-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--a, #6ee7f2) 78%, #fff);
+}
+.modal-review-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.modal-review-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.modal-review-cta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--a, #6ee7f2) 82%, #fff);
+  white-space: nowrap;
+}
+.modal-review-link:hover .modal-review-title,
+.modal-review-link:hover .modal-review-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.modal-review-link:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
 .soon-note {
   margin-top: 16px;
   padding: 16px 18px;

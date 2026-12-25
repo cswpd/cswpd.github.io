@@ -275,6 +275,15 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6847136381',
       en: 'https://apps.apple.com/us/app/id6847136381'
     },
+    review: {
+      source: 'Dreamboat',
+      url: 'https://dreamboat.kr/discover/locknote-encrypted-memo-todo-app',
+      title: {
+        ko: '「Face ID로 잠그는 아이폰 암호화 메모 앱」',
+        en: '“Face ID로 잠그는 아이폰 암호화 메모 앱”'
+      },
+      cta: { ko: '리뷰 읽기', en: 'Read the review' }
+    },
     badge: null
   },
   {
