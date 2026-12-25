@@ -676,7 +676,7 @@ window.AZ_APPS = [
         '제자리 찾기 모드: 25개 방 · 4가지 방식(일반·타임어택·릴랙스·타임 트라이얼) + 숨은 물건 찾기 · 오늘의 방 · 고객 의뢰',
         '별로 여는 20종 장식 자유 꾸미기, 가구 세트 4종, 정리 사진 앨범, 업적 38종',
         '세심한 접근성: 물건 이름 표시·고대비·움직임 줄이기·큰 글씨·타임어택 1.5배 여유·OS 설정 자동 연동',
-        '100% 오프라인 · 광고/계정/인앱 결제 없음 — 모든 도구와 꾸미기는 플레이 코인·별로 획득'
+        '계정 없이 오프라인 플레이 가능 · 광고 제거 및 선택적 코인 팩 인앱 결제 지원'
       ],
       en: [
         'World Map: 5 regions, 24 themed spaces × 5 stages plus secret rooms unlocked with golden keys (144 stages total) and room redecorating',
@@ -684,7 +684,7 @@ window.AZ_APPS = [
         'Classic Mode: 25 rooms across 4 modes (Normal, Time Attack, Relax, Time Trial) plus Hidden Object, Daily Room and client commissions',
         '20 star-unlocked decorations for free room decorating, 4 furniture sets, a completed-room photo album and 38 achievements',
         'Thoughtful accessibility: item name labels, high contrast, reduced motion, large text, 1.5× extra time and OS preference sync',
-        '100% offline with no ads, no accounts and no in-app purchases — all tools and decor earned through play'
+        'Play offline with no account required · optional Remove Ads and coin-pack in-app purchases'
       ]
     },
     store: { ko: '', en: '' },
