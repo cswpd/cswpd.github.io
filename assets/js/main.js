@@ -23,8 +23,8 @@
       'hero.lead': '게임부터 가계부·메모·사진 정리까지. 기획·디자인·개발·출시까지 한 사람이 끝까지 만든 앱 컬렉션입니다.',
       'hero.cta1': '앱 둘러보기', 'hero.cta2': '출시 예정 신작 보기',
       'stat.apps': '개의 앱', 'stat.live': 'App Store 출시', 'stat.soon': '출시 예정', 'stat.own': '자체 제작',
-      'shelf.foot': 'App Store 출시 9종 + 출시 예정 6종',
-      'featured.eyebrow': 'COMING SOON', 'featured.h2': '곧 만나요, 여섯 개의 신작',
+      'shelf.foot': 'App Store 출시 9종 + 출시 예정 7종',
+      'featured.eyebrow': 'COMING SOON', 'featured.h2': '곧 만나요, 일곱 개의 신작',
       'featured.p': '가장 최근에 완성한 고완성도 상용화 앱입니다. 출시 준비가 끝나는 대로 App Store에서 만나보실 수 있어요.',
       'featured.link': '게임 카테고리 보기',
       'featured.badge': '출시 예정', 'featured.preview': '미리보기',
@@ -35,7 +35,7 @@
       'card.store': 'App Store', 'card.detail': '자세히', 'card.live': 'App Store', 'card.soon': '출시 예정',
       'about.eyebrow': 'ABOUT', 'about.h2': '만드는 사람',
       'about.p1': '<b>AzLabs</b>는 한 사람이 기획부터 디자인, 개발, 출시까지 끝까지 만드는 1인 앱 스튜디오입니다. 손에 들고 노는 짧은 순간이 조금 더 즐거워지도록, 작아도 완성도 있는 앱을 만듭니다.',
-      'about.p2': '수백 개의 프로토타입과 50여 종의 상용화 앱을 거쳐, 지금은 가장 완성도 높은 15종을 이곳에 모았습니다. App Store에는 9종이 올라가 있고, 여섯 개의 신작이 출시를 기다리고 있습니다.',
+      'about.p2': '수백 개의 프로토타입과 50여 종의 상용화 앱을 거쳐, 지금은 가장 완성도 높은 16종을 이곳에 모았습니다. App Store에는 9종이 올라가 있고, 일곱 개의 신작이 출시를 기다리고 있습니다.',
       'about.p3': '광고는 최소한으로, 오프라인에서도 끊기지 않게, 한국어와 영어를 처음부터 함께. 출시는 끝이 아니라 시작이라고 생각하며 꾸준히 다듬습니다.',
       'about.role': '개발자 · App Store 개발자명 SuWon Choi',
       'pr1.t': '한 손에 들어오는 완성도', 'pr1.d': '작은 화면에서도 넘침 없이, 처음 열어도 바로 이해되는 흐름을 먼저 다듬습니다.',
@@ -61,7 +61,7 @@
       'share.pageText': 'AzLabs — 게임부터 생활 도구까지, 한 사람이 직접 만든 앱 컬렉션',
       'mail.subject': '[AzLabs] 출시 소식 문의: ',
       'title': 'AzLabs — 게임부터 생활 도구까지, 직접 만든 앱 포트폴리오',
-      'desc': '게임부터 가계부·메모·사진 정리, LED 전광판까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 AzLabs. App Store 출시 9종과 출시 예정 신작 6종을 만나보세요.'
+      'desc': '게임부터 가계부·메모·사진 정리, LED 전광판까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 AzLabs. App Store 출시 9종과 출시 예정 신작 7종을 만나보세요.'
     },
     en: {
       'skip': 'Skip to content',
@@ -71,8 +71,8 @@
       'hero.lead': 'From games to budgeting, notes and photo cleanup — a collection of apps conceived, designed, built and shipped by one developer.',
       'hero.cta1': 'Browse all apps', 'hero.cta2': 'See what’s coming',
       'stat.apps': 'apps in total', 'stat.live': 'live on the App Store', 'stat.soon': 'coming soon', 'stat.own': 'self-made',
-      'shelf.foot': '9 live on the App Store + 6 coming soon',
-      'featured.eyebrow': 'COMING SOON', 'featured.h2': 'Six new titles on the way',
+      'shelf.foot': '9 live on the App Store + 7 coming soon',
+      'featured.eyebrow': 'COMING SOON', 'featured.h2': 'Seven new titles on the way',
       'featured.p': 'Our newest high-craft releases, in final preparation. They will appear on the App Store as soon as they are ready.',
       'featured.link': 'Browse the games',
       'featured.badge': 'Coming soon', 'featured.preview': 'Preview',
@@ -83,7 +83,7 @@
       'card.store': 'App Store', 'card.detail': 'Details', 'card.live': 'App Store', 'card.soon': 'Coming soon',
       'about.eyebrow': 'ABOUT', 'about.h2': 'The maker',
       'about.p1': '<b>AzLabs</b> is a one-person studio where a single developer conceives, designs, builds and ships every app from start to finish. The goal is simple: make the small moments on your phone a little more enjoyable, with apps that are compact but carefully finished.',
-      'about.p2': 'After hundreds of prototypes and more than fifty polished releases, the fifteen most complete apps are gathered here — nine live on the App Store today, with six new titles on the way.',
+      'about.p2': 'After hundreds of prototypes and more than fifty polished releases, the sixteen most complete apps are gathered here — nine live on the App Store today, with seven new titles on the way.',
       'about.p3': 'Ads kept to a minimum, apps that work offline, and Korean and English built in from day one. Launch is the start, not the end — updates keep coming.',
       'about.role': 'Developer · App Store seller name SuWon Choi',
       'pr1.t': 'Crafted for one hand', 'pr1.d': 'Small screens first: no clutter, no overflow, and a flow you understand on first launch.',
@@ -109,7 +109,7 @@
       'share.pageText': 'AzLabs — games, utilities and everyday tools, crafted by one developer',
       'mail.subject': '[AzLabs] Release news request: ',
       'title': 'AzLabs — Games, utilities and everyday tools by one developer',
-      'desc': 'From games to budgeting, notes and LED banners — apps conceived, designed, built and shipped by one developer. 9 live on the App Store, 6 coming soon.'
+      'desc': 'From games to budgeting, notes and LED banners — apps conceived, designed, built and shipped by one developer. 9 live on the App Store, 7 coming soon.'
     }
   };
 

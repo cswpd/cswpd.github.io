@@ -430,6 +430,48 @@ window.AZ_APPS = [
 
   /* ───────────────────────── 출시 예정 ───────────────────────── */
   {
+    id: 'gwichamrok',
+    slug: 'gwichamrok',
+    status: 'soon',
+    cat: 'game',
+    name: { ko: '귀참록', en: 'Gwichamrok' },
+    sub: { ko: 'Gwichamrok', en: '귀참록' },
+    tagline: {
+      ko: '조선의 밤을 떠도는 귀신을 베어라 — 검계·착호군·만신을 바꿔 가며 싸우는 액션 RPG',
+      en: 'Cut down the spirits haunting Joseon nights — an action RPG of three interchangeable hunters'
+    },
+    genre: { ko: '액션 · 롤플레잉', en: 'Action · RPG' },
+    accent: '#E5484D',
+    accent2: '#F2B63C',
+    icon: 'assets/icons/gwichamrok.png',
+    feature: 'assets/feature/gwichamrok.jpg',
+    shots: ['assets/screens/gwichamrok-1.jpg', 'assets/screens/gwichamrok-2.jpg', 'assets/screens/gwichamrok-3.jpg', 'assets/screens/gwichamrok-4.jpg'],
+    desc: {
+      ko: '귀참록은 비 내리는 관아, 달 없는 여우고개, 안개 낀 무덤가를 배경으로 귀신과 맞서는 액션 RPG입니다. 큰 칼의 검계, 화승총과 덫의 착호군, 부적과 넋의 만신을 싸우다 말고 바꿔 가며, 장비에 한자를 새겨 글귀의 힘을 깨우세요.',
+      en: 'Gwichamrok is an action RPG set in rain-soaked magistrate offices, moonless fox passes and foggy graveyards. Swap mid-fight between the greatsword Geomgye, the musket-and-trap Chakho hunter and the talisman-wielding Mansin shaman, and engrave hanja into your gear to awaken phrase powers.'
+    },
+    bullets: {
+      ko: [
+        '검계·착호군·만신 — 싸우다 말고 바꾸는 세 사람, 각자 다른 무기·기술',
+        '장비 8칸과 한자를 새긴 글자돌 15가지, 風林火山 글귀 조합',
+        '벼리기·홈 뚫기·옵션 다시 새기기로 만드는 나만의 장비',
+        '외뿔 야차·구미호·강림차사 — 옛이야기 속 두목들과의 대결',
+        '오프라인 플레이, 광고 없음, 피 표현·진동 끄기 지원',
+        '선택형 클라우드 저장으로 기기 간 기록 백업'
+      ],
+      en: [
+        'Geomgye, Chakho and Mansin — three hunters you swap between mid-fight, each with distinct weapons and skills',
+        '8 gear slots and 15 hanja-engraved letter stones, with phrase combos like Wind-Forest-Fire-Mountain',
+        'Forge, socket and re-engrave options to build your own equipment',
+        'Bosses from Korean folklore — the one-horned yaksha, the nine-tailed fox and the reaper Gangrim',
+        'Offline play, no ads, optional blood effects and haptics',
+        'Optional cloud saves to back up your progress across devices'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  },
+  {
     id: 'clearsector',
     slug: 'clear-sector',
     status: 'soon',
