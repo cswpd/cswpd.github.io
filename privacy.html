@@ -110,7 +110,7 @@
             <thead><tr><th>구분</th><th>앱</th><th>기기 밖으로 나가는 정보</th></tr></thead>
             <tbody>
               <tr><td>게임</td><td>좀비특공대, 로그아처, 소울로그, 출시 예정 게임</td><td>원칙적으로 없음. 좀비특공대는 이용자가 Google·Apple 로그인을 선택한 경우에 한해 계정 식별자와 클라우드 저장 데이터가 전송됩니다. 인앱 결제는 Apple이 처리합니다.</td></tr>
-              <tr><td>퍼즐 게임</td><td>치우개</td><td>게임 진행도와 설정은 기기에만 저장됩니다. Google AdMob 광고(보상형·전면)를 표시하며, 이때 광고 식별자(기기 ID)·사용 데이터·진단 정보가 Google에 의해 처리·추적에 사용될 수 있습니다. 인앱 결제(광고 제거·코인 팩)는 Apple이 처리하며, ‘광고 제거’ 구매 시 전면 광고가 표시되지 않습니다.</td></tr>
+              <tr><td>퍼즐 게임</td><td>치우개</td><td>게임 진행도와 설정은 기기에만 저장됩니다. Google AdMob 광고(보상형·전면)를 표시하며, 이때 광고 식별자(기기 ID)·사용 데이터·진단 정보가 Google에 의해 처리·추적에 사용될 수 있습니다. Firebase(Google)는 앱 진단(충돌 데이터·성능 데이터)에만 사용되며, 이 데이터는 이용자와 연결되지 않습니다. 인앱 결제(광고 제거·코인 팩)는 Apple이 처리하며, ‘광고 제거’ 구매 시 전면 광고가 표시되지 않습니다.</td></tr>
               <tr><td>가계부</td><td>무소비가계부+, 무소비가계부 (광고제거)</td><td>이용자가 입력한 기록은 기기에만 저장됩니다. 무료 버전(무소비가계부+)은 Google AdMob 광고를 표시하며, 이때 광고 식별자·기기 정보·IP 주소가 Google에 의해 처리될 수 있습니다. (광고제거) 버전은 광고가 없고 iCloud 백업을 지원합니다.</td></tr>
               <tr><td>메모</td><td>락노트</td><td>동기화를 켠 경우 암호문만 전송됩니다. 암호화 키는 기기에 보관되며 개발자는 내용을 복호화할 수 없습니다.</td></tr>
               <tr><td>사진 정리·학습</td><td>MintSwipe, 보카차임</td><td>없음. 사진첩 접근과 학습 기록은 기기 안에서만 처리됩니다.</td></tr>
@@ -127,12 +127,13 @@
           <li>위치 정보, 주소록, 마이크, 건강 데이터를 수집하지 않습니다.</li>
           <li>사진첩 접근(MintSwipe)은 사진을 분류·삭제하기 위한 기기 내 처리에만 사용되며, 사진이 외부로 전송되지 않습니다.</li>
           <li>선택적 로그인(좀비특공대): Google 또는 Apple 로그인을 선택하면 계정 식별자(이메일 주소 또는 Apple의 비공개 릴레이 주소)와 게임 진행 데이터가 Google Firebase Authentication·Cloud Firestore에 저장됩니다. 로그인하지 않아도 게스트 모드로 게임을 즐길 수 있습니다.</li>
+          <li>앱 진단(치우개): 충돌 데이터(충돌 보고)와 성능 데이터가 Firebase(Google)로 전송되어 앱 진단 목적으로만 사용됩니다. 로그인·계정·클라우드 저장은 없으며, 게임 진행 데이터는 서버로 전송되지 않고 진단 데이터는 이용자와 연결되지 않습니다.</li>
         </ul>
       </section>
 
       <section id="ko-3">
         <h2>3. 기기에만 저장되는 정보</h2>
-        <p>게임 진행도와 기록, 가계부 내역, 메모·할 일, 사진 정리 기록, 학습 진도, 언어·사운드·접근성 설정은 이용자의 기기 저장소에만 보관됩니다. 치우개(Room Tidy Puzzle)의 스테이지 기록·코인·업적·꾸미기 배치와 접근성 설정 역시 기기 내 로컬 데이터베이스에만 저장되며 외부로 전송되지 않습니다. 이용자가 직접 백업·내보내기를 실행하지 않는 한 기기 밖으로 나가지 않습니다. 앱을 삭제하면 기기에 저장된 데이터도 함께 삭제됩니다(기기 백업을 켠 경우 운영체제의 백업 정책을 따릅니다).</p>
+        <p>게임 진행도와 기록, 가계부 내역, 메모·할 일, 사진 정리 기록, 학습 진도, 언어·사운드·접근성 설정은 이용자의 기기 저장소에만 보관됩니다. 치우개(Room Tidy Puzzle)의 스테이지 기록·코인·업적·꾸미기 배치와 접근성 설정 역시 기기 내 로컬 데이터베이스에만 저장되며 외부로 전송되지 않습니다. 다만 앱의 안정성 진단을 위한 충돌 데이터·성능 데이터만 Firebase(Google)로 전송되며 이용자와 연결되지 않습니다. 이용자가 직접 백업·내보내기를 실행하지 않는 한 기기 밖으로 나가지 않습니다. 앱을 삭제하면 기기에 저장된 데이터도 함께 삭제됩니다(기기 백업을 켠 경우 운영체제의 백업 정책을 따릅니다).</p>
       </section>
 
       <section id="ko-4">
@@ -165,6 +166,7 @@
           <li><strong>락노트 동기화 데이터</strong>: 데이터 삭제를 요청하거나 계정을 삭제하면 지체 없이 삭제합니다.</li>
           <li><strong>좀비특공대 클라우드 저장</strong>: 앱 내 계정 삭제 시 함께 삭제됩니다. 로그인하지 않은 게스트 데이터는 기기에만 저장됩니다.</li>
           <li><strong>광고·결제 기록</strong>: Apple 및 Google의 정책에 따라 보관됩니다.</li>
+          <li><strong>앱 진단 데이터</strong>: 충돌·성능 데이터는 Firebase(Google)의 정책에 따라 보관되며 이용자와 연결되지 않습니다.</li>
         </ul>
       </section>
 
@@ -201,7 +203,7 @@
             <thead><tr><th>Type</th><th>Apps</th><th>Data that leaves your device</th></tr></thead>
             <tbody>
               <tr><td>Games</td><td>Zombie Commando (좀비특공대), Rogue Archer (로그아처), SoulLog (소울로그), upcoming games</td><td>None by default. In Zombie Commando, an account identifier and cloud-save data are sent only if you choose to sign in with Google or Apple. In-app purchases are processed by Apple.</td></tr>
-              <tr><td>Puzzle games</td><td>Room Tidy Puzzle (치우개)</td><td>Game progress and settings stay on your device only. The app displays Google AdMob ads (rewarded and interstitial), where Google may process an advertising/device identifier (used for tracking), usage data and diagnostics. In-app purchases (Remove Ads and coin packs) are processed by Apple; buying Remove Ads disables interstitial ads.</td></tr>
+              <tr><td>Puzzle games</td><td>Room Tidy Puzzle (치우개)</td><td>Game progress and settings stay on your device only. The app displays Google AdMob ads (rewarded and interstitial), where Google may process an advertising/device identifier (used for tracking), usage data and diagnostics. Firebase (Google) is used for app diagnostics only (crash data and performance data), and this data is not linked to you. In-app purchases (Remove Ads and coin packs) are processed by Apple; buying Remove Ads disables interstitial ads.</td></tr>
               <tr><td>Budgeting</td><td>No-Spend Budget+ (무소비가계부+), Saving Money (Remove Ads)</td><td>What you enter is stored on your device only. The free edition (No-Spend Budget+) shows Google AdMob ads, in which Google may process an advertising identifier, device information and IP address. Saving Money (Remove Ads) has no ads and supports iCloud backup.</td></tr>
               <tr><td>Notes</td><td>LockNote (락노트)</td><td>When sync is enabled, only ciphertext is transmitted. The encryption key stays on your device, so the developer cannot decrypt your notes.</td></tr>
               <tr><td>Photos &amp; study</td><td>MintSwipe, VocaChime (보카차임)</td><td>None. Photo-library access and study records are handled entirely on your device.</td></tr>
@@ -218,12 +220,13 @@
           <li>We do not collect location, contacts, microphone or health data.</li>
           <li>Photo-library access (MintSwipe) is used only to sort and delete photos on your device. Photos are never uploaded.</li>
           <li>Optional sign-in (Zombie Commando): if you choose Google or Apple sign-in, your account identifier (email address or Apple’s private relay address) and game progress are stored in Google Firebase Authentication and Cloud Firestore. You can play in guest mode without signing in.</li>
+          <li>App diagnostics (Room Tidy Puzzle): crash data (crash reports) and performance data are sent to Firebase (Google) and used for app diagnostics only. There is no sign-in, account or cloud storage; game progress is not sent to any server, and the diagnostic data is not linked to you.</li>
         </ul>
       </section>
 
       <section id="en-3">
         <h2>3. Stored on your device</h2>
-        <p>Game progress and records, budget entries, notes and to-dos, photo-cleanup history, study progress, and language, sound and accessibility settings are kept only in your device’s storage. In Room Tidy Puzzle (치우개), stage progress, coins, achievements, decor layouts and accessibility settings are stored exclusively in an on-device local database and never leave the device. They do not leave the device unless you run a backup or export yourself. Deleting an app also deletes the data stored by it (if device backup is enabled, your operating system’s backup policy applies).</p>
+        <p>Game progress and records, budget entries, notes and to-dos, photo-cleanup history, study progress, and language, sound and accessibility settings are kept only in your device’s storage. In Room Tidy Puzzle (치우개), stage progress, coins, achievements, decor layouts and accessibility settings are stored exclusively in an on-device local database and never leave the device. Only crash data and performance data for app stability diagnostics are sent to Firebase (Google), and they are not linked to you. They do not leave the device unless you run a backup or export yourself. Deleting an app also deletes the data stored by it (if device backup is enabled, your operating system’s backup policy applies).</p>
       </section>
 
       <section id="en-4">
@@ -256,6 +259,7 @@
           <li><strong>LockNote sync data</strong>: deleted without delay when you request deletion or delete your account.</li>
           <li><strong>Zombie Commando cloud save</strong>: deleted together with your account in the app. Guest data is stored only on the device.</li>
           <li><strong>Ad and purchase records</strong>: retained according to Apple’s and Google’s policies.</li>
+          <li><strong>App diagnostic data</strong>: crash and performance data are retained according to Firebase (Google)’s policies and are not linked to you.</li>
         </ul>
       </section>
 
