@@ -430,6 +430,50 @@ window.AZ_APPS = [
 
   /* ───────────────────────── 출시 예정 ───────────────────────── */
   {
+    id: 'huegate',
+    slug: 'huegate',
+    status: 'soon',
+    cat: 'arcade',
+    name: { ko: '휴게이트', en: 'HueGate' },
+    sub: { ko: 'HueGate', en: '휴게이트' },
+    tagline: {
+      ko: '색이 맞아야 문이 열린다 — 블록을 같은 색 게이트로 밀어내는 오프라인 색 블록 퍼즐',
+      en: 'The gate opens only for its own colour — an offline colour-block escape puzzle'
+    },
+    genre: { ko: '퍼즐 · 두뇌', en: 'Puzzle · Brain' },
+    accent: '#7C6CFF',
+    accent2: '#FF6B5E',
+    icon: 'assets/icons/huegate.png',
+    feature: 'assets/feature/huegate.jpg',
+    shots: ['assets/screens/huegate-1.jpg', 'assets/screens/huegate-2.jpg', 'assets/screens/huegate-3.jpg', 'assets/screens/huegate-4.jpg'],
+    desc: {
+      ko: '휴게이트는 블록을 끌어 같은 색 게이트까지 밀어 넣는 색 블록 탈출 퍼즐입니다. 색 변환 스위치를 밟으면 블록의 색이 바뀌고, 생성기가 내놓은 블록까지 모두 같은 색 게이트로 보내야 한 판이 끝납니다. 접착·워프 포털 같은 기믹을 풀어 가며, 이동 수 제한도 타이머 압박도 없이 즐기세요.',
+      en: 'HueGate is a colour-block escape puzzle: drag blocks into the gate of the same colour to send them through. Step on a colour switch to change a block colour, and send every block a generator releases through its matching gate to clear the board. Work through sticky and warp portal gimmicks — with no move limits and no timer pressure.'
+    },
+    bullets: {
+      ko: [
+        '같은 색 게이트로 블록을 밀어내는 색 블록 탈출 퍼즐',
+        '색 변환 스위치·생성기·접착·워프 포털 기믹과 콤보',
+        '이동 수 제한·타이머 압박 없는 퍼즐 — 되돌리기·다시·힌트·망치',
+        '난이도 구간(어려움·마스터)과 스테이지별 ★ 1~3개',
+        '색약 심볼 모드 — 색 위에 ●▲■★◆ 모양을 함께 표시',
+        '광고 없음 · 오프라인 플레이 · 선택형 클라우드 저장(Firebase 로그인)',
+        '선택형 인앱 결제(코인·망치 팩, 후원자 팩)와 구매 복원, JSON/CSV 백업'
+      ],
+      en: [
+        'A colour-block escape puzzle — drag blocks into the gate of the same colour',
+        'Colour switches, generators, sticky blocks and warp portals, plus combos',
+        'No move limits or timer pressure — undo, restart, hints and hammer boosters',
+        'Difficulty bands including Hard and Master, with 1–3 stars per stage',
+        'Colour-blind symbol mode — shapes shown on top of every colour',
+        'No ads, offline play and optional cloud save via Firebase sign-in',
+        'Optional in-app purchases (coin & hammer packs, Supporter Pack), Restore Purchases and JSON/CSV backup'
+      ]
+    },
+    store: { ko: '', en: '' },
+    badge: null
+  },
+  {
     id: 'gwichamrok',
     slug: 'gwichamrok',
     status: 'soon',
