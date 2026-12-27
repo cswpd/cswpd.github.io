@@ -50,23 +50,25 @@ HUB_CHANNELS = [
 
 # 채널 × 주력 앱 직행(App Store 이동 + ct 캠페인 토큰): /go/<channel>/<appId>/
 APP_ROUTES = {
-    "threads": ["savingmoney", "locknote", "zombie"],
-    "ppomppu": ["savingmoney", "locknote", "zombie"],
-    "ruliweb": ["zombie", "savingmoney", "locknote"],
-    "blog": ["savingmoney", "locknote", "zombie"],
-    "dreamboat": ["locknote", "savingmoney"],
-    "x": ["savingmoney", "locknote", "zombie"],
-    "instagram": ["savingmoney", "locknote", "zombie"],
-    "facebook": ["savingmoney", "locknote", "zombie"],
-    "youtube": ["savingmoney", "locknote", "zombie"],
-    "web": ["savingmoney"],
+    "threads": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "ppomppu": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "ruliweb": ["zombie", "savingmoney", "locknote", "chiugae"],
+    "blog": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "dreamboat": ["locknote", "savingmoney", "chiugae"],
+    "x": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "instagram": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "facebook": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "youtube": ["savingmoney", "locknote", "zombie", "chiugae"],
+    "web": ["savingmoney", "chiugae"],
 }
 
 # 브리프에서 확정된 앱 ID (apps.js 파싱 결과와 대조)
+# chiugae 는 apps.js 의 ssakjeongri 항목(aliases: ['chiugae'])을 가리킨다.
 EXPECTED_APP_IDS = {
     "savingmoney": "6841354800",
     "locknote": "6847136381",
     "zombie": "6847444009",
+    "chiugae": "6851685817",
 }
 
 CT_RE = re.compile(r"^[a-z0-9_-]{1,30}$")
@@ -103,9 +105,10 @@ def load_apps(apps_js: Path) -> dict[str, dict]:
         sm = re.search(r"store:\s*\{\s*ko:\s*'([^']*)'\s*,\s*en:\s*'([^']*)'\s*\}", block)
         nm = re.search(r"name:\s*\{\s*ko:\s*'([^']*)'\s*,\s*en:\s*'([^']*)'\s*\}", block)
         st = re.search(r"^\s*status:\s*'([^']+)'", block, re.M)
+        am = re.search(r"^\s*aliases:\s*\[([^\]]*)\]", block, re.M)
         if not idm:
             continue
-        apps[idm.group(1)] = {
+        entry = {
             "id": idm.group(1),
             "status": st.group(1) if st else "",
             "name_ko": nm.group(1) if nm else idm.group(1),
@@ -113,6 +116,11 @@ def load_apps(apps_js: Path) -> dict[str, dict]:
             "store_ko": sm.group(1) if sm else "",
             "store_en": sm.group(2) if sm else "",
         }
+        apps[entry["id"]] = entry
+        # aliases (예: ssakjeongri → chiugae) 는 /go/ 라우트 키로도 쓸 수 있게 별칭 등록
+        if am:
+            for alias in re.findall(r"'([^']+)'", am.group(1)):
+                apps.setdefault(alias, dict(entry, id=alias))
     return apps
 
 
