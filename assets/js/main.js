@@ -376,7 +376,7 @@
 
     grid.innerHTML = list.length ? list.map(function (a) {
       var live = a.status === 'live';
-      var storeUrl = trackedStoreUrl(pick(a.store), a.id);
+      var storeUrl = trackedStoreUrl(pick(a.store), a.trackId || a.id);
       var storeChip = (live && storeUrl)
         ? '<a class="store-chip" href="' + esc(storeUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(pick(a.name)) + ' ' + esc(t('card.store')) + '">' + esc(t('card.store')) + ' <span aria-hidden="true">↗</span></a>'
         : '';
@@ -413,7 +413,7 @@
   /* ── Modal ────────────────────────────────────────────────────── */
   function modalHTML(a) {
     var live = a.status === 'live';
-    var storeUrl = trackedStoreUrl(pick(a.store), a.id);
+    var storeUrl = trackedStoreUrl(pick(a.store), a.trackId || a.id);
     var genre = pick(a.genre);
     var shots = (a.shots || []).map(function (src, i) {
       return '<a href="' + src + '" target="_blank" rel="noopener" aria-label="' + esc(pick(a.name)) + ' screenshot ' + (i + 1) + '">' +

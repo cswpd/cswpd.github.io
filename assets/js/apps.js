@@ -2,6 +2,8 @@
  * AzLabs — 앱 카탈로그 데이터
  * 새 앱을 추가할 때는 아래 배열에 객체 하나를 추가하면 카드·필터·상세 모달이 자동으로 반영됩니다.
  *  - slug:   딥링크 보조 별칭(영문 슬러그). 정식 딥링크는 id 사용: https://azlabsapp.com/?app=<id> (예: ?app=zombie) — slug·영문/한글 이름도 함께 매칭됩니다
+ *  - trackId: (선택) /go/ 추적과 캠페인 ct 토큰에 쓰는 앱 키. 없으면 id 사용
+ *             예: 치우개(ssakjeongri) → trackId: 'chiugae' (ct = <채널>_chiugae)
  *  - status: 'live' (App Store 출시) | 'soon' (출시 예정)
  *  - cat:    'game' (게임·전략) | 'arcade' (퍼즐·아케이드) | 'util' (유틸리티·생산성)
  *  - store:  출시 앱은 국가별 App Store URL, 출시 예정 앱은 빈 문자열("")로 두면 "출시 준비 중"으로 표시됩니다.
@@ -431,6 +433,7 @@ window.AZ_APPS = [
     id: 'ssakjeongri',
     slug: 'room-tidy-puzzle',
     aliases: ['chiugae'],
+    trackId: 'chiugae',
     status: 'live',
     cat: 'arcade',
     name: { ko: '치우개', en: 'Room Tidy Puzzle' },
