@@ -45,6 +45,7 @@ HUB_CHANNELS = [
     ("instagram", "Instagram Reels"),
     ("facebook", "Facebook Reels"),
     ("youtube", "YouTube Shorts"),
+    ("web", "웹 (챌린지 페이지)"),
 ]
 
 # 채널 × 주력 앱 직행(App Store 이동 + ct 캠페인 토큰): /go/<channel>/<appId>/
@@ -58,6 +59,7 @@ APP_ROUTES = {
     "instagram": ["savingmoney", "locknote", "zombie"],
     "facebook": ["savingmoney", "locknote", "zombie"],
     "youtube": ["savingmoney", "locknote", "zombie"],
+    "web": ["savingmoney"],
 }
 
 # 브리프에서 확정된 앱 ID (apps.js 파싱 결과와 대조)

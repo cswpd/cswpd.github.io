@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 무지출 챌린지 빙고 — AzLabs</title>
+<meta name="description" content="2027 새해 무지출 챌린지 빙고판. 25칸 도장을 채우고 내 빙고판 이미지로 저장·공유해 보세요. 100% 무료, 로그인 없음, 광고 없음.">
+<meta name="keywords" content="2027 무지출, 무지출 챌린지, 새해 다짐, 빙고, 무지출 빙고, 가계부, 절약, AzLabs">
+<meta name="author" content="SuWon Choi">
+<meta name="theme-color" content="#F4EEE2">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azlabsapp.com/challenge-2027/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/icons/savingmoney.png">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AzLabs">
+<meta property="og:title" content="2027 무지출 챌린지 빙고 · AzLabs">
+<meta property="og:description" content="25칸 도장을 채우고, 내 빙고판 이미지로 저장·공유! 100% 무료 · 로그인 없음 · 광고 없음.">
+<meta property="og:url" content="https://azlabsapp.com/challenge-2027/">
+<meta property="og:image" content="https://azlabsapp.com/challenge-2027/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 무지출 챌린지 빙고 — AzLabs">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 무지출 챌린지 빙고 · AzLabs">
+<meta name="twitter:description" content="25칸 도장을 채우고, 내 빙고판 이미지로 저장·공유! 100% 무료 · 로그인 없음 · 광고 없음.">
+<meta name="twitter:image" content="https://azlabsapp.com/challenge-2027/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 무지출 챌린지 빙고",
+  "url": "https://azlabsapp.com/challenge-2027/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "description": "2027 새해 무지출 챌린지 빙고판. 25칸 도장을 채우고 내 빙고판 이미지로 저장·공유해 보세요.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "AzLabs", "url": "https://azlabsapp.com/" }
+}
+</script>
+
+<style>
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/PretendardVariable.woff2') format('woff2-variations'),
+       url('../assets/fonts/PretendardVariable.woff2') format('woff2');
+}
+:root {
+  --cream: #F4EEE2;
+  --card: #FFFDF8;
+  --card-2: #FFF9EE;
+  --line: #ECE2CF;
+  --line-2: #E3D8C2;
+  --ink: #17261F;
+  --ink-2: #2A3A34;
+  --muted: #6B7772;
+  --muted-2: #8A958F;
+  --emerald: #0F9D6B;
+  --emerald-2: #10B981;
+  --mint: #34D399;
+  --mint-soft: #E4F7EE;
+  --coral: #FF5A3C;
+  --coral-soft: #FFEDE6;
+  --amber: #FFB020;
+  --radius: 22px;
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 380px at 8% -4%, rgba(52, 211, 153, 0.20), transparent 62%),
+    radial-gradient(520px 420px at 100% 22%, rgba(255, 176, 32, 0.14), transparent 60%),
+    radial-gradient(620px 520px at 50% 104%, rgba(255, 122, 89, 0.16), transparent 64%);
+}
+button, input { font-family: inherit; }
+.page {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 14px 14px 40px;
+  position: relative;
+}
+
+/* ── Top bar ─────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #1b1205;
+  background: linear-gradient(135deg, #ffb020, #ff5a3c);
+  box-shadow: 0 6px 14px -6px rgba(255, 120, 40, 0.6);
+  flex: none;
+}
+.brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
+.brand-name span { color: var(--emerald); }
+.top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+}
+
+/* ── Hero ────────────────────────────────────────────── */
+.hero { text-align: center; margin-top: 20px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: #0B7A56;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--coral);
+  display: inline-block;
+}
+.hero h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(30px, 9.2vw, 40px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--emerald);
+  background: linear-gradient(transparent 64%, rgba(52, 211, 153, 0.32) 64%);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.hero .lead {
+  margin: 0 auto;
+  max-width: 330px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* ── Stats ───────────────────────────────────────────── */
+.statbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 11px 4px 10px;
+  box-shadow: 0 14px 30px -24px rgba(70, 50, 10, 0.5);
+}
+.stat { text-align: center; position: relative; min-width: 0; }
+.stat + .stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--line);
+}
+.stat strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transform-origin: 50% 60%;
+}
+.stat strong small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-2);
+  letter-spacing: -0.01em;
+}
+.stat span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted-2);
+  letter-spacing: 0.01em;
+}
+.stat strong.bump { animation: bump 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+/* ── Goal ────────────────────────────────────────────── */
+.goal-card {
+  margin-top: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 12px 12px;
+}
+.goal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.goal-title { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.goal-progress { font-size: 11.5px; font-weight: 700; color: var(--emerald); text-align: right; }
+.goal-progress.done { color: #D24A2C; }
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #F1EADC;
+}
+.seg {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 2px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg b { font-weight: 900; color: inherit; }
+.seg[aria-checked="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(70, 50, 10, 0.14);
+}
+.seg[aria-checked="true"] b { color: var(--emerald); }
+.seg:focus-visible { outline: 2px solid var(--emerald); outline-offset: 1px; }
+.goal-meter {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: #EFE7D6;
+  overflow: hidden;
+}
+.goal-meter i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--mint), var(--emerald));
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+}
+.goal-meter.done i { background: linear-gradient(90deg, #FFB020, #FF5A3C); }
+
+/* ── Board ───────────────────────────────────────────── */
+.board-card {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 10px 6px;
+  box-shadow: 0 22px 44px -30px rgba(70, 50, 10, 0.55);
+}
+.board-wrap { position: relative; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  position: relative;
+  touch-action: manipulation;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1 / 1.07;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card-2);
+  box-shadow: inset 0 0 0 1.2px #E8DEC8;
+  color: #27362F;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.25s, box-shadow 0.25s;
+}
+.tile:active { transform: scale(0.94); }
+.tile:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.tile .txt { position: relative; z-index: 1; display: block; transition: opacity 0.22s; }
+.tile .free {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #FFD36B, #FFB020);
+  color: #5E3A00;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+.tile.is-center { background: #FFF7E3; box-shadow: inset 0 0 0 1.4px #F2C35C; }
+.tile.is-center.is-stamped {
+  background: linear-gradient(155deg, #E3F8EE 0%, #FFF4D9 100%);
+  box-shadow: inset 0 0 0 1.5px #10B981, 0 4px 10px -6px rgba(16, 185, 129, 0.5);
+}
+.tile.is-center.is-stamped .txt { opacity: 1; }
+.tile.is-center.is-stamped::after {
+  content: '\2713';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #10B981;
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  z-index: 2;
+}
+.tile.is-stamped {
+  background: #E9F9F1;
+  box-shadow: inset 0 0 0 1.5px #2BBF8C, 0 4px 10px -6px rgba(16, 185, 129, 0.55);
+}
+.tile.is-stamped .txt { opacity: 0.26; }
+.tile.is-bingo {
+  box-shadow: inset 0 0 0 1.8px var(--coral), 0 0 0 2px rgba(255, 90, 60, 0.20);
+}
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: radial-gradient(circle at 32% 28%, #4ADE80 0%, #10B981 52%, #047857 100%);
+  color: #fff;
+  box-shadow:
+    0 3px 8px rgba(5, 150, 105, 0.35),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 0 0 3px rgba(4, 120, 87, 0.45);
+  z-index: 5;
+  pointer-events: none;
+  animation: stampIn 0.46s cubic-bezier(0.2, 1.55, 0.4, 1) both;
+}
+.seal b {
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.seal i {
+  font-style: normal;
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.88;
+  line-height: 1.2;
+}
+@keyframes stampIn {
+  0% { transform: translate(-50%, -50%) rotate(-12deg) scale(2.3); opacity: 0; }
+  55% { transform: translate(-50%, -50%) rotate(-12deg) scale(0.86); opacity: 1; }
+  80% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.06); }
+  100% { transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+}
+.bingo-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+.bingo-lines.many line { stroke-width: 2.8px; }
+.bingo-lines line {
+  stroke: var(--coral);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 2px rgba(255, 90, 60, 0.45));
+  animation: lineIn 0.4s ease-out both;
+}
+@keyframes lineIn {
+  from { opacity: 0; }
+  to { opacity: 0.9; }
+}
+.board-hint {
+  margin: 8px 0 3px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--muted-2);
+  font-weight: 600;
+  word-break: keep-all;
+}
+.board-hint b { color: var(--emerald); font-weight: 800; }
+
+/* ── Promise ─────────────────────────────────────────── */
+.promise-card {
+  margin-top: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 14px 12px;
+}
+.promise-card label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.promise-card label span {
+  margin-left: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted-2);
+}
+.promise-field { position: relative; margin-top: 8px; }
+.promise-field input {
+  width: 100%;
+  padding: 11px 54px 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #E6DCC6;
+  background: #FFFBF2;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.promise-field input::placeholder { color: #A9B2AD; font-weight: 600; }
+.promise-field input:focus {
+  border-color: var(--emerald-2);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+.counter {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  color: #98A39E;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.counter.full { color: var(--coral); }
+.promise-note { margin: 6px 0 0; font-size: 10.5px; color: var(--muted-2); }
+
+/* ── Actions ─────────────────────────────────────────── */
+.actions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 15px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.975); }
+.btn:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.btn-primary {
+  width: 100%;
+  padding: 15px 16px;
+  font-size: 15px;
+  color: #fff;
+  background: linear-gradient(135deg, #10B981 0%, #0B8F63 100%);
+  box-shadow: 0 12px 24px -14px rgba(16, 185, 129, 0.95);
+}
+.btn-primary svg { flex: none; }
+.btn-ghost {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  font-weight: 700;
+}
+.actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actions-row .btn { padding: 12px 8px; font-size: 13.5px; }
+.reset-confirm {
+  background: #FFF3EC;
+  border: 1.5px solid #FFD3C2;
+  border-radius: 16px;
+  padding: 12px 13px;
+  animation: fadeUp 0.2s ease-out both;
+}
+.reset-confirm[hidden] { display: none; }
+.reset-confirm p {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8A3A25;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.reset-confirm p span { font-weight: 500; color: #A2634F; }
+.reset-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.reset-confirm-actions .btn { padding: 10px 8px; font-size: 13px; }
+.btn-danger { background: var(--coral); color: #fff; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Promo / conversion footer ───────────────────────── */
+.promo-card {
+  margin-top: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 14px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #FFFDF8, #FBF5E7);
+  border: 1px solid #E7DCC5;
+  box-shadow: 0 18px 36px -30px rgba(70, 50, 10, 0.5);
+}
+.promo-icon { flex: none; }
+.promo-icon img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  box-shadow: 0 10px 18px -10px rgba(16, 185, 129, 0.7);
+}
+.promo-copy { min-width: 0; }
+.promo-copy .eyebrow { font-size: 9.5px; padding: 4px 9px; letter-spacing: 0.12em; }
+.eyebrow.coral { background: var(--coral-soft); color: #D24A2C; }
+.promo-copy h2 {
+  margin: 8px 0 5px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.promo-copy p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.promo-copy p b { color: var(--ink-2); font-weight: 800; }
+.promo-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.promo-tags span {
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--mint-soft);
+  color: #0B7A56;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.promo-tags span:first-child { background: #0F9D6B; color: #fff; }
+.promo-tags span.ads { background: #F4EEE2; color: #7A6A4E; }
+.promo-actions { margin-top: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.btn-soft {
+  padding: 10px 13px;
+  font-size: 12.5px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0B7A56;
+  box-shadow: inset 0 0 0 1.5px var(--emerald-2);
+}
+.promo-home {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.foot { margin-top: 24px; text-align: center; font-size: 11px; color: var(--muted-2); line-height: 1.7; }
+.foot p { margin: 0; }
+.foot .foot-url { font-weight: 700; color: #7B8782; letter-spacing: 0.02em; }
+
+/* ── Toast / confetti ────────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 16px);
+  max-width: calc(100vw - 32px);
+  padding: 11px 17px;
+  border-radius: 999px;
+  background: #16241F;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.22s, transform 0.22s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.confetti-layer i {
+  position: absolute;
+  top: -14px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confettiFall 1.4s linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translate(var(--dx, 0), 106vh) rotate(var(--rot, 360deg)); opacity: 0.85; }
+}
+
+/* ── Small screens ───────────────────────────────────── */
+@media (max-width: 355px) {
+  .page { padding-left: 10px; padding-right: 10px; }
+  .board-card { padding: 8px 8px 4px; }
+  .board { gap: 5px; }
+  .tile { font-size: 9.5px; border-radius: 10px; }
+  .seal b { font-size: 9.5px; }
+  .seg { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="https://azlabsapp.com/" aria-label="AzLabs 홈">
+      <span class="brand-mark" aria-hidden="true">AZ</span>
+      <span class="brand-name">Az<span>Labs</span></span>
+    </a>
+    <a class="top-link" href="https://azlabsapp.com/">앱 구경하기 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow"><i class="dot" aria-hidden="true"></i>2027 NEW YEAR CHALLENGE</span>
+    <h1>2027 무지출<br><em>챌린지 빙고</em></h1>
+    <p class="lead">25칸 중 도장을 하나씩 채워 나만의 새해 무지출 기록을 만들어 보세요. 마음에 드는 칸을 탭하면 도장이 쾅!</p>
+  </section>
+
+  <section class="statbar" aria-label="달성 현황">
+    <div class="stat"><strong id="statCount">1<small> / 25칸</small></strong><span>달성</span></div>
+    <div class="stat"><strong id="statBingo">0<small>줄</small></strong><span>완성 빙고</span></div>
+    <div class="stat"><strong id="statStreak">0<small>일</small></strong><span>연속 목표</span></div>
+  </section>
+
+  <section class="goal-card" aria-label="목표 선택">
+    <div class="goal-head">
+      <span class="goal-title">목표 고르기</span>
+      <span class="goal-progress" id="goalProgress" aria-live="polite">목표 3줄까지 3줄 남았어요</span>
+    </div>
+    <div class="segmented" role="radiogroup" aria-label="도전 목표">
+      <button type="button" class="seg" data-goal="line1" role="radio" aria-checked="false">가볍게 <b>1줄</b></button>
+      <button type="button" class="seg" data-goal="line3" role="radio" aria-checked="true">도전 <b>3줄</b></button>
+      <button type="button" class="seg" data-goal="full" role="radio" aria-checked="false">전설 <b>25칸</b></button>
+    </div>
+    <div class="goal-meter" id="goalMeter" aria-hidden="true"><i id="goalMeterFill"></i></div>
+  </section>
+
+  <section class="board-card">
+    <div class="board-wrap">
+      <div class="board" id="board" role="group" aria-label="2027 무지출 빙고판 5행 5열"></div>
+      <svg class="bingo-lines" id="bingoLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+    <p class="board-hint">칸을 탭하면 <b>성공!</b> 도장이 찍혀요 · 도장은 이 기기에 자동 저장</p>
+    <noscript><p class="board-hint">빙고판을 사용하려면 JavaScript를 허용해 주세요.</p></noscript>
+  </section>
+
+  <section class="promise-card">
+    <label for="promiseInput">다짐 한마디 <span>선택 · 최대 12자</span></label>
+    <div class="promise-field">
+      <input id="promiseInput" type="text" maxlength="12" placeholder="예: 배달 앱 끊기" autocomplete="off" enterkeyhint="done">
+      <span class="counter" id="promiseCounter" aria-live="polite">0/12</span>
+    </div>
+    <p class="promise-note">저장한 빙고판 이미지에 함께 적혀요.</p>
+  </section>
+
+  <section class="actions" aria-label="저장과 공유">
+    <button type="button" class="btn btn-primary" id="saveBtn">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+      <span>내 빙고판 이미지 저장</span>
+    </button>
+    <div class="actions-row">
+      <button type="button" class="btn btn-ghost" id="copyBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>링크 복사</span>
+      </button>
+      <button type="button" class="btn btn-quiet" id="resetBtn">초기화</button>
+    </div>
+    <div class="reset-confirm" id="resetConfirm" hidden>
+      <p>도장 25칸과 연속 기록을 모두 지울까요? <span>(목표·다짐은 그대로)</span></p>
+      <div class="reset-confirm-actions">
+        <button type="button" class="btn btn-danger" id="resetYes">네, 지울게요</button>
+        <button type="button" class="btn btn-ghost" id="resetNo">취소</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-card" aria-label="무소비가계부+ 소개">
+    <div class="promo-icon">
+      <img src="../assets/icons/savingmoney.png" alt="무소비가계부+ 앱 아이콘" width="52" height="52" loading="lazy">
+    </div>
+    <div class="promo-copy">
+      <span class="eyebrow coral">AZLABS APP</span>
+      <h2>매일 무지출 도장 기록을<br>앱으로 편하게 쌓고 싶다면?</h2>
+      <p><b>무소비가계부+</b> — 무지출 캘린더로 절약한 날을 한눈에. 가계부·통계까지 한 번에.</p>
+      <div class="promo-tags"><span>무료</span><span class="ads">광고 포함</span><span>iOS</span></div>
+      <div class="promo-actions">
+        <a class="btn btn-soft" href="https://azlabsapp.com/go/web/savingmoney/">무소비가계부+ 보기 <span aria-hidden="true">→</span></a>
+        <a class="promo-home" href="https://azlabsapp.com/">AzLabs 홈 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>AzLabs · 직접 만든 앱 컬렉션 · 100% 무료 · 로그인 없음 · 광고 없음</p>
+    <p class="foot-url">azlabsapp.com/challenge-2027</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Data ─────────────────────────────────────────────── */
+  var MISSIONS = [
+    '배달앱 안 켜고 집밥', '텀블러 커피 챙기기', '편의점 충동구매 0원', '장바구니 24시간 묵히기', '안 쓰는 구독 1개 점검',
+    '교통카드만 쓰기', '냉장고 파먹기', '무료 도서관 산책', '중고 1개 정리하기', '카페 대신 집 커피',
+    '오늘 지출 0원 인증', '세일 알림 끄기', '2027 새해 다짐', '쇼핑앱 1개 숨기기', '오늘 지출 가계부 기록',
+    '집 재료로 한 끼 해결', '포인트로 결제하기', '사기 전 3번 묻기', '간식 디저트 참기', '한 달 지출 예산 정하기',
+    '산책으로 무료 힐링', '물·음료 집에서 챙기기', '지난주 지출 점검', '고장 난 물건 고쳐 쓰기', '내일 점심 미리 싸기'
+  ];
+  var CENTER = 12;
+  var LINES = (function () {
+    var out = [], r, c;
+    for (r = 0; r < 5; r++) { out.push([r * 5, r * 5 + 1, r * 5 + 2, r * 5 + 3, r * 5 + 4]); }
+    for (c = 0; c < 5; c++) { out.push([c, c + 5, c + 10, c + 15, c + 20]); }
+    out.push([0, 6, 12, 18, 24]);
+    out.push([4, 8, 12, 16, 20]);
+    return out;
+  })();
+  var GOALS = {
+    line1: { type: 'lines', target: 1, label: '가볍게 1줄' },
+    line3: { type: 'lines', target: 3, label: '도전 3줄' },
+    full: { type: 'stamps', target: 25, label: '전설 25칸' }
+  };
+  var STORAGE_KEY = 'az_challenge_2027_v1';
+  var SHARE_URL = 'https://azlabsapp.com/challenge-2027/';
+
+  /* ── State ────────────────────────────────────────────── */
+  function freshState() {
+    var s = [];
+    for (var i = 0; i < 25; i++) s.push(i === CENTER);
+    return { stamps: s, goal: 'line3', promise: '', dates: {} };
+  }
+  function loadState() {
+    var base = freshState();
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return base;
+      if (Array.isArray(o.stamps) && o.stamps.length === 25) {
+        base.stamps = o.stamps.map(function (v) { return !!v; });
+      }
+      if (o.goal && GOALS[o.goal]) base.goal = o.goal;
+      if (typeof o.promise === 'string') base.promise = o.promise.slice(0, 12);
+      if (o.dates && typeof o.dates === 'object') {
+        var d = {};
+        Object.keys(o.dates).forEach(function (k) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof o.dates[k] === 'number' && o.dates[k] > 0) d[k] = o.dates[k];
+        });
+        base.dates = d;
+      }
+      return base;
+    } catch (e) { return base; }
+  }
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+  }
+  function dateKey(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function computeStreak() {
+    var d = state.dates || {};
+    var cur = new Date();
+    cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate());
+    if (!(d[dateKey(cur)] > 0)) cur.setDate(cur.getDate() - 1);
+    var n = 0;
+    while ((d[dateKey(cur)] || 0) > 0) {
+      n++;
+      cur.setDate(cur.getDate() - 1);
+    }
+    return n;
+  }
+
+  var state = loadState();
+
+  /* ── DOM refs ─────────────────────────────────────────── */
+  var boardEl = document.getElementById('board');
+  var svgEl = document.getElementById('bingoLines');
+  var statCount = document.getElementById('statCount');
+  var statBingo = document.getElementById('statBingo');
+  var statStreak = document.getElementById('statStreak');
+  var goalProgress = document.getElementById('goalProgress');
+  var goalMeter = document.getElementById('goalMeter');
+  var goalMeterFill = document.getElementById('goalMeterFill');
+  var promiseInput = document.getElementById('promiseInput');
+  var promiseCounter = document.getElementById('promiseCounter');
+  var toastEl = document.getElementById('toast');
+  var resetConfirm = document.getElementById('resetConfirm');
+
+  /* ── Build board ──────────────────────────────────────── */
+  var tiles = [];
+  MISSIONS.forEach(function (text, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile' + (i === CENTER ? ' is-center' : '');
+    b.setAttribute('data-i', String(i));
+    var inner = '<span class="txt">' + text + (i === CENTER ? '<br><span class="free">FREE</span>' : '') + '</span>';
+    b.innerHTML = inner;
+    b.addEventListener('click', function () { toggleTile(i); });
+    boardEl.appendChild(b);
+    tiles.push(b);
+  });
+
+  /* ── Bingo logic ──────────────────────────────────────── */
+  function computeBingo() {
+    var lines = [], cells = {};
+    for (var li = 0; li < LINES.length; li++) {
+      var ln = LINES[li], ok = true;
+      for (var k = 0; k < 5; k++) { if (!state.stamps[ln[k]]) { ok = false; break; } }
+      if (ok) {
+        lines.push(li);
+        for (var j = 0; j < 5; j++) cells[ln[j]] = true;
+      }
+    }
+    return { lines: lines, cells: cells };
+  }
+  function countStamps() {
+    var n = 0;
+    for (var i = 0; i < 25; i++) if (state.stamps[i]) n++;
+    return n;
+  }
+
+  /* ── Render ───────────────────────────────────────────── */
+  var lineEls = {};
+  function lineEndpoints(idx) {
+    if (idx < 5) { var r = idx; return [10, (r + 0.5) * 20, 90, (r + 0.5) * 20]; }
+    if (idx < 10) { var c = idx - 5; return [(c + 0.5) * 20, 10, (c + 0.5) * 20, 90]; }
+    if (idx === 10) return [10, 10, 90, 90];
+    return [90, 10, 10, 90];
+  }
+  function updateBingoLines(lines) {
+    svgEl.classList.toggle('many', lines.length > 4);
+    var want = {};
+    lines.forEach(function (li) { want[li] = true; });
+    Object.keys(lineEls).forEach(function (k) {
+      if (!want[k]) { lineEls[k].remove(); delete lineEls[k]; }
+    });
+    lines.forEach(function (li) {
+      if (lineEls[li]) return;
+      var p = lineEndpoints(li);
+      var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ln.setAttribute('x1', p[0]); ln.setAttribute('y1', p[1]);
+      ln.setAttribute('x2', p[2]); ln.setAttribute('y2', p[3]);
+      svgEl.appendChild(ln);
+      lineEls[li] = ln;
+    });
+  }
+  function bump(el) {
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }
+  function updateStats(bingo, opts) {
+    var count = countStamps();
+    var streak = computeStreak();
+    statCount.innerHTML = count + '<small> / 25칸</small>';
+    statBingo.innerHTML = bingo.lines.length + '<small>줄</small>';
+    statStreak.innerHTML = streak + '<small>일</small>';
+    if (opts && opts.bump) {
+      if (opts.bump.count) bump(statCount);
+      if (opts.bump.bingo) bump(statBingo);
+      if (opts.bump.streak) bump(statStreak);
+    }
+  }
+  function updateGoal(bingo) {
+    var g = GOALS[state.goal];
+    var count = countStamps();
+    var pct = 0, done = false, text = '';
+    if (g.type === 'stamps') {
+      pct = count / g.target; done = count >= g.target;
+      text = done ? '🎉 전설 25칸 완성! 대단해요' : '전설 25칸까지 ' + (g.target - count) + '칸 남았어요';
+    } else {
+      var got = bingo.lines.length;
+      pct = Math.min(got / g.target, 1); done = got >= g.target;
+      text = done ? '🎉 목표 달성! ' + g.label + ' 완성' : '목표 ' + g.target + '줄까지 ' + (g.target - got) + '줄 남았어요';
+    }
+    goalProgress.textContent = text;
+    goalProgress.classList.toggle('done', done);
+    goalMeter.classList.toggle('done', done);
+    goalMeterFill.style.width = Math.max(0, Math.min(1, pct)) * 100 + '%';
+    document.querySelectorAll('.seg').forEach(function (b) {
+      var on = b.getAttribute('data-goal') === state.goal;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function renderAll(opts) {
+    var bingo = computeBingo();
+    for (var i = 0; i < 25; i++) {
+      var tile = tiles[i];
+      var stamped = !!state.stamps[i];
+      tile.classList.toggle('is-stamped', stamped);
+      tile.classList.toggle('is-bingo', !!bingo.cells[i]);
+      tile.setAttribute('aria-pressed', stamped ? 'true' : 'false');
+      tile.setAttribute('aria-label',
+        MISSIONS[i] + (i === CENTER ? ' (FREE)' : '') + ' — ' + (stamped ? '도장 찍힘, 다시 누르면 취소' : '도장 찍기'));
+      var seal = tile.querySelector('.seal');
+      var wantsSeal = stamped && i !== CENTER;
+      if (wantsSeal && !seal) {
+        var s = document.createElement('span');
+        s.className = 'seal';
+        s.setAttribute('aria-hidden', 'true');
+        s.innerHTML = '<b>성공!</b><i>2027</i>';
+        tile.appendChild(s);
+      } else if (!wantsSeal && seal) {
+        seal.remove();
+      }
+    }
+    updateBingoLines(bingo.lines);
+    updateStats(bingo, opts);
+    updateGoal(bingo);
+    return bingo;
+  }
+
+  /* ── Interactions ─────────────────────────────────────── */
+  var prevBingo = null, prevCount = null;
+  function toggleTile(i) {
+    var now = !state.stamps[i];
+    state.stamps[i] = now;
+    if (now && i !== CENTER) {
+      var k = dateKey(new Date());
+      state.dates[k] = (state.dates[k] || 0) + 1;
+    }
+    saveState();
+    var bingo = renderAll({ bump: { count: true, bingo: true, streak: now && i !== CENTER } });
+    var count = countStamps();
+    if (prevBingo !== null) {
+      if (bingo.lines.length > prevBingo) {
+        if (bingo.lines.length === 12) {
+          toast('12줄 전부 빙고! 🏆');
+        } else {
+          toast('빙고 ' + bingo.lines.length + '줄 완성! 🎉');
+        }
+        confetti(bingo.lines.length === 12 ? 46 : 22);
+      }
+      if (prevCount !== null && prevCount < 25 && count === 25) {
+        toast('전설 25칸 완성! 🎉');
+        confetti(46);
+      }
+    }
+    prevBingo = bingo.lines.length;
+    prevCount = count;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function confetti(n) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    } catch (e) { /* ignore */ }
+    var colors = ['#10B981', '#34D399', '#FF5A3C', '#FFB020', '#6EE7F2'];
+    var wrap = document.createElement('div');
+    wrap.className = 'confetti-layer';
+    wrap.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < n; k++) {
+      var s = document.createElement('i');
+      s.style.left = (6 + Math.random() * 88) + 'vw';
+      s.style.background = colors[k % colors.length];
+      s.style.animationDelay = (Math.random() * 0.25) + 's';
+      s.style.animationDuration = (1.1 + Math.random() * 0.7) + 's';
+      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      wrap.appendChild(s);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function () { wrap.remove(); }, 2300);
+  }
+
+  /* goal presets */
+  document.querySelectorAll('.seg').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.getAttribute('data-goal');
+      if (!GOALS[g] || state.goal === g) return;
+      state.goal = g;
+      saveState();
+      renderAll();
+      toast('목표를 ‘' + GOALS[g].label + '’로 정했어요');
+    });
+  });
+
+  /* promise input */
+  function syncPromiseUI() {
+    var v = promiseInput.value;
+    promiseCounter.textContent = v.length + '/12';
+    promiseCounter.classList.toggle('full', v.length >= 12);
+  }
+  promiseInput.value = state.promise || '';
+  syncPromiseUI();
+  promiseInput.addEventListener('input', function () {
+    if (promiseInput.value.length > 12) promiseInput.value = promiseInput.value.slice(0, 12);
+    state.promise = promiseInput.value;
+    saveState();
+    syncPromiseUI();
+  });
+
+  /* reset with inline confirm */
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    resetConfirm.hidden = !resetConfirm.hidden;
+    if (!resetConfirm.hidden) resetConfirm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  document.getElementById('resetNo').addEventListener('click', function () {
+    resetConfirm.hidden = true;
+  });
+  document.getElementById('resetYes').addEventListener('click', function () {
+    var keepGoal = state.goal, keepPromise = state.promise;
+    state = freshState();
+    state.goal = GOALS[keepGoal] ? keepGoal : 'line3';
+    state.promise = keepPromise;
+    saveState();
+    promiseInput.value = keepPromise;
+    syncPromiseUI();
+    prevBingo = null; prevCount = null;
+    var bingo = renderAll({ bump: { count: true, bingo: true } });
+    prevBingo = bingo.lines.length; prevCount = countStamps();
+    resetConfirm.hidden = true;
+    toast('도장을 모두 지웠어요. 새 출발!');
+  });
+
+  /* copy link */
+  function copyLink() {
+    var done = function () { toast('링크를 복사했어요! 친구에게 공유해 보세요'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, SHARE_URL.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) done(); else toast('주소를 복사해 주세요: ' + SHARE_URL);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(SHARE_URL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+  document.getElementById('copyBtn').addEventListener('click', copyLink);
+
+  /* ── Share card (canvas 1080×1350) ────────────────────── */
+  var FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+
+  function rr(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+  function font(ctx, weight, size) {
+    ctx.font = weight + ' ' + size + 'px ' + FONT;
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var words = String(text).split(/\s+/).filter(Boolean);
+    var lines = [], cur = '', i, w, parts, k, ch;
+    for (i = 0; i < words.length; i++) {
+      w = words[i];
+      if (ctx.measureText(w).width > maxW) {
+        /* single word wider than the line: break it by character */
+        parts = w.split('');
+        for (k = 0; k < parts.length; k++) {
+          ch = parts[k];
+          if (cur && ctx.measureText(cur + ch).width > maxW) { lines.push(cur); cur = ''; }
+          cur += ch;
+        }
+        continue;
+      }
+      if (!cur) { cur = w; continue; }
+      if (ctx.measureText(cur + ' ' + w).width <= maxW) { cur += ' ' + w; }
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (!lines.length) lines = [''];
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/.$/, '…');
+    }
+    return lines;
+  }
+  function tileTextLayout(ctx, text, maxW, maxH, isCenter) {
+    var sizes = [26, 25, 24, 23, 22, 21, 20, 19, 18];
+    var best = null, s, lines, lh, total, badgeH = isCenter ? 30 : 0;
+    for (s = 0; s < sizes.length; s++) {
+      font(ctx, 700, sizes[s]);
+      lines = wrapLines(ctx, text, maxW, 3);
+      lh = Math.round(sizes[s] * 1.2);
+      total = lines.length * lh + badgeH;
+      if (total > maxH) continue;
+      if (lines.length <= 2) return { size: sizes[s], lines: lines, lh: lh, total: total };
+      if (!best) best = { size: sizes[s], lines: lines, lh: lh, total: total };
+    }
+    if (best) return best;
+    font(ctx, 700, 18);
+    lines = wrapLines(ctx, text, maxW, 3);
+    return { size: 18, lines: lines, lh: 22, total: lines.length * 22 + badgeH };
+  }
+
+  function renderShareCard() {
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    var bingo = computeBingo();
+    var count = countStamps();
+    var lineCount = bingo.lines.length;
+    var streak = computeStreak();
+    var promise = (state.promise || '').trim();
+
+    /* background */
+    ctx.fillStyle = '#F3ECDC';
+    ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(80, 20, 0, 80, 20, 760);
+    g.addColorStop(0, 'rgba(52,211,153,0.26)'); g.addColorStop(1, 'rgba(52,211,153,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(1050, 1320, 0, 1050, 1320, 800);
+    g.addColorStop(0, 'rgba(255,122,89,0.24)'); g.addColorStop(1, 'rgba(255,122,89,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(980, 60, 0, 980, 60, 460);
+    g.addColorStop(0, 'rgba(255,176,32,0.20)'); g.addColorStop(1, 'rgba(255,176,32,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    /* dotted paper texture */
+    ctx.fillStyle = 'rgba(23,38,31,0.05)';
+    for (var dy = 22; dy < H; dy += 34) {
+      for (var dx = 22; dx < W; dx += 34) {
+        ctx.beginPath(); ctx.arc(dx, dy, 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    /* panel */
+    ctx.save();
+    ctx.shadowColor = 'rgba(80,55,15,0.22)';
+    ctx.shadowBlur = 46; ctx.shadowOffsetY = 16;
+    rr(ctx, 24, 24, 1032, 1302, 56);
+    ctx.fillStyle = '#FFFDF8';
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#EDE2CD';
+    rr(ctx, 24, 24, 1032, 1302, 56);
+    ctx.stroke();
+
+    var L = 84, R = 996;
+
+    /* header: brand */
+    var lg = ctx.createLinearGradient(84, 74, 132, 122);
+    lg.addColorStop(0, '#FFB020'); lg.addColorStop(1, '#FF5A3C');
+    rr(ctx, 84, 74, 48, 48, 13);
+    ctx.fillStyle = lg; ctx.fill();
+    ctx.fillStyle = '#231203';
+    font(ctx, 900, 20);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('AZ', 108, 99);
+    ctx.textAlign = 'left';
+    font(ctx, 800, 28);
+    ctx.fillStyle = '#17261F';
+    ctx.fillText('AzLabs', 144, 99);
+    var azW = ctx.measureText('AzLabs').width;
+    font(ctx, 700, 19);
+    ctx.fillStyle = '#8A958F';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
+    ctx.fillText('·  2027 NEW YEAR CHALLENGE', 144 + azW + 10, 100);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* header right: tilted FREE stamp */
+    ctx.save();
+    ctx.translate(956, 100);
+    ctx.rotate(-9 * Math.PI / 180);
+    ctx.strokeStyle = 'rgba(15,157,107,0.85)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#0F9D6B';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    font(ctx, 900, 23);
+    ctx.fillText('2027', 0, -6);
+    font(ctx, 800, 12);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+    ctx.fillText('FREE', 1, 16);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+
+    /* title */
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    font(ctx, 900, 68);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '-2.5px';
+    ctx.fillStyle = '#16241F';
+    ctx.fillText('2027 무지출', L, 140);
+    ctx.fillStyle = '#0F9D6B';
+    ctx.fillText('챌린지 빙고', L, 216);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* promise pill */
+    var quote = promise ? '\u201C' + promise + '\u201D' : '\u201C2027, 무지출의 날을 늘려가요\u201D';
+    font(ctx, 800, 28);
+    var qw = ctx.measureText(quote).width;
+    var pillW = Math.min(912, qw + 52);
+    var pillY = 312, pillH = 56;
+    rr(ctx, L, pillY, pillW, pillH, 28);
+    ctx.fillStyle = promise ? '#E3F7EE' : '#F3EFE4';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = promise ? 'rgba(16,185,129,0.45)' : '#E4DAC5';
+    ctx.stroke();
+    ctx.fillStyle = promise ? '#0B5F43' : '#6B7A74';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(quote, L + 26, pillY + pillH / 2 + 1);
+
+    /* board — pass 1: tiles, borders, mission text */
+    var tile = 144, gap = 15, board = 780;
+    var x0 = (W - board) / 2, y0 = 388;
+    var tilePos = [];
+    var i, r, col, x, y, stamped, isBingo, isCenter;
+
+    for (i = 0; i < 25; i++) {
+      r = Math.floor(i / 5); col = i % 5;
+      x = x0 + col * (tile + gap); y = y0 + r * (tile + gap);
+      tilePos.push([x, y]);
+      stamped = !!state.stamps[i];
+      isBingo = !!bingo.cells[i];
+      isCenter = i === CENTER;
+
+      rr(ctx, x, y, tile, tile, 24);
+      if (isCenter && stamped) {
+        var cg = ctx.createLinearGradient(x, y, x + tile, y + tile);
+        cg.addColorStop(0, '#E3F8EE'); cg.addColorStop(1, '#FFF4D9');
+        ctx.fillStyle = cg;
+      } else if (stamped) {
+        ctx.fillStyle = '#E7F8EF';
+      } else if (isCenter) {
+        ctx.fillStyle = '#FFF6E0';
+      } else {
+        ctx.fillStyle = '#FFF9EE';
+      }
+      ctx.fill();
+
+      if (isBingo) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(255,90,60,0.40)'; ctx.shadowBlur = 14;
+        ctx.lineWidth = 4; ctx.strokeStyle = '#FF5A3C';
+        rr(ctx, x + 2, y + 2, tile - 4, tile - 4, 22);
+        ctx.stroke();
+        ctx.restore();
+      } else if (stamped) {
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#10B981';
+        rr(ctx, x + 1.25, y + 1.25, tile - 2.5, tile - 2.5, 23);
+        ctx.stroke();
+      } else if (isCenter) {
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#F0BE55';
+        rr(ctx, x + 1.25, y + 1.25, tile - 2.5, tile - 2.5, 23);
+        ctx.stroke();
+      } else {
+        ctx.lineWidth = 2; ctx.strokeStyle = '#E8DEC7';
+        rr(ctx, x + 1, y + 1, tile - 2, tile - 2, 23);
+        ctx.stroke();
+      }
+
+      /* mission text */
+      var dim = stamped && !isCenter;
+      var lay = tileTextLayout(ctx, MISSIONS[i], tile - 24, tile - 26, isCenter);
+      font(ctx, 700, lay.size);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillStyle = dim ? 'rgba(11,95,67,0.20)' : '#24332E';
+      var blockTop = y + (tile - lay.total) / 2;
+      for (var li2 = 0; li2 < lay.lines.length; li2++) {
+        ctx.fillText(lay.lines[li2], x + tile / 2, blockTop + li2 * lay.lh);
+      }
+      if (isCenter) {
+        /* FREE badge */
+        font(ctx, 900, 14);
+        var fw = ctx.measureText('FREE').width + 22;
+        var bx = x + (tile - fw) / 2;
+        var by = blockTop + lay.lines.length * lay.lh + 4;
+        var bg = ctx.createLinearGradient(0, by, 0, by + 22);
+        bg.addColorStop(0, '#FFD36B'); bg.addColorStop(1, '#FFB020');
+        rr(ctx, bx, by, fw, 22, 11);
+        ctx.fillStyle = bg; ctx.fill();
+        ctx.fillStyle = '#5E3A00';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('FREE', x + tile / 2, by + 12);
+        ctx.textBaseline = 'top';
+        if (stamped) {
+          /* small ✓ bubble, bottom-right corner */
+          var ckx = x + tile - 22, cky = y + tile - 22;
+          ctx.beginPath(); ctx.arc(ckx, cky, 13, 0, Math.PI * 2);
+          ctx.fillStyle = '#10B981'; ctx.fill();
+          ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,255,255,0.92)'; ctx.stroke();
+          ctx.fillStyle = '#FFFFFF'; font(ctx, 900, 16);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('\u2713', ckx, cky + 0.5);
+        }
+      }
+    }
+
+    /* board — pass 2: coral bingo lines (under the seals) */
+    for (var bi = 0; bi < bingo.lines.length; bi++) {
+      var idx = bingo.lines[bi];
+      var p;
+      if (idx < 5) p = [0, idx, 4, idx];
+      else if (idx < 10) p = [idx - 5, 0, idx - 5, 4];
+      else if (idx === 10) p = [0, 0, 4, 4];
+      else p = [4, 0, 0, 4];
+      var ax = x0 + p[0] * (tile + gap) + tile / 2, ay = y0 + p[1] * (tile + gap) + tile / 2;
+      var bx2 = x0 + p[2] * (tile + gap) + tile / 2, by2 = y0 + p[3] * (tile + gap) + tile / 2;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,90,60,0.92)';
+      ctx.lineWidth = bingo.lines.length > 4 ? 7 : 11; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(255,90,60,0.5)'; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx2, by2); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* board — pass 3: circular '성공!' seals for stamped tiles */
+    for (i = 0; i < 25; i++) {
+      if (!state.stamps[i] || i === CENTER) continue;
+      x = tilePos[i][0]; y = tilePos[i][1];
+      ctx.save();
+      ctx.translate(x + tile / 2, y + tile / 2);
+      ctx.rotate(-12 * Math.PI / 180);
+      var sr = 50;
+      ctx.shadowColor = 'rgba(5,120,87,0.38)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+      var sg = ctx.createRadialGradient(-sr * 0.35, -sr * 0.4, sr * 0.1, 0, 0, sr);
+      sg.addColorStop(0, '#4ADE80'); sg.addColorStop(0.52, '#10B981'); sg.addColorStop(1, '#047857');
+      ctx.beginPath(); ctx.arc(0, 0, sr, 0, Math.PI * 2);
+      ctx.fillStyle = sg; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+      ctx.beginPath(); ctx.arc(0, 0, sr - 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(4,100,72,0.4)';
+      ctx.beginPath(); ctx.arc(0, 0, sr - 1.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      font(ctx, 900, 27);
+      ctx.fillText('성공!', 0, -6);
+      font(ctx, 800, 13);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+      ctx.fillText('2027', 1, 20);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      ctx.restore();
+    }
+
+    /* stats pill */
+    var sy = 1188, sh = 60;
+    rr(ctx, L, sy, 912, sh, 30);
+    ctx.fillStyle = '#F5F0E5'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#E8DFCB'; ctx.stroke();
+    var segs = [
+      { t: '달성 ', c: '#5E6B66' }, { t: count + '/25칸', c: '#0F9D6B' },
+      { t: '   ·   ', c: '#C9BEA6' },
+      { t: '완성 빙고 ', c: '#5E6B66' }, { t: lineCount + '줄', c: '#0F9D6B' },
+      { t: '   ·   ', c: '#C9BEA6' },
+      { t: '연속 목표 ', c: '#5E6B66' }, { t: streak + '일', c: '#0F9D6B' }
+    ];
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    var totalW = 0, k2;
+    for (k2 = 0; k2 < segs.length; k2++) { font(ctx, 800, 27); segs[k2].w = ctx.measureText(segs[k2].t).width; totalW += segs[k2].w; }
+    var tx = (W - totalW) / 2;
+    for (k2 = 0; k2 < segs.length; k2++) {
+      font(ctx, 900, 27);
+      ctx.fillStyle = segs[k2].c;
+      ctx.fillText(segs[k2].t, tx, sy + sh / 2 + 1);
+      tx += segs[k2].w;
+    }
+
+    /* footer */
+    ctx.lineWidth = 2; ctx.strokeStyle = '#E8DFCB';
+    ctx.beginPath(); ctx.moveTo(L, 1266); ctx.lineTo(R, 1266); ctx.stroke();
+    ctx.textBaseline = 'top';
+    font(ctx, 700, 22);
+    ctx.fillStyle = '#7C8883';
+    ctx.textAlign = 'left';
+    ctx.fillText('azlabsapp.com/challenge-2027', L, 1282);
+    font(ctx, 800, 22);
+    ctx.fillStyle = '#16241F';
+    ctx.textAlign = 'right';
+    ctx.fillText('AzLabs · 100% 무료', R, 1282);
+
+    return c;
+  }
+
+  function saveImage() {
+    var run = function () {
+      var c;
+      try { c = renderShareCard(); } catch (e) { toast('이미지 생성에 실패했어요'); return; }
+      var name = 'azlabs-2027-nospend-bingo.png';
+      var download = function (url, revoke) {
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        toast('빙고판 이미지를 저장했어요! (1080×1350 PNG)');
+      };
+      if (c.toBlob) {
+        c.toBlob(function (blob) {
+          if (!blob) { download(c.toDataURL('image/png'), false); return; }
+          download(URL.createObjectURL(blob), true);
+        }, 'image/png');
+      } else {
+        download(c.toDataURL('image/png'), false);
+      }
+    };
+    var fontsReady = Promise.resolve();
+    try {
+      if (document.fonts && document.fonts.load) {
+        fontsReady = Promise.all([
+          document.fonts.load('700 26px "Pretendard Variable"', '무지출 빙고 성공'),
+          document.fonts.load('800 28px "Pretendard Variable"', '달성 완성 연속'),
+          document.fonts.load('900 68px "Pretendard Variable"', '2027 무지출 챌린지 빙고 성공!')
+        ]).then(function () { return document.fonts.ready; });
+      }
+    } catch (e) { fontsReady = Promise.resolve(); }
+    fontsReady.then(run, run);
+  }
+  document.getElementById('saveBtn').addEventListener('click', saveImage);
+
+  /* ── Boot ─────────────────────────────────────────────── */
+  var firstBingo = renderAll();
+  prevBingo = firstBingo.lines.length;
+  prevCount = countStamps();
+
+  /* test / debug hook (harmless) */
+  window.__challenge2027 = {
+    renderShareCard: renderShareCard,
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    computeBingo: computeBingo,
+    computeStreak: computeStreak,
+    SHARE_URL: SHARE_URL
+  };
+})();
+</script>
+</body>
+</html>

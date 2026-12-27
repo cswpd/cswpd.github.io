@@ -60,6 +60,8 @@
       'share.copied': '링크가 복사되었어요', 'share.copyFail': '링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.',
       'share.pageText': 'AzLabs — 게임부터 생활 도구까지, 한 사람이 직접 만든 앱 컬렉션',
       'mail.subject': '[AzLabs] 출시 소식 문의: ',
+      'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 무지출 챌린지 빙고',
+      'challenge.sub': '25칸 도장 채우고 내 빙고판 이미지로 저장·공유 · 100% 무료', 'challenge.cta': '도전하기',
       'title': 'AzLabs — 게임부터 생활 도구까지, 직접 만든 앱 포트폴리오',
       'desc': '게임부터 가계부·메모·사진 정리, LED 전광판까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 AzLabs. App Store 출시 9종과 출시 예정 신작 7종을 만나보세요.'
     },
@@ -108,6 +110,8 @@
       'share.copied': 'Link copied!', 'share.copyFail': 'Couldn’t copy the link. Please copy it from the address bar.',
       'share.pageText': 'AzLabs — games, utilities and everyday tools, crafted by one developer',
       'mail.subject': '[AzLabs] Release news request: ',
+      'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 No-Spend Challenge Bingo',
+      'challenge.sub': 'Stamp 25 tiles and save or share your own bingo card · 100% free', 'challenge.cta': 'Play',
       'title': 'AzLabs — Games, utilities and everyday tools by one developer',
       'desc': 'From games to budgeting, notes and LED banners — apps conceived, designed, built and shipped by one developer. 9 live on the App Store, 7 coming soon.'
     }
