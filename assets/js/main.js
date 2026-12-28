@@ -62,6 +62,14 @@
       'mail.subject': '[AzLabs] 출시 소식 문의: ',
       'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 무지출 챌린지 빙고',
       'challenge.sub': '25칸 도장 채우고 내 빙고판 이미지로 저장·공유 · 100% 무료', 'challenge.cta': '도전하기',
+      'top.eyebrow': 'TOP DOWNLOADED', 'top.h2': '가장 많이 다운로드된 대표 앱',
+      'top.p': '실제 App Store 최초 다운로드 수 기준 — 지금 가장 많이 설치된 두 앱을 먼저 소개합니다.',
+      'top.countLabel': '최초 다운로드', 'top.details': '상세 보기',
+      'top.1.pill': 'TOP 1 · 누적 6.9만+', 'top.1.fact': '전 세계 171개국', 'top.1.name': '엣지 LED',
+      'top.1.tagline': '테두리까지 빛나는 LED 전광판 — 콘서트·경기장·클럽·학교에서 꺼내 쓰는 엣지스러운 전광판',
+      'top.2.pill': 'TOP 2 · 누적 3만+', 'top.2.fact': '★ 4.4 (32) · KR 평점', 'top.2.name': '무소비가계부',
+      'top.2.tagline': '돈 안 쓴 날마다 무가 자라는 달력 가계부 — 오늘 얼마까지 써도 되는지 알려주는 초심플 가계부',
+      'top.foot': 'App Store Connect 최초 다운로드 기준 (2026-12-26)',
       'title': 'AzLabs — 게임부터 생활 도구까지, 직접 만든 앱 포트폴리오',
       'desc': '게임부터 가계부·메모·사진 정리, LED 전광판까지. 한 사람이 기획부터 출시까지 만든 앱 컬렉션 AzLabs. App Store 출시 11종과 출시 예정 신작 7종을 만나보세요.'
     },
@@ -112,6 +120,14 @@
       'mail.subject': '[AzLabs] Release news request: ',
       'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 No-Spend Challenge Bingo',
       'challenge.sub': 'Stamp 25 tiles and save or share your own bingo card · 100% free', 'challenge.cta': 'Play',
+      'top.eyebrow': 'TOP DOWNLOADED', 'top.h2': 'The most-downloaded AzLabs apps',
+      'top.p': 'Ranked by actual first-time App Store downloads — meet the two most-installed apps first.',
+      'top.countLabel': 'first-time downloads', 'top.details': 'Details',
+      'top.1.pill': 'TOP 1 · 69K+ downloads', 'top.1.fact': '171 countries worldwide', 'top.1.name': 'Edge LED',
+      'top.1.tagline': 'An edge-lit LED banner for concerts, stadiums, clubs and classrooms',
+      'top.2.pill': 'TOP 2 · 30K+ downloads', 'top.2.fact': '★ 4.4 (32) · KR rating', 'top.2.name': 'Saving Money',
+      'top.2.tagline': 'A radish grows on every no-spend day — the super-simple budget book that tells you what you can spend today',
+      'top.foot': 'First-time App Store downloads (as of Dec 26, 2026)',
       'title': 'AzLabs — Games, utilities and everyday tools by one developer',
       'desc': 'From games to budgeting, notes and LED banners — apps conceived, designed, built and shipped by one developer. 11 live on the App Store, 7 coming soon.'
     }
@@ -369,6 +385,37 @@
     }).join('');
   }
 
+  /* ── Rendering: top downloaded showcase ─────────────────────── */
+  /* Showcase App Store buttons always carry the account Provider Token.
+     With a channel in the URL (utm_source / ch / ct) the existing tracking.js rule wins;
+     on a plain visit the click is attributed to the website channel with the same ct as
+     the /go/web/<app>/ bridge page (e.g. savingmoney-free → web_smfree, edgeled → web_edgeled). */
+  function featuredStoreUrl(a) {
+    var base = pick(a.store);
+    if (!base) return '';
+    var key = a.trackId || a.id;
+    var url = trackedStoreUrl(base, key);
+    if (url && url.indexOf('pt=') === -1 && window.AZ_TRACKING && typeof window.AZ_TRACKING.buildStoreUrl === 'function') {
+      var aliases = window.AZ_TRACKING.ctAliases || {};
+      url = window.AZ_TRACKING.buildStoreUrl(base, key, 'web_' + (aliases[key] || key));
+    }
+    return url;
+  }
+  function renderTopDownloads() {
+    document.querySelectorAll('[data-top-store]').forEach(function (link) {
+      var a = byId(link.getAttribute('data-top-store'));
+      if (!a) return;
+      var url = featuredStoreUrl(a);
+      if (url) link.setAttribute('href', url);
+      link.setAttribute('aria-label', pick(a.name) + ' ' + t('card.store'));
+    });
+    document.querySelectorAll('[data-top-detail]').forEach(function (btn) {
+      var a = byId(btn.getAttribute('data-top-detail'));
+      if (!a) return;
+      btn.setAttribute('aria-label', t('top.details') + ' — ' + pick(a.name));
+    });
+  }
+
   /* ── Rendering: catalogue ────────────────────────────────────── */
   function renderCatalogue() {
     var list = APPS.filter(function (a) { return filter === 'all' || a.cat === filter; });
@@ -537,6 +584,7 @@
     });
 
     renderShelf();
+    renderTopDownloads();
     renderFeatured();
     renderCatalogue();
 
