@@ -398,7 +398,7 @@ window.AZ_APPS = [
     accent2: '#FA9C08',
     icon: 'assets/icons/edgeled.png',
     feature: null,
-    shots: ['assets/screens/edgeled-1.jpg', 'assets/screens/edgeled-2.jpg', 'assets/screens/edgeled-3.jpg'],
+    shots: ['assets/screens/edgeled-1.jpg', 'assets/screens/edgeled-2.jpg', 'assets/screens/edgeled-3.jpg', 'assets/screens/edgeled-4.jpg', 'assets/screens/edgeled-5.jpg'],
     desc: {
       ko: '엣지 LED는 테두리까지 네온빛으로 빛나는 LED 전광판 앱입니다. 콘서트, 경기장, 클럽, 학교처럼 사람들 사이에서 메시지를 띄우고 싶은 순간에 꺼내 쓰세요. 재생 속도와 폰트 크기·컬러, 배경 영상, 이벤트·애니메이션 효과, 폰트 효과를 내 마음대로 조절할 수 있습니다.',
       en: 'Edge LED is a glowing LED banner app with an edge-lit neon frame. Take it out at concerts, stadiums, clubs or school whenever you want to get a message across. Adjust the play speed, font size and color, background video, event and animation effects, and font effects to make it yours.'
