@@ -147,6 +147,52 @@ window.AZ_APPS = [
     badge: null
   },
   {
+    id: 'savingmoney_free',
+    slug: 'savingmoney-free',
+    trackId: 'savingmoney-free',
+    status: 'live',
+    cat: 'util',
+    name: { ko: '무소비가계부 - 초심플 가계부!', en: 'Saving Money - account book' },
+    sub: { ko: 'Saving Money - account book', en: '무소비가계부 - 초심플 가계부!' },
+    tagline: {
+      ko: '돈 안 쓴 날마다 무가 자라는 달력 가계부 — 오늘 얼마까지 써도 되는지 알려주는 초심플 가계부',
+      en: 'A radish grows on every no-spend day — the super-simple budget book that tells you what you can spend today'
+    },
+    genre: { ko: '가계부 · 금융', en: 'Finance · Budgeting' },
+    accent: '#22C55E',
+    accent2: '#FDE68A',
+    icon: 'assets/icons/savingmoney_free.png',
+    feature: null,
+    shots: ['assets/screens/savingmoney_free-1.jpg', 'assets/screens/savingmoney_free-2.jpg', 'assets/screens/savingmoney_free-3.jpg', 'assets/screens/savingmoney_free-4.jpg', 'assets/screens/savingmoney_free-5.jpg'],
+    desc: {
+      ko: '무소비가계부는 오직 무(無)소비를 위해 만든 초심플 가계부입니다. 매월 1일 소비 예산을 정하고, 예산 안에서 쓴 지출만 기록하세요. 오늘 얼마까지 써도 되는지, 남은 잔액과 예산 소진율은 얼마나 되는지, 돈 안 쓴 날에는 무가 하나씩 자라는 달력까지 앱이 알려드립니다.',
+      en: 'Saving Money is an ultra-simple household budget book made for one thing: no-spend days. Set a monthly budget on the 1st and just log what you spend within it. The app shows how much you can spend today, what is left of your budget, your burn rate, and grows a radish on the calendar for every day you spend nothing.'
+    },
+    bullets: {
+      ko: [
+        '매월 예산만 정하면 오늘 쓸 수 있는 금액과 남은 잔액을 자동 계산',
+        '돈 안 쓴 날마다 무가 하나씩 자라는 무(無)소비 달력',
+        '금액·카테고리·결제수단(현금·체크카드·신용카드)을 한 화면에서 빠르게 입력',
+        '지난달 같은 시기보다 덜 썼는지 바로 비교',
+        '카테고리별 비중과 월별 예산 소진율 통계',
+        '무료 · 광고 포함 — 광고 없는 유료 버전은 별도 앱'
+      ],
+      en: [
+        'Enter your monthly budget and the app works out what you can spend today and what is left',
+        'A no-spend calendar where a radish grows on every day you spend nothing',
+        'Log amount, category and payment method (cash, debit, credit) on one screen',
+        'See at a glance whether you spent less than this time last month',
+        'Category breakdown and monthly budget burn-rate stats',
+        'Free with ads — the ad-free edition is a separate paid app'
+      ]
+    },
+    store: {
+      ko: 'https://apps.apple.com/kr/app/id1473729094',
+      en: 'https://apps.apple.com/us/app/id1473729094'
+    },
+    badge: '★ 4.4'
+  },
+  {
     id: 'savingmoney',
     slug: 'no-spend-budget',
     status: 'live',
@@ -192,38 +238,41 @@ window.AZ_APPS = [
   {
     id: 'savingmoney_ads',
     slug: 'saving-money',
+    trackId: 'savingmoney-pro',
     status: 'live',
     cat: 'util',
     name: { ko: '무소비가계부 (광고제거)', en: 'Saving Money (Remove Ads)' },
     sub: { ko: 'Saving Money', en: '무소비가계부 (광고제거)' },
     tagline: {
-      ko: '광고 없는 유료 버전 — iCloud 백업과 무(無)소비 캘린더로 예산을 지키는 초심플 가계부',
-      en: 'The ad-free paid edition — an ultra-simple budget keeper with iCloud backup'
+      ko: '광고 없이 평생 쓰는 유료 버전 — 무(無)소비 챌린지 달력과 iCloud 백업으로 예산을 지키는 초심플 가계부',
+      en: 'The ad-free, one-time-purchase edition — a no-spend challenge calendar and iCloud backup in one ultra-simple budget book'
     },
     genre: { ko: '가계부 · 금융', en: 'Finance · Budgeting' },
     accent: '#2DD4BF',
     accent2: '#99F6E4',
     icon: 'assets/icons/savingmoney_ads.png',
     feature: null,
-    shots: ['assets/screens/savingmoney_ads-1.jpg', 'assets/screens/savingmoney_ads-2.jpg', 'assets/screens/savingmoney_ads-3.jpg', 'assets/screens/savingmoney_ads-4.jpg'],
+    shots: ['assets/screens/savingmoney_ads-1.jpg', 'assets/screens/savingmoney_ads-2.jpg', 'assets/screens/savingmoney_ads-3.jpg', 'assets/screens/savingmoney_ads-4.jpg', 'assets/screens/savingmoney_ads-5.jpg'],
     desc: {
-      ko: '매월 1일 소비 예산을 정하고, 예산 안에서 쓰는 지출만 기록하세요. 나머지는 앱이 알려줍니다 — 남은 예산, 예산 소진율, 그리고 지름신이 강림하지 않은 ‘무소비의 날’. 광고가 없어 더 편리하고, iCloud 백업으로 아이폰을 바꿔도 기록이 이어집니다.',
-      en: 'Set a monthly budget on the 1st, then just log what you spend within it. The app does the rest — remaining balance, budget burn rate and your no-spend days. No ads, plus iCloud backup so your records follow you to a new iPhone.'
+      ko: '매월 1일 소비 예산을 정하고, 예산 안에서 쓰는 지출만 기록하세요. 나머지는 앱이 알려줍니다 — 남은 예산, 예산 소진율, 그리고 지름신이 강림하지 않은 ‘무소비의 날’. 광고가 없어 더 편리하고, iCloud 백업으로 아이폰을 바꿔도 기록이 이어집니다. 한 번 결제 ₩7,700, 구독 없이 평생 쓰고 가족 공유도 지원합니다.',
+      en: 'Set a monthly budget on the 1st, then just log what you spend within it. The app does the rest — remaining balance, budget burn rate and your no-spend days. No ads, plus iCloud backup so your records follow you to a new iPhone. A one-time purchase (₩7,700 / $4.99) with no subscription and Family Sharing support.'
     },
     bullets: {
       ko: [
         '광고 없는 쾌적한 사용 환경',
         'iCloud 백업 — 기기를 바꿔도 기록 유지',
-        '편리해진 소비 카테고리 관리',
-        '영어 버전으로 달러 소비도 관리',
-        '매월 예산·잔액·소진율·무소비의 날 자동 계산'
+        '지출 없는 날을 모으는 무(無)소비 챌린지와 달력',
+        '카테고리 터치 한 번으로 3초 만에 지출 입력',
+        '40+ 아이콘으로 커스텀 카테고리 · 월별 소비 통계',
+        '한 번 결제 ₩7,700 · 구독 없음 · 가족 공유 지원'
       ],
       en: [
         'A clean experience with no ads',
         'iCloud backup — your records carry over to a new device',
-        'Simplified spending category management',
-        'An English version for tracking spending in dollars',
-        'Automatic monthly budget, balance, burn rate and no-spend day tracking'
+        'A no-spend challenge and calendar that collects your zero-spend days',
+        'Log an expense in 3 seconds with one category tap',
+        '40+ icons for custom categories and monthly spending stats',
+        'One-time purchase (₩7,700 / $4.99) — no subscription, Family Sharing supported'
       ]
     },
     store: {

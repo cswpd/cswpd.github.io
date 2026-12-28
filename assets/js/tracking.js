@@ -33,7 +33,10 @@
        비어 있으면 기본 URL 그대로. */
     providerToken: '119709464',
     defaultMt: '8',
-    channels: ['threads', 'ppomppu', 'ruliweb', 'blog', 'dreamboat', 'x', 'reddit', 'ph', 'geeknews', 'instagram', 'facebook', 'youtube', 'web']
+    channels: ['threads', 'ppomppu', 'ruliweb', 'blog', 'dreamboat', 'x', 'reddit', 'ph', 'geeknews', 'instagram', 'facebook', 'youtube', 'web'],
+    /* 앱 키(trackId) → 캠페인 ct 접미사. 사이트 안 유입과 /go/<채널>/<앱키>/ 페이지의 ct 가
+       같도록 짧은 토큰을 쓴다 (예: savingmoney-free → <채널>_smfree, savingmoney-pro → <채널>_smpro). */
+    ctAliases: { 'savingmoney-free': 'smfree', 'savingmoney-pro': 'smpro' }
   };
 
   var CFG = window.AZ_TRACKING || {};
@@ -41,7 +44,8 @@
   var API = {
     providerToken: (typeof CFG.providerToken === 'string' && CFG.providerToken) ? CFG.providerToken : CONFIG.providerToken,
     defaultMt: CFG.defaultMt != null ? String(CFG.defaultMt) : CONFIG.defaultMt,
-    channels: (CFG.channels && CFG.channels.length) ? CFG.channels.slice() : CONFIG.channels.slice()
+    channels: (CFG.channels && CFG.channels.length) ? CFG.channels.slice() : CONFIG.channels.slice(),
+    ctAliases: (CFG.ctAliases && typeof CFG.ctAliases === 'object') ? CFG.ctAliases : CONFIG.ctAliases
   };
 
   var STORAGE_KEY = 'az_tracking';
@@ -165,7 +169,9 @@
     if (!ct && state.ct) ct = sanitizeCt(state.ct);
     if (!ct) {
       var ch = sanitizeChannel(state.ch);
-      if (ch) ct = sanitizeCt(ch + '_' + (appId == null ? '' : String(appId)));
+      var key = (appId == null ? '' : String(appId));
+      if (API.ctAliases && API.ctAliases[key]) key = API.ctAliases[key];
+      if (ch) ct = sanitizeCt(ch + '_' + key);
     }
     if (!ct) return base;
 

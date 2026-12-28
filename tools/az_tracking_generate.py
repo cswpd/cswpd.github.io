@@ -50,22 +50,32 @@ HUB_CHANNELS = [
 
 # 채널 × 주력 앱 직행(App Store 이동 + ct 캠페인 토큰): /go/<channel>/<appId>/
 APP_ROUTES = {
-    "threads": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "ppomppu": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "ruliweb": ["zombie", "savingmoney", "locknote", "chiugae"],
-    "blog": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "dreamboat": ["locknote", "savingmoney", "chiugae"],
-    "x": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "instagram": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "facebook": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "youtube": ["savingmoney", "locknote", "zombie", "chiugae"],
-    "web": ["savingmoney", "chiugae"],
+    "threads": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "ppomppu": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "ruliweb": ["zombie", "savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "chiugae"],
+    "blog": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "dreamboat": ["locknote", "savingmoney", "savingmoney-free", "savingmoney-pro", "chiugae"],
+    "x": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "instagram": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "facebook": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "youtube": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae"],
+    "web": ["savingmoney", "savingmoney-free", "savingmoney-pro", "chiugae"],
+}
+
+# 라우트 키 → 캠페인 ct 접미사 (생략 시 라우트 키 그대로).
+# 무소비가계부 3종은 ct 토큰이 30자 제한에 여유 있게 짧은 별칭을 쓴다.
+CT_SUFFIX = {
+    "savingmoney-free": "smfree",  # 무소비가계부 - 초심플 가계부! (1473729094)
+    "savingmoney-pro": "smpro",    # 무소비가계부 (광고제거) (1670071216)
 }
 
 # 브리프에서 확정된 앱 ID (apps.js 파싱 결과와 대조)
 # chiugae 는 apps.js 의 ssakjeongri 항목(aliases: ['chiugae'])을 가리킨다.
+# savingmoney-free / savingmoney-pro 는 apps.js 항목의 trackId 를 라우트 키로 읽는다.
 EXPECTED_APP_IDS = {
     "savingmoney": "6841354800",
+    "savingmoney-free": "1473729094",
+    "savingmoney-pro": "1670071216",
     "locknote": "6847136381",
     "zombie": "6847444009",
     "chiugae": "6851685817",
@@ -106,6 +116,7 @@ def load_apps(apps_js: Path) -> dict[str, dict]:
         nm = re.search(r"name:\s*\{\s*ko:\s*'([^']*)'\s*,\s*en:\s*'([^']*)'\s*\}", block)
         st = re.search(r"^\s*status:\s*'([^']+)'", block, re.M)
         am = re.search(r"^\s*aliases:\s*\[([^\]]*)\]", block, re.M)
+        tm = re.search(r"^\s*trackId:\s*'([^']+)'", block, re.M)
         if not idm:
             continue
         entry = {
@@ -121,6 +132,9 @@ def load_apps(apps_js: Path) -> dict[str, dict]:
         if am:
             for alias in re.findall(r"'([^']+)'", am.group(1)):
                 apps.setdefault(alias, dict(entry, id=alias))
+        # trackId (예: savingmoney_free → savingmoney-free) 도 /go/ 라우트 키로 등록
+        if tm:
+            apps.setdefault(tm.group(1), dict(entry, id=tm.group(1)))
     return apps
 
 
@@ -295,9 +309,10 @@ def main() -> int:
     for channel, app_ids in APP_ROUTES.items():
         for app_id in app_ids:
             app = apps[app_id]
-            ct = sanitize_ct(f"{channel}_{app_id}")
+            ct_suffix = CT_SUFFIX.get(app_id, app_id)
+            ct = sanitize_ct(f"{channel}_{ct_suffix}")
             if not CT_RE.fullmatch(ct):
-                raise SystemExit(f"ct 토큰 부적합: {channel}_{app_id} → {ct!r}")
+                raise SystemExit(f"ct 토큰 부적합: {channel}_{ct_suffix} → {ct!r}")
             base = app["store_ko"]
             target = build_store_url(base, pt, ct)
             routes.append({
