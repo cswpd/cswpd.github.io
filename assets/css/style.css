@@ -1224,6 +1224,34 @@ html.can-native-share .share-native { display: inline-flex; }
 }
 .cb-cta i { font-style: normal; }
 .challenge-banner:hover .cb-cta { gap: 9px; }
+.challenge-led-link { margin: 10px 0 0; text-align: center; }
+.challenge-led-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  word-break: keep-all;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.challenge-led-link a:hover { color: #fff; border-color: rgba(34, 211, 238, 0.62); background: rgba(34, 211, 238, 0.12); }
+.challenge-led-link a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.challenge-led-link .cll-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+}
+.challenge-led-link i { font-style: normal; color: #22d3ee; }
 
 /* ── Footer ───────────────────────────────────────────────────────── */
 .site-footer {
