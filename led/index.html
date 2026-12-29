@@ -10,6 +10,10 @@
 <meta name="theme-color" content="#05070f">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://azlabsapp.com/led/">
+<link rel="alternate" hreflang="ko" href="https://azlabsapp.com/led/">
+<link rel="alternate" hreflang="en" href="https://azlabsapp.com/led/en/">
+<link rel="alternate" hreflang="th" href="https://azlabsapp.com/led/th/">
+<link rel="alternate" hreflang="x-default" href="https://azlabsapp.com/led/">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/icons/edgeled.png">
 
@@ -1001,8 +1005,8 @@ input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offs
       canvasAria: 'LED 전광판'
     },
     en: {
-      title: '2027 Countdown & Concert Web LED Board — Free · AzLabs',
-      desc: 'Type anything and your phone becomes a glowing LED banner. Try the 2027 countdown and concert cheer messages free in your browser, then share your board with a link.',
+      title: 'Free Web LED Sign for 2027 Countdown & Concerts · AzLabs',
+      desc: 'Type anything, pick neon dot glow, share the link — free in browser. Edge LED iOS app: 69,332+ downloads in 171 countries.',
       eyebrow: '2027 NEW YEAR · WEB LED BOARD',
       h1: 'Your phone, a <em>live LED board</em>',
       lead: 'Type a message, pick a style, and share it with a link. No install — straight from your browser, for the 2027 countdown and concert cheers.',
@@ -1049,8 +1053,8 @@ input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offs
       canvasAria: 'LED board'
     },
     th: {
-      title: 'ป้ายไฟ LED นับถอยหลัง 2027 — ทดลองใช้ฟรีบนเว็บ · AzLabs',
-      desc: 'พิมพ์ข้อความแล้วเปลี่ยนโทรศัพท์ให้เป็นป้ายไฟ LED ทดลองนับถอยหลังปี 2027 และข้อความเชียร์คอนเสิร์ตได้ฟรีในเบราว์เซอร์ แล้วแชร์เป็นลิงก์',
+      title: 'ป้ายไฟ LED ออนไลน์ฟรี — นับถอยหลังปีใหม่ 2027 & คอนเสิร์ต · AzLabs',
+      desc: 'พิมพ์ข้อความ เลือกสีนีออน แชร์ลิงก์ได้ทันที ไม่ต้องติดตั้ง · แอป Edge LED ยอดโหลด 69,332+ ครั้ง 171 ประเทศ (ไทยอันดับ 2!)',
       eyebrow: '2027 NEW YEAR · WEB LED BOARD',
       h1: 'โทรศัพท์ของคุณคือ<em>ป้ายไฟ LED</em>',
       lead: 'พิมพ์ข้อความ เลือกสไตล์ แล้วแชร์เป็นลิงก์ ไม่ต้องติดตั้งก็ใช้ได้ทันทีในเบราว์เซอร์ — ทั้งนับถอยหลัง 2027 และเชียร์คอนเสิร์ต',
@@ -1116,7 +1120,9 @@ input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offs
   var q = new URLSearchParams(window.location.search);
   var qLang = (q.get('lang') || '').toLowerCase();
   var navLang = (navigator.language || 'en').toLowerCase();
-  var initLang = LANGS.indexOf(qLang) !== -1 ? qLang : (navLang.indexOf('th') === 0 ? 'th' : (navLang.indexOf('ko') === 0 ? 'ko' : 'en'));
+  var pageLang = (document.documentElement.getAttribute('data-default-lang') || '').toLowerCase();
+  var initLang = LANGS.indexOf(qLang) !== -1 ? qLang : (LANGS.indexOf(pageLang) !== -1 ? pageLang : (navLang.indexOf('th') === 0 ? 'th' : (navLang.indexOf('ko') === 0 ? 'ko' : 'en')));
+  var LANG_PATH = { ko: '/led/', en: '/led/en/', th: '/led/th/' };
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
 
@@ -1372,12 +1378,16 @@ input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offs
     ctaLink.href = STORE[state.lang];
   }
 
-  /* language switch */
+  /* language switch — in-place switch; browser URL follows the language route */
   document.querySelectorAll('.lang-switch button').forEach(function (b) {
     b.addEventListener('click', function () {
       var next = b.getAttribute('data-lang');
       if (next === state.lang) return;
       applyLang(next, false);
+      try {
+        var qs = stateParams(false);
+        history.replaceState(null, '', (LANG_PATH[next] || '/led/') + (qs ? '?' + qs : ''));
+      } catch (e) { /* ignore */ }
     });
   });
 
@@ -1389,19 +1399,22 @@ input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offs
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
-  function currentShareUrl() {
-    var base = 'https://azlabsapp.com/led/';
+  function stateParams(withLang) {
     var parts = [];
     function add(k, v) { parts.push(k + '=' + encodeURIComponent(v)); }
     if (state.mode === 'countdown') add('m', 'cd');
     else add('t', state.text || DEFAULT_TEXT[state.lang]);
     add('c', state.style);
     add('s', String(state.speed));
-    add('lang', state.lang);
+    if (withLang) add('lang', state.lang);
     if (state.bg !== 'black') add('bg', state.bg);
     if (state.size !== 84) add('z', String(state.size));
     if (state.flash !== 'off') add('fx', state.flash);
-    return base + '?' + parts.join('&');
+    return parts.join('&');
+  }
+  function currentShareUrl() {
+    var base = 'https://azlabsapp.com' + (LANG_PATH[state.lang] || '/led/');
+    return base + '?' + stateParams(true);
   }
   function copyText(str, okMsg, failMsg) {
     function done() { toast(okMsg); }
