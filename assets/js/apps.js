@@ -529,6 +529,10 @@ window.AZ_APPS = [
         'Free with ads · play offline with no account required · optional Remove Ads and coin-pack in-app purchases'
       ]
     },
+    webGame: {
+      href: { ko: 'tidy/', en: 'tidy/en/' },
+      label: { ko: '30초 방 정리 웹 미니게임 해 보기', en: 'Play the 30s Room Tidy web mini-game' }
+    },
     store: {
       ko: 'https://apps.apple.com/kr/app/id6851685817',
       en: 'https://apps.apple.com/us/app/id6851685817'

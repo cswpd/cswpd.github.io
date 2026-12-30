@@ -62,7 +62,10 @@
       'mail.subject': '[AzLabs] 출시 소식 문의: ',
       'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 무지출 챌린지 빙고',
       'challenge.sub': '25칸 도장 채우고 내 빙고판 이미지로 저장·공유 · 100% 무료', 'challenge.cta': '도전하기',
-      'ledtoy.link': '2027 카운트다운 · 콘서트 웹 LED 전광판 무료 체험',
+      'ledtoy.link': '2027 카운트다운 · 콘서트 웹 LED 전광판',
+      'ledtoy.eyebrow': 'WEB TOOL · FREE', 'ledtoy.sub': '무료 체험 · 설치 없이 브라우저에서 바로', 'ledtoy.cta': '켜 보기', 'ledtoy.href': 'led/',
+      'tidy.eyebrow': 'WEB MINI-GAME · 30 SEC', 'tidy.title': '치우개 · 30초 방 정리 웹 미니게임',
+      'tidy.sub': '설치 없이 브라우저에서 바로 한 판!', 'tidy.cta': '한 판 하기', 'tidy.href': 'tidy/',
       'top.eyebrow': 'TOP DOWNLOADED', 'top.h2': '가장 많이 다운로드된 대표 앱',
       'top.p': '실제 App Store 최초 다운로드 수 기준 — 지금 가장 많이 설치된 두 앱을 먼저 소개합니다.',
       'top.countLabel': '최초 다운로드', 'top.details': '상세 보기',
@@ -121,7 +124,10 @@
       'mail.subject': '[AzLabs] Release news request: ',
       'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 No-Spend Challenge Bingo',
       'challenge.sub': 'Stamp 25 tiles and save or share your own bingo card · 100% free', 'challenge.cta': 'Play',
-      'ledtoy.link': 'Try the 2027 countdown & concert web LED board — free',
+      'ledtoy.link': '2027 Countdown & Concert Web LED Board',
+      'ledtoy.eyebrow': 'WEB TOOL · FREE', 'ledtoy.sub': 'Free · no install — runs right in your browser', 'ledtoy.cta': 'Try it', 'ledtoy.href': 'led/en/',
+      'tidy.eyebrow': 'WEB MINI-GAME · 30 SEC', 'tidy.title': 'Room Tidy · 30s Web Mini-Game',
+      'tidy.sub': 'Play right in your browser, no install!', 'tidy.cta': 'Play now', 'tidy.href': 'tidy/en/',
       'top.eyebrow': 'TOP DOWNLOADED', 'top.h2': 'The most-downloaded AzLabs apps',
       'top.p': 'Ranked by actual first-time App Store downloads — meet the two most-installed apps first.',
       'top.countLabel': 'first-time downloads', 'top.details': 'Details',
@@ -488,6 +494,9 @@
       actions = '<span class="btn btn-disabled" aria-disabled="true">' + esc(t('modal.soonBtn')) + '</span>' +
         '<a class="btn btn-ghost" href="mailto:' + SUPPORT_MAIL + '?subject=' + subject + '">' + esc(t('modal.soonMail')) + '</a>';
     }
+    if (a.webGame) {
+      actions += '<a class="btn btn-ghost" href="' + esc(pick(a.webGame.href)) + '">' + esc(pick(a.webGame.label)) + ' <span class="arrow" aria-hidden="true">→</span></a>';
+    }
 
     return '<div class="modal-hero" style="--a:' + a.accent + ';--a2:' + a.accent2 + '">' +
         '<img src="' + a.icon + '" alt="" width="86" height="86">' +
@@ -580,6 +589,9 @@
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (node) {
       node.setAttribute('aria-label', t(node.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('[data-i18n-href]').forEach(function (node) {
+      node.setAttribute('href', t(node.getAttribute('data-i18n-href')));
     });
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
