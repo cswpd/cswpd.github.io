@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Room Tidy 30-Second Challenge — Free Browser Mini-Game · AzLabs</title>
+<meta name="description" content="Drag or tap to sort a messy room's 16 items into the right bins in 30 seconds. No install, no sign-up — a free browser mini-game by AzLabs. Share your score and send a friend a challenge.">
+<meta name="keywords" content="room tidy game, 30 second game, tidy puzzle, browser mini game, free web game, Chiugae, Room Tidy Puzzle, AzLabs">
+<meta name="author" content="SuWon Choi">
+<meta name="theme-color" content="#F4EEE2">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azlabsapp.com/tidy/en/">
+<link rel="alternate" hreflang="ko" href="https://azlabsapp.com/tidy/">
+<link rel="alternate" hreflang="en" href="https://azlabsapp.com/tidy/en/">
+<link rel="alternate" hreflang="ja" href="https://azlabsapp.com/tidy/ja/">
+<link rel="alternate" hreflang="x-default" href="https://azlabsapp.com/tidy/">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/ssakjeongri.png">
+<link rel="stylesheet" href="../tidy.css">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AzLabs">
+<meta property="og:title" content="Room Tidy 30-Second Challenge — Free Browser Mini-Game">
+<meta property="og:description" content="Sort 16 messy items into the right bins in 30 seconds! Drag or tap — free in your browser, no install. Share your score and challenge a friend.">
+<meta property="og:url" content="https://azlabsapp.com/tidy/en/">
+<meta property="og:image" content="https://azlabsapp.com/tidy/og_tidy_en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Room Tidy 30-Second Challenge — sort a messy room into bins in 30 seconds">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Room Tidy 30-Second Challenge — Free Browser Mini-Game">
+<meta name="twitter:description" content="Sort 16 messy items into the right bins in 30 seconds! Drag or tap — free in your browser, no install.">
+<meta name="twitter:image" content="https://azlabsapp.com/tidy/og_tidy_en.png">
+<meta name="twitter:image:alt" content="Room Tidy 30-Second Challenge — free browser mini-game">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Room Tidy 30-Second Challenge",
+  "url": "https://azlabsapp.com/tidy/en/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "ko-KR", "ja"],
+  "description": "Sort 16 messy items into the right bins in 30 seconds. A free browser mini-game with drag and tap controls — no install, no login.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "AzLabs", "url": "https://azlabsapp.com/" }
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="https://azlabsapp.com/" aria-label="AzLabs Home">
+      <span class="brand-mark" aria-hidden="true">AZ</span>
+      <span class="brand-name">Az<span>Labs</span></span>
+    </a>
+    <div class="top-right">
+      <a class="home-pill" href="https://azlabsapp.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
+      <nav class="lang-links" aria-label="Language">
+        <a href="../" hreflang="ko" lang="ko">KR</a>
+        <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="../ja/" hreflang="ja" lang="ja">JA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow"><i class="dot" aria-hidden="true"></i>ROOM TIDY PUZZLE · 30-SECOND WEB GAME</span>
+      <h1>Tidy the room in <em>30 seconds</em></h1>
+      <p class="lead">Sort all 16 messy items into the right bins! Drag an item onto a bin — or tap an item, then tap a bin.</p>
+    </section>
+
+    <div class="challenge-banner" id="challengeBanner" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.5 3-1.1 4.4-2.6 6.1C8.5 10 7.3 11.8 7.3 14.2a4.9 4.9 0 0 0 9.8 0c0-1.9-.8-3.4-1.9-5-.5 1.3-1.3 2.1-2.2 2.5.5-2.8.3-6.2-.4-9.5z" fill="#FF6B3D"/><path d="M12.2 13.2c1 .9 1.9 1.9 1.9 3.4a2.1 2.1 0 0 1-4.2 0c0-1.1.8-2.1 1.5-3.4z" fill="#FFC83D"/></svg>
+      <span id="challengeText"></span>
+    </div>
+
+    <section class="game-card" id="gameCard" aria-label="30-second room tidy game">
+      <div class="timer-bar" aria-hidden="true"><i id="timerFill"></i></div>
+
+      <div class="hud">
+        <div class="hud-timer" aria-label="Time left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <b id="timeNum">30.0</b><span>s</span>
+        </div>
+        <div class="hud-score"><small>Score</small><b id="scoreNum">0</b></div>
+        <span class="combo-chip zero" id="comboChip" aria-label="Combo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.5 3-1.1 4.4-2.6 6.1C8.5 10 7.3 11.8 7.3 14.2a4.9 4.9 0 0 0 9.8 0c0-1.9-.8-3.4-1.9-5-.5 1.3-1.3 2.1-2.2 2.5.5-2.8.3-6.2-.4-9.5z" fill="#FF6B3D"/><path d="M12.2 13.2c1 .9 1.9 1.9 1.9 3.4a2.1 2.1 0 0 1-4.2 0c0-1.1.8-2.1 1.5-3.4z" fill="#FFC83D"/></svg>
+          <span id="comboVal">x0</span>
+        </span>
+        <button type="button" class="icon-btn" id="hintBtn" aria-label="One hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>
+          Hint<i id="hintNum">1</i>
+        </button>
+        <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" aria-label="Mute sound" title="Mute sound">
+          <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4.4 4.4 0 0 1 0 6M18.2 6.6a8 8 0 0 1 0 10.8"/></svg>
+          <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="Messy room board">
+          <div class="rug" aria-hidden="true"></div>
+          <div class="items" id="items"></div>
+          <div class="go-flash" id="goFlash" aria-hidden="true"></div>
+        </div>
+        <div class="bins" id="bins" role="group" aria-label="Tidy bins">
+          <button type="button" class="bin" data-bin="trash" aria-label="Trash bin">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">Trash</span><span class="bin-sub">Throw away</span><span class="bin-count">0/4</span>
+          </button>
+          <button type="button" class="bin" data-bin="desk" aria-label="Desk caddy bin">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">Desk Caddy</span><span class="bin-sub">Desk stuff</span><span class="bin-count">0/6</span>
+          </button>
+          <button type="button" class="bin" data-bin="closet" aria-label="Closet bin">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">Closet</span><span class="bin-sub">Clothes &amp; hats</span><span class="bin-count">0/3</span>
+          </button>
+          <button type="button" class="bin" data-bin="laundry" aria-label="Laundry bin">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">Laundry</span><span class="bin-sub">For the wash</span><span class="bin-count">0/3</span>
+          </button>
+        </div>
+      </div>
+
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+      <div class="overlay" id="startOverlay">
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i>READY?</span>
+        <h2 class="ov-title">Tidy the room in 30 seconds!</h2>
+        <ul class="ov-steps">
+          <li><b>1</b>Drag an item onto the right bin</li>
+          <li><b>2</b>Or tap an item, then tap a bin</li>
+          <li><b>3</b>Faster = more points · chain combos for bonus!</li>
+        </ul>
+        <p class="ov-best" id="bestLine">No record yet — first try!</p>
+        <button type="button" class="btn-main" id="startBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          Start tidying!
+        </button>
+        <p class="ov-note">30 seconds · 16 items · 1 hint · free</p>
+      </div>
+
+      <div class="overlay" id="resultOverlay" role="dialog" aria-labelledby="resTitle" hidden>
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i><span id="resEyebrow">ALL CLEAR!</span></span>
+        <div class="res-top">
+          <div class="stamp" id="resGrade" data-grade="A" aria-label="Grade">A</div>
+          <div class="res-head">
+            <p class="res-title" id="resTitle">Fresh &amp; tidy!</p>
+            <p class="res-score"><b id="resScore">0</b><span>pts</span></p>
+          </div>
+        </div>
+        <div class="res-badges">
+          <span class="badge badge-new" id="resNew" hidden>New record!</span>
+          <span class="badge badge-chal" id="resChal" hidden>Challenge beaten!</span>
+          <span class="badge badge-bonus" id="resBonus" hidden>Time bonus +0</span>
+        </div>
+        <div class="res-stats">
+          <div class="res-stat"><small>Items tidied</small><b id="resCount">0/16</b></div>
+          <div class="res-stat"><small>Time used</small><b id="resTime">0.0s</b></div>
+          <div class="res-stat"><small>Max combo</small><b id="resCombo">x0</b></div>
+        </div>
+        <p class="res-best" id="resBestLine"></p>
+        <div class="res-actions">
+          <button type="button" class="btn-main" id="againBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
+            Try again
+          </button>
+          <div class="res-row">
+            <button type="button" class="btn-ghost" id="shareBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              Send challenge
+            </button>
+            <button type="button" class="btn-ghost" id="copyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              Copy link
+            </button>
+          </div>
+        </div>
+        <a class="res-mini" href="https://apps.apple.com/us/app/id6851685817?pt=119709464&amp;ct=web_tidy_en&amp;mt=8" target="_blank" rel="noopener">Play All Stages on App Store <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="cta-card" aria-label="Chiugae app">
+      <div class="cta-icon"><img src="../../assets/icons/ssakjeongri.png" alt="Chiugae app icon" width="54" height="54" loading="lazy"></div>
+      <div class="cta-copy">
+        <span class="cta-eyebrow">AZLABS APP · CHIUGAE</span>
+        <h2>24 themed spaces, 144 stages in the app</h2>
+        <p>From the bedroom and kitchen to a wizard's lab, space station and mermaid palace — tidy every cozy room at your own pace.</p>
+        <div class="cta-tags"><span class="tag">Free</span><span class="tag dim">Ads included</span><span class="tag dim">iOS</span><span class="tag dim">Puzzle · Cozy</span></div>
+        <p class="cta-note">Play offline, no account · optional in-app purchases (Remove Ads, coin packs)</p>
+        <a class="btn-cta" href="https://apps.apple.com/us/app/id6851685817?pt=119709464&amp;ct=web_tidy_en&amp;mt=8" target="_blank" rel="noopener">Play All Stages on App Store <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="https://azlabsapp.com/">AzLabs Home</a>
+      <a href="https://azlabsapp.com/challenge-2027/">2027 No-Spend Bingo</a>
+      <a href="https://azlabsapp.com/led/en/">Web LED Toy</a>
+    </div>
+    <p>AzLabs · apps crafted by one developer · free web toy · no login</p>
+    <p class="foot-url">azlabsapp.com/tidy/en</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="../tidy.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8dab5b59abce4a3faa662ab0fb6bf832"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

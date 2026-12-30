@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>치우개 30초 방 정리 챌린지 — 브라우저에서 무료로 · AzLabs</title>
+<meta name="description" content="드래그하거나 톡 눌러서 30초 안에 어질러진 방을 바구니에 쏙쏙! 설치 없이 브라우저에서 바로 즐기는 치우개 웹 미니게임. 점수와 등급을 친구에게 공유해 도전장을 보내 보세요.">
+<meta name="keywords" content="치우개, 30초 방 정리, 방 정리 게임, 정리 퍼즐, 웹 미니게임, 무료 웹게임, Room Tidy Puzzle, AzLabs">
+<meta name="author" content="SuWon Choi">
+<meta name="theme-color" content="#F4EEE2">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azlabsapp.com/tidy/">
+<link rel="alternate" hreflang="ko" href="https://azlabsapp.com/tidy/">
+<link rel="alternate" hreflang="en" href="https://azlabsapp.com/tidy/en/">
+<link rel="alternate" hreflang="ja" href="https://azlabsapp.com/tidy/ja/">
+<link rel="alternate" hreflang="x-default" href="https://azlabsapp.com/tidy/">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/icons/ssakjeongri.png">
+<link rel="stylesheet" href="tidy.css">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AzLabs">
+<meta property="og:title" content="치우개 30초 방 정리 챌린지 — 브라우저에서 무료로">
+<meta property="og:description" content="어질러진 방의 물건 16개를 알맞은 바구니에 쏙! 드래그도 탭도 통하는 30초 웹 미니게임에 도전하고 친구에게 도전장을 보내 보세요.">
+<meta property="og:url" content="https://azlabsapp.com/tidy/">
+<meta property="og:image" content="https://azlabsapp.com/tidy/og_tidy_kr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="치우개 30초 방 정리 — 어질러진 방을 바구니에 쏙쏙 정리하는 웹 미니게임">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="치우개 30초 방 정리 챌린지 — 브라우저에서 무료로">
+<meta name="twitter:description" content="어질러진 방의 물건 16개를 알맞은 바구니에 쏙! 30초 웹 미니게임에 도전하고 친구에게 도전장을 보내 보세요.">
+<meta name="twitter:image" content="https://azlabsapp.com/tidy/og_tidy_kr.png">
+<meta name="twitter:image:alt" content="치우개 30초 방 정리 — 웹 미니게임">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "치우개 30초 방 정리 챌린지",
+  "url": "https://azlabsapp.com/tidy/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["ko-KR", "en", "ja"],
+  "description": "어질러진 방의 물건 16개를 30초 안에 알맞은 바구니에 정리하는 무료 브라우저 미니게임. 드래그와 탭 모두 지원, 설치·로그인 없음.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "AzLabs", "url": "https://azlabsapp.com/" }
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="https://azlabsapp.com/" aria-label="AzLabs 홈">
+      <span class="brand-mark" aria-hidden="true">AZ</span>
+      <span class="brand-name">Az<span>Labs</span></span>
+    </a>
+    <div class="top-right">
+      <a class="home-pill" href="https://azlabsapp.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>홈</a>
+      <nav class="lang-links" aria-label="언어">
+        <a href="./" hreflang="ko" lang="ko" aria-current="page">KR</a>
+        <a href="en/" hreflang="en" lang="en">EN</a>
+        <a href="ja/" hreflang="ja" lang="ja">JA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow"><i class="dot" aria-hidden="true"></i>치우개 · 30초 방 정리 웹 미니게임</span>
+      <h1>30초 만에 방을 <em>쏙쏙</em> 정리!</h1>
+      <p class="lead">어질러진 방의 물건 16개를 알맞은 바구니에 쏙! 물건을 끌어다 놓거나, 콕 눌러서 바구니를 톡 누르면 돼요.</p>
+    </section>
+
+    <div class="challenge-banner" id="challengeBanner" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.5 3-1.1 4.4-2.6 6.1C8.5 10 7.3 11.8 7.3 14.2a4.9 4.9 0 0 0 9.8 0c0-1.9-.8-3.4-1.9-5-.5 1.3-1.3 2.1-2.2 2.5.5-2.8.3-6.2-.4-9.5z" fill="#FF6B3D"/><path d="M12.2 13.2c1 .9 1.9 1.9 1.9 3.4a2.1 2.1 0 0 1-4.2 0c0-1.1.8-2.1 1.5-3.4z" fill="#FFC83D"/></svg>
+      <span id="challengeText"></span>
+    </div>
+
+    <section class="game-card" id="gameCard" aria-label="30초 방 정리 게임">
+      <div class="timer-bar" aria-hidden="true"><i id="timerFill"></i></div>
+
+      <div class="hud">
+        <div class="hud-timer" aria-label="남은 시간">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <b id="timeNum">30.0</b><span>초</span>
+        </div>
+        <div class="hud-score"><small>점수</small><b id="scoreNum">0</b></div>
+        <span class="combo-chip zero" id="comboChip" aria-label="콤보">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.5 3-1.1 4.4-2.6 6.1C8.5 10 7.3 11.8 7.3 14.2a4.9 4.9 0 0 0 9.8 0c0-1.9-.8-3.4-1.9-5-.5 1.3-1.3 2.1-2.2 2.5.5-2.8.3-6.2-.4-9.5z" fill="#FF6B3D"/><path d="M12.2 13.2c1 .9 1.9 1.9 1.9 3.4a2.1 2.1 0 0 1-4.2 0c0-1.1.8-2.1 1.5-3.4z" fill="#FFC83D"/></svg>
+          <span id="comboVal">x0</span>
+        </span>
+        <button type="button" class="icon-btn" id="hintBtn" aria-label="힌트 한 번">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2h5c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>
+          힌트<i id="hintNum">1</i>
+        </button>
+        <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" aria-label="소리 끄기" title="소리 끄기">
+          <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4.4 4.4 0 0 1 0 6M18.2 6.6a8 8 0 0 1 0 10.8"/></svg>
+          <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="어질러진 방 보드">
+          <div class="rug" aria-hidden="true"></div>
+          <div class="items" id="items"></div>
+          <div class="go-flash" id="goFlash" aria-hidden="true"></div>
+        </div>
+        <div class="bins" id="bins" role="group" aria-label="정리 바구니">
+          <button type="button" class="bin" data-bin="trash" aria-label="쓰레기통 바구니">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">쓰레기통</span><span class="bin-sub">버릴 것</span><span class="bin-count">0/4</span>
+          </button>
+          <button type="button" class="bin" data-bin="desk" aria-label="책상 정리함 바구니">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">책상 정리함</span><span class="bin-sub">책상 위 물건</span><span class="bin-count">0/6</span>
+          </button>
+          <button type="button" class="bin" data-bin="closet" aria-label="옷장 바구니">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">옷장</span><span class="bin-sub">옷장에 넣을 것</span><span class="bin-count">0/3</span>
+          </button>
+          <button type="button" class="bin" data-bin="laundry" aria-label="세탁 바구니">
+            <span class="bin-art" aria-hidden="true"></span>
+            <span class="bin-name">세탁 바구니</span><span class="bin-sub">빨래할 것</span><span class="bin-count">0/3</span>
+          </button>
+        </div>
+      </div>
+
+      <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+      <div class="overlay" id="startOverlay">
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i>READY?</span>
+        <h2 class="ov-title">30초, 방을 치워 보세요!</h2>
+        <ul class="ov-steps">
+          <li><b>1</b>물건을 끌어다 알맞은 바구니에 놓기</li>
+          <li><b>2</b>또는 물건을 콕 → 바구니를 톡 눌러도 OK</li>
+          <li><b>3</b>빠를수록 점수 UP · 연속으로 넣으면 콤보 보너스!</li>
+        </ul>
+        <p class="ov-best" id="bestLine">아직 기록이 없어요 — 첫 도전!</p>
+        <button type="button" class="btn-main" id="startBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          정리 시작!
+        </button>
+        <p class="ov-note">30초 · 물건 16개 · 힌트 1회 · 무료</p>
+      </div>
+
+      <div class="overlay" id="resultOverlay" role="dialog" aria-labelledby="resTitle" hidden>
+        <span class="eyebrow"><i class="dot" aria-hidden="true"></i><span id="resEyebrow">올클리어!</span></span>
+        <div class="res-top">
+          <div class="stamp" id="resGrade" data-grade="A" aria-label="등급">A</div>
+          <div class="res-head">
+            <p class="res-title" id="resTitle">산뜻한 정리!</p>
+            <p class="res-score"><b id="resScore">0</b><span>점</span></p>
+          </div>
+        </div>
+        <div class="res-badges">
+          <span class="badge badge-new" id="resNew" hidden>새 기록!</span>
+          <span class="badge badge-chal" id="resChal" hidden>친구 도전장 돌파!</span>
+          <span class="badge badge-bonus" id="resBonus" hidden>시간 보너스 +0</span>
+        </div>
+        <div class="res-stats">
+          <div class="res-stat"><small>치운 물건</small><b id="resCount">0/16</b></div>
+          <div class="res-stat"><small>걸린 시간</small><b id="resTime">0.0초</b></div>
+          <div class="res-stat"><small>최대 콤보</small><b id="resCombo">x0</b></div>
+        </div>
+        <p class="res-best" id="resBestLine"></p>
+        <div class="res-actions">
+          <button type="button" class="btn-main" id="againBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
+            다시 도전
+          </button>
+          <div class="res-row">
+            <button type="button" class="btn-ghost" id="shareBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              도전장 보내기
+            </button>
+            <button type="button" class="btn-ghost" id="copyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              링크 복사
+            </button>
+          </div>
+        </div>
+        <a class="res-mini" href="https://azlabsapp.com/go/web/chiugae/" target="_blank" rel="noopener">App Store에서 나머지 스테이지 열기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="cta-card" aria-label="치우개 앱">
+      <div class="cta-icon"><img src="../assets/icons/ssakjeongri.png" alt="치우개 앱 아이콘" width="54" height="54" loading="lazy"></div>
+      <div class="cta-copy">
+        <span class="cta-eyebrow">AZLABS APP · 치우개</span>
+        <h2>방 정리, 앱에서는 24개 공간 · 144개 스테이지!</h2>
+        <p>침실·주방부터 마법사의 연구실, 우주 정거장, 인어의 궁전까지. 어질러진 공간을 내 속도대로 차근차근 정리해요.</p>
+        <div class="cta-tags"><span class="tag">무료</span><span class="tag dim">광고 포함</span><span class="tag dim">iOS</span><span class="tag dim">퍼즐 · 힐링</span></div>
+        <p class="cta-note">계정 없이 오프라인 플레이 · 광고 제거·코인 팩 인앱 결제 있음</p>
+        <a class="btn-cta" href="https://azlabsapp.com/go/web/chiugae/" target="_blank" rel="noopener">App Store에서 나머지 스테이지 열기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-links">
+      <a href="https://azlabsapp.com/">AzLabs 홈</a>
+      <a href="https://azlabsapp.com/challenge-2027/">2027 무지출 빙고</a>
+      <a href="https://azlabsapp.com/led/">엣지 LED 웹 체험</a>
+    </div>
+    <p>AzLabs · 직접 만든 앱 컬렉션 · 무료 웹 체험 · 로그인 없음</p>
+    <p class="foot-url">azlabsapp.com/tidy</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="tidy.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8dab5b59abce4a3faa662ab0fb6bf832"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

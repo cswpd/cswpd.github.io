@@ -50,16 +50,16 @@ HUB_CHANNELS = [
 
 # 채널 × 주력 앱 직행(App Store 이동 + ct 캠페인 토큰): /go/<channel>/<appId>/
 APP_ROUTES = {
-    "threads": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "ppomppu": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "ruliweb": ["zombie", "savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "chiugae", "edgeled"],
-    "blog": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "dreamboat": ["locknote", "savingmoney", "savingmoney-free", "savingmoney-pro", "chiugae", "edgeled"],
-    "x": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "instagram": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "facebook": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "youtube": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled"],
-    "web": ["savingmoney", "savingmoney-free", "savingmoney-pro", "chiugae", "edgeled"],
+    "threads": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "ppomppu": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "ruliweb": ["zombie", "savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "chiugae", "edgeled", "mintswipe"],
+    "blog": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "dreamboat": ["locknote", "savingmoney", "savingmoney-free", "savingmoney-pro", "chiugae", "edgeled", "mintswipe"],
+    "x": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "instagram": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "facebook": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "youtube": ["savingmoney", "savingmoney-free", "savingmoney-pro", "locknote", "zombie", "chiugae", "edgeled", "mintswipe"],
+    "web": ["savingmoney", "savingmoney-free", "savingmoney-pro", "chiugae", "edgeled", "mintswipe"],
 }
 
 # 라우트 키 → 캠페인 ct 접미사 (생략 시 라우트 키 그대로).
@@ -80,6 +80,7 @@ EXPECTED_APP_IDS = {
     "zombie": "6847444009",
     "chiugae": "6851685817",
     "edgeled": "1606739964",
+    "mintswipe": "6840821284",
 }
 
 CT_RE = re.compile(r"^[a-z0-9_-]{1,30}$")

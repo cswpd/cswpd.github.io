@@ -344,6 +344,7 @@ window.AZ_APPS = [
   {
     id: 'mintswipe',
     slug: 'mintswipe',
+    trackId: 'mintswipe',
     status: 'live',
     cat: 'util',
     name: { ko: 'MintSwipe', en: 'MintSwipe' },
