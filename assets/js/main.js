@@ -62,6 +62,11 @@
       'mail.subject': '[AzLabs] 출시 소식 문의: ',
       'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 무지출 챌린지 빙고',
       'challenge.sub': '25칸 도장 채우고 내 빙고판 이미지로 저장·공유 · 100% 무료', 'challenge.cta': '도전하기',
+      'event.eyebrow': '2026 YEAR-END EVENT · 선착순 50장',
+      'event.title': '연말 감사 이벤트 — 유료앱 2종 무료 코드 50장',
+      'event.sub': '무소비가계부 (광고제거) 25장 + 엣지 LED (광고제거) 25장 · 각\u00a0₩7,700 · 총\u00a0385,000원\u00a0상당 · Threads @cswpd2 댓글 참여(1인 1장)',
+      'event.cta': '@cswpd2 참여', 'event.ctaShort': '참여',
+      'event.aria': '2026 연말 감사 이벤트 — 유료앱 2종 무료 코드 50장, SNS 댓글로 참여하기',
       'ledtoy.link': '2027 카운트다운 · 콘서트 웹 LED 전광판',
       'ledtoy.eyebrow': 'WEB TOOL · FREE', 'ledtoy.sub': '무료 체험 · 설치 없이 브라우저에서 바로', 'ledtoy.cta': '켜 보기', 'ledtoy.href': 'led/',
       'tidy.eyebrow': 'WEB MINI-GAME · 30 SEC', 'tidy.title': '치우개 · 30초 방 정리 웹 미니게임',
@@ -124,6 +129,11 @@
       'mail.subject': '[AzLabs] Release news request: ',
       'challenge.eyebrow': '2027 NEW YEAR CHALLENGE', 'challenge.title': '2027 No-Spend Challenge Bingo',
       'challenge.sub': 'Stamp 25 tiles and save or share your own bingo card · 100% free', 'challenge.cta': 'Play',
+      'event.eyebrow': '2026 YEAR-END EVENT · 50 CODES',
+      'event.title': 'Year-End Thank-You — 50 free codes for 2 paid apps',
+      'event.sub': 'Saving Money (Remove Ads) ×25 + Edge LED (Remove Ads) ×25 · ₩7,700 each · worth ₩385,000 · comment on Threads @cswpd2 (1 per person)',
+      'event.cta': 'Join @cswpd2', 'event.ctaShort': 'Join',
+      'event.aria': '2026 year-end event — 50 free codes for two paid apps, join by commenting on social',
       'ledtoy.link': '2027 Countdown & Concert Web LED Board',
       'ledtoy.eyebrow': 'WEB TOOL · FREE', 'ledtoy.sub': 'Free · no install — runs right in your browser', 'ledtoy.cta': 'Try it', 'ledtoy.href': 'led/en/',
       'tidy.eyebrow': 'WEB MINI-GAME · 30 SEC', 'tidy.title': 'Room Tidy · 30s Web Mini-Game',
@@ -503,6 +513,8 @@
         '<div>' +
           '<h2 id="modalTitle">' + esc(pick(a.name)) + '</h2>' +
           '<div class="sub"><span>' + esc(pick(a.sub)) + '</span><span class="dot"></span><span>' + esc(genre) + '</span>' +
+            (a.version ? '<span class="dot"></span><span>v' + esc(a.version) + '</span>' : '') +
+            (a.price ? '<span class="dot"></span><span>' + esc(pick(a.price)) + '</span>' : '') +
             (a.badge ? '<span class="dot"></span><span>' + esc(a.badge) + '</span>' : '') +
             '<span class="dot"></span><span class="status ' + (live ? 'live' : 'soon') + '">' + esc(t(live ? 'card.live' : 'card.soon')) + '</span>' +
           '</div>' +

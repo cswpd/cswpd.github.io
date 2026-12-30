@@ -8,6 +8,9 @@
  *  - cat:    'game' (게임·전략) | 'arcade' (퍼즐·아케이드) | 'util' (유틸리티·생산성)
  *  - store:  출시 앱은 국가별 App Store URL, 출시 예정 앱은 빈 문자열("")로 두면 "출시 준비 중"으로 표시됩니다.
  *  - feature: 피처 그래픽이 없으면 null (아이콘 + 그라데이션 커버로 표시)
+ *  - version: App Store 최신 버전 (itunes.apple.com/lookup?country=kr 실측, 2026-12-31)
+ *  - price:   App Store 표시 가격 { ko, en } (KR ₩ / US $, 2026-12-31 실측)
+ *  - badge:   평점 배지 '★ 4.7 (리뷰 수)' — 리뷰가 없으면 null (2026-12-31 실측)
  */
 window.AZ_APPS = [
   /* ───────────────────────── App Store 출시 ───────────────────────── */
@@ -54,6 +57,8 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6847444009',
       en: 'https://apps.apple.com/us/app/id6847444009'
     },
+    version: '1.0.1',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
   {
@@ -99,6 +104,8 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6839607430',
       en: 'https://apps.apple.com/us/app/id6839607430'
     },
+    version: '2.0.5',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
   {
@@ -144,6 +151,8 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6842487609',
       en: 'https://apps.apple.com/us/app/id6842487609'
     },
+    version: '1.0',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
   {
@@ -192,7 +201,9 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id1473729094',
       en: 'https://apps.apple.com/us/app/id1473729094'
     },
-    badge: '★ 4.4'
+    version: '1.4.6',
+    price: { ko: '무료', en: 'Free' },
+    badge: '★ 4.4 (32)'
   },
   {
     id: 'savingmoney',
@@ -235,6 +246,8 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6841354800',
       en: 'https://apps.apple.com/us/app/id6841354800'
     },
+    version: '1.0',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
   {
@@ -283,7 +296,9 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id1670071216',
       en: 'https://apps.apple.com/us/app/id1670071216'
     },
-    badge: '★ 4.7'
+    version: '1.0.6',
+    price: { ko: '₩7,700', en: '$4.99' },
+    badge: '★ 4.7 (9)'
   },
   {
     id: 'locknote',
@@ -339,6 +354,8 @@ window.AZ_APPS = [
       },
       cta: { ko: '리뷰 읽기', en: 'Read the review' }
     },
+    version: '2.2.1',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
   {
@@ -385,6 +402,8 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6840821284',
       en: 'https://apps.apple.com/us/app/id6840821284'
     },
+    version: '1.1.1',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
   {
@@ -434,7 +453,9 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id1606739964',
       en: 'https://apps.apple.com/us/app/id1606739964'
     },
-    badge: '★ 3.7'
+    version: '1.6.0',
+    price: { ko: '무료', en: 'Free' },
+    badge: '★ 3.7 (11)'
   },
   {
     id: 'edgeled_ads',
@@ -481,7 +502,9 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id1670372035',
       en: 'https://apps.apple.com/us/app/id1670372035'
     },
-    badge: '★ 5.0'
+    version: '1.4.0',
+    price: { ko: '₩7,700', en: '$4.99' },
+    badge: '★ 5.0 (2)'
   },
   {
     id: 'ssakjeongri',
@@ -537,6 +560,8 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id6851685817',
       en: 'https://apps.apple.com/us/app/id6851685817'
     },
+    version: '1.0',
+    price: { ko: '무료', en: 'Free' },
     badge: null
   },
 
