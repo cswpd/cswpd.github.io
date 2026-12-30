@@ -175,7 +175,8 @@ window.AZ_APPS = [
         '금액·카테고리·결제수단(현금·체크카드·신용카드)을 한 화면에서 빠르게 입력',
         '지난달 같은 시기보다 덜 썼는지 바로 비교',
         '카테고리별 비중과 월별 예산 소진율 통계',
-        '무료 · 광고 포함 — 광고 없는 유료 버전은 별도 앱'
+        '무료 · 광고 포함 — 광고 없는 유료 버전은 별도 앱',
+        'Google·Apple 로그인과 클라우드 백업, 위젯이 포함된 버전부터는 유료 광고제거 버전과 같은 계정을 함께 사용 — 계정을 삭제하면 두 앱의 클라우드 백업이 모두 삭제됩니다'
       ],
       en: [
         'Enter your monthly budget and the app works out what you can spend today and what is left',
@@ -183,7 +184,8 @@ window.AZ_APPS = [
         'Log amount, category and payment method (cash, debit, credit) on one screen',
         'See at a glance whether you spent less than this time last month',
         'Category breakdown and monthly budget burn-rate stats',
-        'Free with ads — the ad-free edition is a separate paid app'
+        'Free with ads — the ad-free edition is a separate paid app',
+        'From the version with Google/Apple sign-in, cloud backup and a widget, it shares the same account as the paid ad-free edition — deleting the account deletes the cloud backups of both apps'
       ]
     },
     store: {
@@ -264,7 +266,8 @@ window.AZ_APPS = [
         '지출 없는 날을 모으는 무(無)소비 챌린지와 달력',
         '카테고리 터치 한 번으로 3초 만에 지출 입력',
         '40+ 아이콘으로 커스텀 카테고리 · 월별 소비 통계',
-        '한 번 결제 ₩7,700 · 구독 없음 · 가족 공유 지원'
+        '한 번 결제 ₩7,700 · 구독 없음 · 가족 공유 지원',
+        'Google·Apple 로그인과 클라우드 백업, 위젯이 포함된 버전부터는 무료 버전과 같은 계정을 함께 사용 — 계정을 삭제하면 두 앱의 클라우드 백업이 모두 삭제됩니다'
       ],
       en: [
         'A clean experience with no ads',
@@ -272,7 +275,8 @@ window.AZ_APPS = [
         'A no-spend challenge and calendar that collects your zero-spend days',
         'Log an expense in 3 seconds with one category tap',
         '40+ icons for custom categories and monthly spending stats',
-        'One-time purchase (₩7,700 / $4.99) — no subscription, Family Sharing supported'
+        'One-time purchase (₩7,700 / $4.99) — no subscription, Family Sharing supported',
+        'From the version with Google/Apple sign-in, cloud backup and a widget, it shares the same account as the free edition — deleting the account deletes the cloud backups of both apps'
       ]
     },
     store: {
