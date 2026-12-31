@@ -8,9 +8,9 @@
  *  - cat:    'game' (게임·전략) | 'arcade' (퍼즐·아케이드) | 'util' (유틸리티·생산성)
  *  - store:  출시 앱은 국가별 App Store URL, 출시 예정 앱은 빈 문자열("")로 두면 "출시 준비 중"으로 표시됩니다.
  *  - feature: 피처 그래픽이 없으면 null (아이콘 + 그라데이션 커버로 표시)
- *  - version: App Store 최신 버전 (itunes.apple.com/lookup?country=kr 실측, 2026-12-31)
- *  - price:   App Store 표시 가격 { ko, en } (KR ₩ / US $, 2026-12-31 실측)
- *  - badge:   평점 배지 '★ 4.7 (리뷰 수)' — 리뷰가 없으면 null (2026-12-31 실측)
+ *  - version: App Store 최신 버전 (itunes.apple.com/lookup?country=kr 실측, 2027-01-01)
+ *  - price:   App Store 표시 가격 { ko, en } (KR ₩ / US $, 2027-01-01 실측)
+ *  - badge:   평점 배지 '★ 4.7 (리뷰 수)' — 리뷰가 없으면 null (2027-01-01 실측)
  */
 window.AZ_APPS = [
   /* ───────────────────────── App Store 출시 ───────────────────────── */
@@ -201,7 +201,7 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id1473729094',
       en: 'https://apps.apple.com/us/app/id1473729094'
     },
-    version: '1.4.6',
+    version: '1.4.7',
     price: { ko: '무료', en: 'Free' },
     badge: '★ 4.4 (32)'
   },
@@ -296,7 +296,7 @@ window.AZ_APPS = [
       ko: 'https://apps.apple.com/kr/app/id1670071216',
       en: 'https://apps.apple.com/us/app/id1670071216'
     },
-    version: '1.0.6',
+    version: '1.0.7',
     price: { ko: '₩7,700', en: '$4.99' },
     badge: '★ 4.7 (9)'
   },
