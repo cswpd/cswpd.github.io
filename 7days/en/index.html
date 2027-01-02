@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7-Day No-Spend Challenge — AzLabs</title>
+<meta name="description" content="Pick one thing to cut — delivery apps, an unused subscription, convenience store or café — and stamp Day 1 to Day 7. Stamps save on this device, and you can save a 1080×1080 card image. Free, no login.">
+<meta name="keywords" content="7 day no spend, no-spend challenge, no spend week, stamp card, savings challenge, cut delivery apps, cancel subscription, budget app, AzLabs">
+<meta name="author" content="SuWon Choi">
+<meta name="theme-color" content="#F4EEE2">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azlabsapp.com/7days/en/">
+<link rel="alternate" hreflang="ko" href="https://azlabsapp.com/7days/">
+<link rel="alternate" hreflang="en" href="https://azlabsapp.com/7days/en/">
+<link rel="alternate" hreflang="x-default" href="https://azlabsapp.com/7days/">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/savingmoney_free.png">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AzLabs">
+<meta property="og:title" content="7-Day No-Spend Challenge · AzLabs">
+<meta property="og:description" content="Pick one thing to cut, one stamp a day. Fill Day 1–7 and save your card. 100% free · no login.">
+<meta property="og:url" content="https://azlabsapp.com/7days/en/">
+<meta property="og:image" content="https://azlabsapp.com/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AzLabs — games, utilities and everyday tools by one developer">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="7-Day No-Spend Challenge · AzLabs">
+<meta name="twitter:description" content="Pick one thing to cut, one stamp a day. Fill Day 1–7 and save your card. 100% free · no login.">
+<meta name="twitter:image" content="https://azlabsapp.com/assets/img/og-cover.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "7-Day No-Spend Challenge",
+  "url": "https://azlabsapp.com/7days/en/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": [
+    "ko-KR",
+    "en"
+  ],
+  "description": "A free web stamp card for a 7-day no-spend week: pick one thing to cut, stamp Day 1 to Day 7 and save a card image. No install, no login.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AzLabs",
+    "url": "https://azlabsapp.com/"
+  }
+}
+</script>
+
+<style>
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('../../assets/fonts/PretendardVariable.woff2') format('woff2-variations'),
+       url('../../assets/fonts/PretendardVariable.woff2') format('woff2');
+}
+:root {
+  --cream: #F4EEE2;
+  --card: #FFFDF8;
+  --card-2: #FFF9EE;
+  --line: #ECE2CF;
+  --line-2: #E3D8C2;
+  --ink: #17261F;
+  --ink-2: #2A3A34;
+  --muted: #6B7772;
+  --muted-2: #8A958F;
+  --emerald: #0F9D6B;
+  --emerald-2: #10B981;
+  --mint: #34D399;
+  --mint-soft: #E4F7EE;
+  --coral: #FF5A3C;
+  --coral-soft: #FFEDE6;
+  --amber: #FFB020;
+  --radius: 22px;
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 380px at 8% -4%, rgba(52, 211, 153, 0.20), transparent 62%),
+    radial-gradient(520px 420px at 100% 22%, rgba(255, 176, 32, 0.14), transparent 60%),
+    radial-gradient(620px 520px at 50% 104%, rgba(255, 122, 89, 0.16), transparent 64%);
+}
+button, input { font-family: inherit; }
+.page {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 14px 14px 40px;
+  position: relative;
+}
+
+/* ── Top bar ─────────────────────────────────────────── */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; letter-spacing: -0.04em; color: #1b1205;
+  background: linear-gradient(135deg, #ffb020, #ff5a3c);
+  box-shadow: 0 6px 14px -6px rgba(255, 120, 40, 0.6); flex: none;
+}
+.brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
+.brand-name span { color: var(--emerald); }
+.top-right { display: flex; align-items: center; gap: 6px; flex: none; }
+.top-link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink-2);
+  font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; flex: none;
+}
+.lang-links { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #EFE7D6; }
+.lang-links a {
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--muted); text-decoration: none; line-height: 1.4;
+}
+.lang-links a[aria-current="page"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(70, 50, 10, 0.16); }
+
+/* ── Hero ────────────────────────────────────────────── */
+.hero { text-align: center; margin-top: 18px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  background: var(--mint-soft); color: #0B7A56; font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em;
+}
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); display: inline-block; }
+.hero h1 {
+  margin: 12px 0 8px; font-size: clamp(30px, 9.2vw, 40px); font-weight: 900; line-height: 1.12;
+  letter-spacing: -0.045em; color: var(--ink); word-break: keep-all;
+}
+.hero h1 em {
+  font-style: normal; color: var(--emerald);
+  background: linear-gradient(transparent 64%, rgba(52, 211, 153, 0.32) 64%);
+  border-radius: 4px; padding: 0 2px;
+}
+.hero .lead { margin: 0 auto; max-width: 340px; font-size: 13.5px; line-height: 1.58; color: var(--muted); word-break: keep-all; }
+
+/* ── Stats ───────────────────────────────────────────── */
+.statbar {
+  display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 18px; padding: 11px 4px 10px;
+  box-shadow: 0 14px 30px -24px rgba(70, 50, 10, 0.5);
+}
+.stat { text-align: center; position: relative; min-width: 0; }
+.stat + .stat::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: var(--line); }
+.stat strong {
+  display: block; font-size: 22px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.15;
+  color: var(--ink); font-variant-numeric: tabular-nums; transform-origin: 50% 60%; white-space: nowrap;
+}
+.stat strong.sm { font-size: 16px; letter-spacing: -0.03em; line-height: 1.58; }
+.stat strong small { font-size: 11.5px; font-weight: 700; color: var(--muted-2); letter-spacing: -0.01em; }
+.stat span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--muted-2); letter-spacing: 0.01em; }
+.stat strong.bump { animation: bump 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+/* ── Pick (what to cut) ──────────────────────────────── */
+.pick-card { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+.pick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-title { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.pick-hint { font-size: 11px; font-weight: 700; color: var(--muted-2); white-space: nowrap; text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.chip {
+  border: 0; cursor: pointer; padding: 8px 12px; border-radius: 999px; background: #F1EADC; color: var(--ink-2);
+  font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.1s; -webkit-tap-highlight-color: transparent;
+}
+.chip:active { transform: scale(0.96); }
+.chip[aria-checked="true"] { background: linear-gradient(135deg, #10B981, #0B8F63); color: #fff; box-shadow: 0 8px 16px -10px rgba(16, 185, 129, 0.9); }
+.chip:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.custom-field {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 0 10px 0 12px; border-radius: 13px;
+  background: #FFF; box-shadow: inset 0 0 0 1.5px var(--line-2);
+}
+.custom-field[hidden] { display: none; }
+.custom-field:focus-within { box-shadow: inset 0 0 0 1.5px var(--emerald); }
+.custom-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 10px 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.custom-field input::placeholder { color: var(--muted-2); font-weight: 600; }
+.counter { font-size: 11px; font-weight: 700; color: var(--muted-2); font-variant-numeric: tabular-nums; flex: none; }
+.amount-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;
+  padding-top: 10px; border-top: 1px dashed var(--line-2);
+}
+.amount-row label { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; word-break: keep-all; }
+.amount-row label span { font-weight: 700; font-size: 11px; color: var(--muted-2); margin-left: 4px; }
+.amount-field {
+  display: flex; align-items: center; gap: 3px; flex: none; width: 132px; padding: 6px 10px; border-radius: 12px;
+  background: #F7F1E4; box-shadow: inset 0 0 0 1.5px var(--line-2);
+}
+.amount-field.pre { gap: 2px; }
+.amount-field input {
+  width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; text-align: right; font-size: 15px;
+  font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; padding: 2px 0;
+}
+.amount-field.pre input { text-align: left; }
+.amount-field input::placeholder { color: var(--muted-2); font-weight: 600; }
+.amount-field .unit { flex: none; font-size: 12px; font-weight: 800; color: var(--muted); }
+.amount-field:focus-within { box-shadow: inset 0 0 0 1.5px var(--emerald); background: #fff; }
+.pick-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.pick-note b { color: var(--ink-2); font-weight: 800; }
+
+/* ── Stamp board ─────────────────────────────────────── */
+.board-card {
+  margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 10px 10px; box-shadow: 0 22px 44px -30px rgba(70, 50, 10, 0.55);
+}
+.board-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 3px; }
+.board-title { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.board-count { font-size: 12.5px; font-weight: 900; color: var(--emerald); font-variant-numeric: tabular-nums; }
+.board-count.done { color: #D24A2C; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.day {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 5px;
+  border: 0; border-radius: 14px; background: #F7F1E4; cursor: pointer; min-width: 0;
+  -webkit-tap-highlight-color: transparent; transition: background 0.18s, box-shadow 0.18s, transform 0.1s;
+}
+.day:active { transform: scale(0.96); }
+.day:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.day-cap { font-size: 8.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted-2); line-height: 1; }
+.day-ring {
+  position: relative; width: clamp(28px, 10.2vw, 38px); height: clamp(28px, 10.2vw, 38px); border-radius: 50%;
+  display: grid; place-items: center; border: 2.5px dashed #D8CDB6; color: #A79C86;
+  transition: border-color 0.18s, background 0.18s; box-sizing: border-box;
+}
+.day-num { font-size: clamp(14px, 4.6vw, 17px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.day-ink { display: none; width: 60%; height: 60%; }
+.day-date { font-size: 9px; font-weight: 800; color: var(--muted-2); line-height: 1.1; min-height: 10px; font-variant-numeric: tabular-nums; }
+.day.stamped { background: #FFF1EC; box-shadow: inset 0 0 0 1.5px #FFD3C2; }
+.day.stamped .day-cap { color: #D24A2C; }
+.day.stamped .day-ring {
+  border: 0; background: radial-gradient(circle at 34% 28%, #FF8A66, #E5384A 72%); color: #fff; transform: rotate(-8deg);
+  box-shadow: 0 7px 12px -6px rgba(229, 56, 74, 0.65), inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+.day.stamped .day-num { display: none; }
+.day.stamped .day-ink { display: block; }
+.day.stamped .day-date { color: #B4452E; }
+.day.slam .day-ring { animation: slam 0.42s cubic-bezier(0.2, 1.25, 0.3, 1) both; }
+@keyframes slam {
+  0% { transform: scale(2.5) rotate(-30deg); opacity: 0; }
+  55% { transform: scale(0.86) rotate(-8deg); opacity: 1; }
+  76% { transform: scale(1.1) rotate(-10deg); }
+  100% { transform: scale(1) rotate(-8deg); }
+}
+.gauge { margin-top: 10px; padding: 9px 10px 10px; border-radius: 14px; background: #FBF6EA; border: 1px solid #EFE6D4; }
+.gauge-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 800; color: var(--ink-2); }
+.gauge-head span:first-child { white-space: nowrap; }
+.gauge-head span:last-child { font-weight: 700; color: var(--muted); text-align: right; }
+.gauge-meter { height: 8px; margin-top: 7px; border-radius: 99px; background: #E9E0CC; overflow: hidden; }
+.gauge-meter i {
+  display: block; height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--mint), var(--emerald));
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+}
+.gauge.done .gauge-meter i { background: linear-gradient(90deg, #FFB020, #FF5A3C); }
+.gauge.done .gauge-head span:first-child { color: #D24A2C; }
+.board-hint { margin: 9px 2px 2px; text-align: center; font-size: 10.5px; line-height: 1.5; color: var(--muted-2); word-break: keep-all; }
+.board-hint b { color: #D24A2C; font-weight: 800; }
+
+/* ── Memo ────────────────────────────────────────────── */
+.memo-card { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+.memo-card label { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.memo-card label span { font-size: 11px; font-weight: 700; color: var(--muted-2); }
+.memo-field {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 0 10px 0 12px; border-radius: 13px;
+  background: #FFF; box-shadow: inset 0 0 0 1.5px var(--line-2);
+}
+.memo-field:focus-within { box-shadow: inset 0 0 0 1.5px var(--emerald); }
+.memo-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.memo-field input::placeholder { color: var(--muted-2); font-weight: 600; }
+.memo-note { margin: 7px 0 0; font-size: 11px; color: var(--muted-2); line-height: 1.45; }
+
+/* ── Actions ─────────────────────────────────────────── */
+.actions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 15px;
+  padding: 13px 16px; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+  text-decoration: none; cursor: pointer; transition: transform 0.12s ease, filter 0.15s, background 0.2s;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.btn:active { transform: scale(0.975); }
+.btn:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.btn-primary {
+  width: 100%; padding: 15px 16px; font-size: 15px; color: #fff;
+  background: linear-gradient(135deg, #10B981 0%, #0B8F63 100%);
+  box-shadow: 0 12px 24px -14px rgba(16, 185, 129, 0.95);
+}
+.btn-primary svg { flex: none; }
+.btn-ghost { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.btn-quiet { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line-2); font-weight: 700; }
+.actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actions-row .btn { padding: 12px 8px; font-size: 13.5px; }
+.reset-confirm { background: #FFF3EC; border: 1.5px solid #FFD3C2; border-radius: 16px; padding: 12px 13px; animation: fadeUp 0.2s ease-out both; }
+.reset-confirm[hidden] { display: none; }
+.reset-confirm p { margin: 0; font-size: 12.5px; font-weight: 800; color: #8A3A25; line-height: 1.45; word-break: keep-all; }
+.reset-confirm p span { font-weight: 500; color: #A2634F; }
+.reset-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.reset-confirm-actions .btn { padding: 10px 8px; font-size: 13px; }
+.btn-danger { background: var(--coral); color: #fff; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Event notice ────────────────────────────────────── */
+.event-card {
+  margin-top: 14px; padding: 14px 14px 13px; border-radius: 20px;
+  background: linear-gradient(180deg, #FFF8EE, #FFF1E2); border: 1px solid #FFD9B8;
+  box-shadow: 0 16px 32px -28px rgba(160, 80, 20, 0.55);
+}
+.eyebrow.coral { background: var(--coral-soft); color: #D24A2C; }
+.event-card h2 { margin: 9px 0 5px; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; }
+.event-card h2 b { color: #C43B1E; font-weight: 900; }
+.event-card p { margin: 0; font-size: 12px; line-height: 1.6; color: #6B5647; word-break: keep-all; }
+.event-card p a { color: #C43B1E; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Promo / conversion footer ───────────────────────── */
+.promo-card {
+  margin-top: 14px; display: flex; align-items: flex-start; gap: 12px; padding: 16px 14px; border-radius: var(--radius);
+  background: linear-gradient(180deg, #FFFDF8, #FBF5E7); border: 1px solid #E7DCC5;
+  box-shadow: 0 18px 36px -30px rgba(70, 50, 10, 0.5);
+}
+.promo-icon { flex: none; }
+.promo-icon img { display: block; width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 10px 18px -10px rgba(16, 185, 129, 0.7); }
+.promo-copy { min-width: 0; }
+.promo-copy .eyebrow { font-size: 9.5px; padding: 4px 9px; letter-spacing: 0.12em; }
+.promo-copy h2 { margin: 8px 0 5px; font-size: 15px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; }
+.promo-copy p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.promo-copy p b { color: var(--ink-2); font-weight: 800; }
+.promo-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.promo-tags span { padding: 2px 7px; border-radius: 99px; background: var(--mint-soft); color: #0B7A56; font-size: 10px; font-weight: 800; letter-spacing: 0.01em; }
+.promo-tags span:first-child { background: #0F9D6B; color: #fff; }
+.promo-tags span.ads { background: #F4EEE2; color: #7A6A4E; }
+.promo-actions { margin-top: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.btn-soft { padding: 10px 13px; font-size: 12.5px; border-radius: 12px; background: #fff; color: #0B7A56; box-shadow: inset 0 0 0 1.5px var(--emerald-2); }
+.promo-home { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.btn-soft.btn-main { background: linear-gradient(135deg, #10B981 0%, #0B8F63 100%); color: #fff; box-shadow: 0 12px 24px -14px rgba(16, 185, 129, 0.95); font-weight: 800; }
+.promo-alt { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #E0D4BC; display: grid; gap: 6px; }
+.promo-alt-title { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted-2); }
+.promo-alt-link {
+  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 11px; background: #fff;
+  box-shadow: inset 0 0 0 1px #E7DCC5; text-decoration: none; color: var(--ink); transition: transform 0.12s ease;
+}
+.promo-alt-link:active { transform: scale(0.98); }
+.promo-alt-link b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.promo-alt-link b span { flex: none; font-size: 11px; font-weight: 800; color: #0B7A56; }
+.promo-alt-link small { font-size: 10.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+
+/* ── Footer ──────────────────────────────────────────── */
+.foot { margin-top: 24px; text-align: center; font-size: 11px; color: var(--muted-2); line-height: 1.7; word-break: keep-all; }
+.foot p { margin: 0; }
+.foot .foot-url { font-weight: 700; color: #7B8782; letter-spacing: 0.02em; }
+
+/* ── Toast / confetti ────────────────────────────────── */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px); max-width: calc(100vw - 32px);
+  padding: 11px 17px; border-radius: 999px; background: #16241F; color: #fff; font-size: 12.5px; font-weight: 700;
+  letter-spacing: -0.01em; text-align: center; opacity: 0; pointer-events: none; z-index: 100;
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.45); transition: opacity 0.22s, transform 0.22s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.confetti-layer i { position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 2px; animation: confettiFall 1.4s linear forwards; }
+@keyframes confettiFall { to { transform: translate(var(--dx, 0), 106vh) rotate(var(--rot, 360deg)); opacity: 0.85; } }
+
+/* ── Small screens ───────────────────────────────────── */
+@media (max-width: 355px) {
+  .page { padding-left: 10px; padding-right: 10px; }
+  .days { gap: 3px; }
+  .day { padding: 7px 0 4px; border-radius: 12px; }
+  .day-date { font-size: 8px; }
+  .chip { padding: 7px 10px; font-size: 12px; }
+  .amount-field { width: 112px; }
+  .top-link { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="https://azlabsapp.com/" aria-label="AzLabs home">
+      <span class="brand-mark" aria-hidden="true">AZ</span>
+      <span class="brand-name">Az<span>Labs</span></span>
+    </a>
+    <div class="top-right">
+      <a class="top-link" href="https://azlabsapp.com/">Home</a>
+      <nav class="lang-links" aria-label="Language">
+        <a href="../" hreflang="ko" lang="ko">KR</a>
+        <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow"><i class="dot" aria-hidden="true"></i>2027 NEW YEAR · 7-DAY CHALLENGE</span>
+    <h1>7-Day<br><em>No-Spend Challenge</em></h1>
+    <p class="lead">Pick one thing to cut, one stamp a day. Fill Day 1–7 and you've done a full no-spend week. Stamps save on this device.</p>
+  </section>
+
+  <section class="statbar" aria-label="Your progress">
+    <div class="stat"><strong id="statDone">0<small> / 7 days</small></strong><span>Stamps</span></div>
+    <div class="stat"><strong id="statStreak">0<small> days</small></strong><span>Longest streak</span></div>
+    <div class="stat"><strong id="statSaved">$0</strong><span>Est. saved (your input)</span></div>
+  </section>
+
+  <section class="pick-card" aria-label="Pick what to cut">
+    <div class="pick-head">
+      <span class="pick-title" id="pickTitle">What are you cutting?</span>
+      <span class="pick-hint">Pick one (tap again to clear)</span>
+    </div>
+    <div class="chips" role="radiogroup" aria-labelledby="pickTitle">
+      <button type="button" class="chip" data-chip="delivery" role="radio" aria-checked="false">Delivery apps</button>
+      <button type="button" class="chip" data-chip="subscription" role="radio" aria-checked="false">Unused subscription</button>
+      <button type="button" class="chip" data-chip="cvs" role="radio" aria-checked="false">Convenience store</button>
+      <button type="button" class="chip" data-chip="cafe" role="radio" aria-checked="false">Café</button>
+      <button type="button" class="chip" data-chip="custom" role="radio" aria-checked="false">Something else</button>
+    </div>
+    <div class="custom-field" id="customField" hidden>
+      <input id="customInput" type="text" maxlength="18" placeholder="e.g. late-night snacks" autocomplete="off" enterkeyhint="done" aria-label="Type what you are cutting">
+      <span class="counter" id="customCounter">0/18</span>
+    </div>
+    <div class="amount-row">
+      <label for="amountInput">Expected saving per skip<span>optional</span></label>
+      <div class="amount-field pre">
+        <span class="unit" aria-hidden="true">$</span><input id="amountInput" type="text" inputmode="numeric" maxlength="8" placeholder="0" autocomplete="off" enterkeyhint="done" aria-label="Expected saving per skip (in dollars)">
+      </div>
+    </div>
+    <p class="pick-note">Leave it blank for 0 — not a statistic, just <b>your amount × your stamps</b>.</p>
+  </section>
+
+  <section class="board-card" aria-label="7-day stamp card">
+    <div class="board-head">
+      <span class="board-title">7-day stamp card</span>
+      <span class="board-count" id="boardCount" aria-live="polite">0 / 7</span>
+    </div>
+    <div class="days" id="days" role="group" aria-label="Stamp Day 1 to Day 7">
+      <button type="button" class="day" data-day="1" aria-pressed="false" aria-label="Day 1">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">1</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="day" data-day="2" aria-pressed="false" aria-label="Day 2">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">2</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="day" data-day="3" aria-pressed="false" aria-label="Day 3">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">3</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="day" data-day="4" aria-pressed="false" aria-label="Day 4">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">4</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="day" data-day="5" aria-pressed="false" aria-label="Day 5">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">5</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="day" data-day="6" aria-pressed="false" aria-label="Day 6">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">6</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="day" data-day="7" aria-pressed="false" aria-label="Day 7">
+        <span class="day-cap" aria-hidden="true">DAY</span>
+        <span class="day-ring"><span class="day-num" aria-hidden="true">7</span><svg class="day-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.6l4.2 4.2L19 7.2"/></svg></span>
+        <span class="day-date" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="gauge" id="gauge">
+      <div class="gauge-head"><span id="gaugeLabel">0-day streak</span><span id="gaugeRight">Tap Day 1 to start</span></div>
+      <div class="gauge-meter" aria-hidden="true"><i id="gaugeFill"></i></div>
+    </div>
+    <p class="board-hint">Tap a day to <b>slam the stamp</b> · tap again to undo · saved on this device</p>
+    <noscript><p class="board-hint">Please allow JavaScript to use the stamp card.</p></noscript>
+  </section>
+
+  <section class="memo-card" aria-label="Today's saving note">
+    <label for="memoInput">Today's saving note<span>optional · up to 30 characters</span></label>
+    <div class="memo-field">
+      <input id="memoInput" type="text" maxlength="30" placeholder="e.g. Cooked dinner instead" autocomplete="off" enterkeyhint="done">
+      <span class="counter" id="memoCounter">0/30</span>
+    </div>
+    <p class="memo-note">This one line goes onto your card image.</p>
+  </section>
+
+  <section class="actions" aria-label="Save and share">
+    <button type="button" class="btn btn-primary" id="saveBtn">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+      <span id="saveBtnLabel">Save my card</span>
+    </button>
+    <div class="actions-row">
+      <button type="button" class="btn btn-ghost" id="copyBtn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Copy link</span>
+      </button>
+      <button type="button" class="btn btn-quiet" id="resetBtn">Reset</button>
+    </div>
+    <div class="reset-confirm" id="resetConfirm" hidden>
+      <p>Clear all 7 stamps? <span>(Your pick, note and amount stay)</span></p>
+      <div class="reset-confirm-actions">
+        <button type="button" class="btn btn-danger" id="resetYes">Yes, clear</button>
+        <button type="button" class="btn btn-ghost" id="resetNo">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="event-card" aria-labelledby="eventTitle">
+    <span class="eyebrow coral"><i class="dot" aria-hidden="true"></i>YEAR-END EVENT · STILL OPEN</span>
+    <h2 id="eventTitle">Filled all 7? — <b>Saving Money (Remove Ads)</b>: 7 free codes left</h2>
+    <p>As of Jan 2, 2027 · first come, first served; ends when gone. Completed the week? Leave your proof in the replies of Threads <a href="https://www.threads.com/@cswpd2" target="_blank" rel="noopener">@cswpd2</a> and we will check it before the codes run out. Codes are never posted publicly — sent by DM or email only.</p>
+  </section>
+
+  <section class="promo-card" aria-label="About Saving Money">
+    <div class="promo-icon">
+      <img src="../../assets/icons/savingmoney_free.png" alt="Saving Money - account book app icon" width="52" height="52" loading="lazy">
+    </div>
+    <div class="promo-copy">
+      <span class="eyebrow coral">AZLABS APP · SAVING MONEY</span>
+      <h2>Want 365 days of stamps,<br>not just 7?</h2>
+      <p><b>Saving Money - account book</b> — a radish grows on every no-spend day. The super-simple budget book that tells you how much you can spend today.</p>
+      <div class="promo-tags"><span>Free</span><span class="ads">With ads</span><span>★ 4.4 (32)</span><span>iOS</span></div>
+      <div class="promo-actions">
+        <a class="btn btn-soft btn-main" href="https://apps.apple.com/us/app/id1473729094?pt=119709464&amp;ct=web_smfree_en&amp;mt=8" target="_blank" rel="noopener">Get the free app on the App Store <span aria-hidden="true">→</span></a>
+        <a class="promo-home" href="https://azlabsapp.com/">AzLabs home <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="promo-alt" aria-label="More from AzLabs">
+        <p class="promo-alt-title">More from AzLabs</p>
+        <a class="promo-alt-link" href="https://apps.apple.com/us/app/id1670071216?pt=119709464&amp;ct=web_smpro_en&amp;mt=8" target="_blank" rel="noopener">
+          <b>Saving Money (Remove Ads) <span>$4.99</span></b>
+          <small>No ads — one-time purchase, no subscription · iCloud backup · Family Sharing</small>
+        </a>
+        <a class="promo-alt-link" href="https://azlabsapp.com/challenge-2027/">
+          <b>2027 No-Spend Challenge Bingo <span>Free</span></b>
+          <small>Stamp 25 tiles and save or share your own bingo card · 100% free</small>
+        </a>
+        <a class="promo-alt-link" href="https://azlabsapp.com/">
+          <b>All AzLabs apps <span>azlabsapp.com</span></b>
+          <small>Games and everyday tools — crafted by one developer</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>AzLabs · apps crafted by one developer · 100% free · no login · no ads</p>
+    <p class="foot-url">azlabsapp.com/7days/en</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+
+(function () {
+  'use strict';
+  var CFG = {"lang": "en", "currency": "$", "shareUrl": "https://azlabsapp.com/7days/en/", "filePrefix": "azlabs-7days-en", "fontSample": "7-Day No-Spend Challenge done stamps Delivery apps $ 0123456789", "chips": {"delivery": "Delivery apps", "subscription": "Unused subscription", "cvs": "Convenience store", "cafe": "Café"}, "customDefault": "Something else", "unitDone": " / 7 days", "unitStreak": " days", "dayAria": "Stamp Day {n}", "dayAriaOff": "Remove Day {n} stamp", "g0": "0-day streak", "g0r": "Tap Day 1 to start", "gN": "{n}-day streak", "gNr": "{left} to go until 7", "gDone": "7-day streak · complete!", "gDoneR": "A full no-spend week", "save": "Save my card", "saveDone": "Save completion card", "tStamp": "Day {n} stamped!", "tOff": "Day {n} stamp removed", "tDone": "7-day no-spend week complete! 🎉", "tSaved": "Card saved! (1080×1080 PNG)", "tSaveFail": "Couldn’t create the image", "tCopied": "Link copied!", "tCopyFail": "Couldn’t copy the link. Please copy the address:", "tReset": "Cleared all 7 stamps. Fresh start!", "canvas": {"brandTag": "·  7-DAY NO-SPEND CHALLENGE", "pill": "Free · no login", "titleDone": "7-Day No-Spend: done!", "titleProg": "7-Day No-Spend", "subDone": "All seven stamps filled — a full no-spend week.", "subProg": "{done} of 7 stamped · {left} to go", "sealDone": "DONE", "sealProg": "SO FAR", "day": "Day", "cutLabel": "Cutting", "cutNone": "Nothing picked yet", "savedLabel": "Est. saved", "savedNone": "No amount entered yet", "savedZero": "No stamps yet — it adds up as you go", "savedSub": "Your {amt} per skip × {days} days · not a statistic", "memoLabel": "Today's saving note", "memoNone": "No note", "footUrl": "azlabsapp.com/7days", "footRight": "AzLabs · Free · no login"}};
+  var KEY = 'az_7days_v1';
+  var DAYS = 7;
+  var CHIP_KEYS = ['delivery', 'subscription', 'cvs', 'cafe', 'custom'];
+  var ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var state = { target: '', custom: '', amount: 0, memo: '', stamps: [null, null, null, null, null, null, null] };
+
+  function $(id) { return document.getElementById(id); }
+  var el = {
+    statDone: $('statDone'), statStreak: $('statStreak'), statSaved: $('statSaved'),
+    chips: Array.prototype.slice.call(document.querySelectorAll('.chip')),
+    customField: $('customField'), customInput: $('customInput'), customCounter: $('customCounter'),
+    amountInput: $('amountInput'),
+    boardCount: $('boardCount'), gauge: $('gauge'), gaugeFill: $('gaugeFill'), gaugeLabel: $('gaugeLabel'), gaugeRight: $('gaugeRight'),
+    memoInput: $('memoInput'), memoCounter: $('memoCounter'),
+    saveBtn: $('saveBtn'), saveBtnLabel: $('saveBtnLabel'),
+    copyBtn: $('copyBtn'), resetBtn: $('resetBtn'), resetConfirm: $('resetConfirm'), resetYes: $('resetYes'), resetNo: $('resetNo'),
+    toast: $('toast'), page: document.querySelector('.page')
+  };
+  var dayBtns = Array.prototype.slice.call(document.querySelectorAll('.day'));
+
+  /* ── State I/O ────────────────────────────────────────── */
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return;
+      if (typeof d.target === 'string' && CHIP_KEYS.indexOf(d.target) >= 0) state.target = d.target;
+      if (typeof d.custom === 'string') state.custom = d.custom.slice(0, 18);
+      if (typeof d.memo === 'string') state.memo = d.memo.slice(0, 30);
+      var a = parseInt(d.amount, 10);
+      if (isFinite(a) && a > 0) state.amount = Math.min(a, 99999999);
+      if (Array.isArray(d.stamps)) {
+        for (var i = 0; i < DAYS; i++) {
+          var v = d.stamps[i];
+          state.stamps[i] = (typeof v === 'string' && ISO_RE.test(v)) ? v : null;
+        }
+      }
+    } catch (e) { /* private mode / bad data */ }
+  }
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+  }
+
+  /* ── Helpers ──────────────────────────────────────────── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function fmtMD(iso) {
+    var p = iso.split('-');
+    return parseInt(p[1], 10) + '/' + parseInt(p[2], 10);
+  }
+  function doneCount() {
+    var n = 0;
+    for (var i = 0; i < DAYS; i++) if (state.stamps[i]) n++;
+    return n;
+  }
+  function longestStreak() {
+    var best = 0, cur = 0;
+    for (var i = 0; i < DAYS; i++) {
+      if (state.stamps[i]) { cur++; if (cur > best) best = cur; } else { cur = 0; }
+    }
+    return best;
+  }
+  function fmtMoney(n) {
+    var v = Math.round(n);
+    return CFG.currency + v.toLocaleString(CFG.lang === 'ko' ? 'ko-KR' : 'en-US');
+  }
+  function fmtMoneyCompact(n) {
+    if (!(n > 0)) return CFG.currency + '0';
+    if (CFG.lang === 'ko') {
+      if (n < 100000) return '\u20A9' + n.toLocaleString('ko-KR');
+      if (n < 100000000) return '\uC57D ' + (Math.round(n / 10000 * 10) / 10).toLocaleString('ko-KR') + '\uB9CC';
+      return '\uC57D ' + (Math.round(n / 100000000 * 10) / 10).toLocaleString('ko-KR') + '\uC5B5';
+    }
+    if (n < 100000) return '$' + n.toLocaleString('en-US');
+    if (n < 100000000) return '$' + (Math.round(n / 1000 * 10) / 10).toLocaleString('en-US') + 'K';
+    return '$' + (Math.round(n / 1000000 * 10) / 10).toLocaleString('en-US') + 'M';
+  }
+  function targetLabel() {
+    if (!state.target) return '';
+    if (state.target === 'custom') {
+      var c = state.custom.trim();
+      return c || CFG.customDefault;
+    }
+    return CFG.chips[state.target] || '';
+  }
+
+  /* ── Render ───────────────────────────────────────────── */
+  function render(opts) {
+    opts = opts || {};
+    var done = doneCount(), streak = longestStreak(), total = done * state.amount;
+
+    el.statDone.innerHTML = done + '<small>' + CFG.unitDone + '</small>';
+    el.statStreak.innerHTML = streak + '<small>' + CFG.unitStreak + '</small>';
+    var savedTxt = fmtMoneyCompact(total);
+    el.statSaved.textContent = savedTxt;
+    el.statSaved.classList.toggle('sm', savedTxt.length > 7);
+    if (opts.bump) {
+      bump(el.statDone);
+      if (streak > 0) bump(el.statStreak);
+      if (total > 0) bump(el.statSaved);
+    }
+
+    /* chips */
+    el.chips.forEach(function (b) {
+      var on = b.getAttribute('data-chip') === state.target;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    el.customField.hidden = state.target !== 'custom';
+    el.customCounter.textContent = state.custom.length + '/18';
+
+    /* board */
+    for (var i = 0; i < DAYS; i++) {
+      var b = dayBtns[i];
+      var iso = state.stamps[i];
+      b.classList.toggle('stamped', !!iso);
+      b.setAttribute('aria-pressed', iso ? 'true' : 'false');
+      b.setAttribute('aria-label', (iso ? CFG.dayAriaOff : CFG.dayAria).replace('{n}', i + 1));
+      var dt = b.querySelector('.day-date');
+      dt.textContent = iso ? fmtMD(iso) : '';
+    }
+    el.boardCount.textContent = done + ' / 7';
+    el.boardCount.classList.toggle('done', done >= DAYS);
+
+    if (done === 0) {
+      el.gaugeLabel.textContent = CFG.g0;
+      el.gaugeRight.textContent = CFG.g0r;
+    } else if (done >= DAYS) {
+      el.gaugeLabel.textContent = CFG.gDone;
+      el.gaugeRight.textContent = CFG.gDoneR;
+    } else {
+      el.gaugeLabel.textContent = CFG.gN.replace('{n}', streak);
+      el.gaugeRight.textContent = CFG.gNr.replace('{left}', DAYS - done);
+    }
+    el.gaugeFill.style.width = (Math.min(7, streak) / DAYS * 100) + '%';
+    el.gauge.classList.toggle('done', done >= DAYS);
+
+    /* memo counter + save label */
+    el.memoCounter.textContent = state.memo.length + '/30';
+    el.memoCounter.classList.toggle('full', state.memo.length >= 30);
+    el.saveBtnLabel.textContent = done >= DAYS ? CFG.saveDone : CFG.save;
+  }
+  function bump(node) {
+    node.classList.remove('bump');
+    void node.offsetWidth;
+    node.classList.add('bump');
+  }
+
+  /* ── Toast / confetti ─────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2400);
+  }
+  function confetti(n) {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    } catch (e) { /* ignore */ }
+    var colors = ['#10B981', '#34D399', '#FF5A3C', '#FFB020', '#6EE7F2'];
+    var wrap = document.createElement('div');
+    wrap.className = 'confetti-layer';
+    wrap.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < n; k++) {
+      var s = document.createElement('i');
+      s.style.left = (6 + Math.random() * 88) + 'vw';
+      s.style.background = colors[k % colors.length];
+      s.style.animationDelay = (Math.random() * 0.25) + 's';
+      s.style.animationDuration = (1.1 + Math.random() * 0.7) + 's';
+      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      wrap.appendChild(s);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function () { wrap.remove(); }, 2300);
+  }
+
+  /* ── Inputs ───────────────────────────────────────────── */
+  el.chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = b.getAttribute('data-chip');
+      state.target = (state.target === c) ? '' : c;
+      render();
+      save();
+      if (state.target === 'custom') { try { el.customInput.focus(); } catch (e) {} }
+    });
+  });
+  el.customInput.addEventListener('input', function () {
+    if (el.customInput.value.length > 18) el.customInput.value = el.customInput.value.slice(0, 18);
+    state.custom = el.customInput.value;
+    el.customCounter.textContent = state.custom.length + '/18';
+    save();
+  });
+  el.amountInput.addEventListener('input', function () {
+    var digits = el.amountInput.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 8);
+    if (el.amountInput.value !== digits) el.amountInput.value = digits;
+    state.amount = digits ? parseInt(digits, 10) : 0;
+    render();
+    save();
+  });
+  el.memoInput.addEventListener('input', function () {
+    if (el.memoInput.value.length > 30) el.memoInput.value = el.memoInput.value.slice(0, 30);
+    state.memo = el.memoInput.value;
+    el.memoCounter.textContent = state.memo.length + '/30';
+    el.memoCounter.classList.toggle('full', state.memo.length >= 30);
+    save();
+  });
+
+  /* ── Day stamps ───────────────────────────────────────── */
+  dayBtns.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (state.stamps[i]) {
+        state.stamps[i] = null;
+        render({ bump: true });
+        save();
+        toast(CFG.tOff.replace('{n}', i + 1));
+        return;
+      }
+      state.stamps[i] = todayISO();
+      btn.classList.remove('slam');
+      void btn.offsetWidth;
+      btn.classList.add('slam');
+      setTimeout(function () { btn.classList.remove('slam'); }, 520);
+      var done = doneCount();
+      render({ bump: true });
+      save();
+      if (done >= DAYS) { toast(CFG.tDone); confetti(90); }
+      else toast(CFG.tStamp.replace('{n}', i + 1));
+    });
+  });
+
+  /* ── Reset with inline confirm ────────────────────────── */
+  el.resetBtn.addEventListener('click', function () {
+    el.resetConfirm.hidden = !el.resetConfirm.hidden;
+    if (!el.resetConfirm.hidden) el.resetConfirm.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  el.resetNo.addEventListener('click', function () { el.resetConfirm.hidden = true; });
+  el.resetYes.addEventListener('click', function () {
+    for (var i = 0; i < DAYS; i++) state.stamps[i] = null;
+    save();
+    render({ bump: true });
+    el.resetConfirm.hidden = true;
+    toast(CFG.tReset);
+  });
+
+  /* ── Copy link ────────────────────────────────────────── */
+  el.copyBtn.addEventListener('click', function () {
+    var done = function () { toast(CFG.tCopied); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = CFG.shareUrl;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, CFG.shareUrl.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) done(); else toast(CFG.tCopyFail + ' ' + CFG.shareUrl);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(CFG.shareUrl).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ── Share card (canvas 1080×1080) ────────────────────── */
+  var FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+
+  function rr(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+  function font(ctx, weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT; }
+  function fitFont(ctx, text, weight, maxSize, minSize, maxW) {
+    var s = maxSize;
+    while (s > minSize) {
+      font(ctx, weight, s);
+      if (ctx.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    font(ctx, weight, s);
+    return s;
+  }
+  function fitOneLine(ctx, text, weight, sizes, maxW) {
+    var s = sizes[0];
+    for (var i = 0; i < sizes.length; i++) {
+      font(ctx, weight, sizes[i]);
+      if (ctx.measureText(text).width <= maxW) { s = sizes[i]; break; }
+      s = sizes[i];
+    }
+    font(ctx, weight, s);
+    return s;
+  }
+
+  function renderShareCard() {
+    var W = 1080, H = 1080;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    var CT = CFG.canvas;
+    var done = doneCount(), total = done * state.amount;
+    var complete = done >= DAYS;
+    var label = targetLabel();
+
+    /* background */
+    ctx.fillStyle = '#F3ECDC';
+    ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(70, 0, 0, 70, 0, 760);
+    g.addColorStop(0, 'rgba(52,211,153,0.26)'); g.addColorStop(1, 'rgba(52,211,153,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(1060, 1000, 0, 1060, 1000, 800);
+    g.addColorStop(0, 'rgba(255,122,89,0.24)'); g.addColorStop(1, 'rgba(255,122,89,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(1000, 40, 0, 1000, 40, 460);
+    g.addColorStop(0, 'rgba(255,176,32,0.22)'); g.addColorStop(1, 'rgba(255,176,32,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    /* dotted paper texture */
+    ctx.fillStyle = 'rgba(23,38,31,0.05)';
+    for (var dy = 20; dy < H; dy += 34) {
+      for (var dx = 20; dx < W; dx += 34) {
+        ctx.beginPath(); ctx.arc(dx, dy, 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    /* panel */
+    ctx.save();
+    ctx.shadowColor = 'rgba(80,55,15,0.22)';
+    ctx.shadowBlur = 46; ctx.shadowOffsetY = 16;
+    rr(ctx, 28, 28, 1024, 1024, 56);
+    ctx.fillStyle = '#FFFDF8';
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#EDE2CD';
+    rr(ctx, 28, 28, 1024, 1024, 56);
+    ctx.stroke();
+
+    var L = 92, R = 988;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+
+    /* header: brand */
+    var lg = ctx.createLinearGradient(L, 84, L + 52, 136);
+    lg.addColorStop(0, '#FFB020'); lg.addColorStop(1, '#FF5A3C');
+    rr(ctx, L, 84, 52, 52, 14);
+    ctx.fillStyle = lg; ctx.fill();
+    ctx.fillStyle = '#231203';
+    font(ctx, 900, 21);
+    ctx.textAlign = 'center';
+    ctx.fillText('AZ', L + 26, 111);
+    ctx.textAlign = 'left';
+    font(ctx, 800, 30);
+    ctx.fillStyle = '#17261F';
+    ctx.fillText('AzLabs', L + 70, 111);
+    var azW = ctx.measureText('AzLabs').width;
+    font(ctx, 700, 18);
+    ctx.fillStyle = '#8A958F';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '1.6px';
+    ctx.fillText(CT.brandTag, L + 70 + azW + 16, 112);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    /* header right pill */
+    font(ctx, 800, 19);
+    var pillW = ctx.measureText(CT.pill).width + 44;
+    rr(ctx, R - pillW, 86, pillW, 48, 24);
+    ctx.fillStyle = '#E4F7EE'; ctx.fill();
+    ctx.fillStyle = '#0B7A56';
+    ctx.textAlign = 'center';
+    ctx.fillText(CT.pill, R - pillW / 2, 111);
+    ctx.textAlign = 'left';
+
+    /* title + sub */
+    var title = complete ? CT.titleDone : CT.titleProg;
+    var sub = complete ? CT.subDone : CT.subProg.replace('{done}', done).replace('{left}', DAYS - done);
+    fitFont(ctx, title, 900, 78, 44, 640);
+    ctx.fillStyle = '#17261F';
+    ctx.fillText(title, L, 272);
+    fitFont(ctx, sub, 600, 28, 20, 650);
+    ctx.fillStyle = '#6B7772';
+    ctx.fillText(sub, L, 336);
+
+    /* round seal (top-right) */
+    ctx.save();
+    ctx.translate(882, 246);
+    ctx.rotate(-0.2);
+    ctx.strokeStyle = '#E5384A';
+    ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.arc(0, 0, 80, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, 66, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#E5384A';
+    ctx.textAlign = 'center';
+    font(ctx, 900, 50);
+    ctx.fillText(done + '/7', 0, -12);
+    font(ctx, 800, 22);
+    ctx.fillText(complete ? CT.sealDone : CT.sealProg, 0, 26);
+    ctx.restore();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    /* 7-day stamp row */
+    var D = 104, GAP = 28, TOP = 404;
+    var cy = TOP + D / 2;
+    for (var i = 0; i < DAYS; i++) {
+      var cx = L + D / 2 + i * (D + GAP);
+      var iso = state.stamps[i];
+      if (iso) {
+        ctx.beginPath(); ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+        var sg = ctx.createLinearGradient(cx - 44, cy - 52, cx + 44, cy + 52);
+        sg.addColorStop(0, '#FF8A66'); sg.addColorStop(1, '#E5384A');
+        ctx.fillStyle = sg; ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath(); ctx.arc(cx, cy, 43, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - 20, cy + 2); ctx.lineTo(cx - 6, cy + 16); ctx.lineTo(cx + 22, cy - 14);
+        ctx.lineWidth = 9; ctx.strokeStyle = '#FFFFFF'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.stroke();
+        font(ctx, 800, 19); ctx.fillStyle = '#17261F'; ctx.textAlign = 'center';
+        ctx.fillText(CT.day + ' ' + (i + 1), cx, 542);
+        font(ctx, 700, 17); ctx.fillStyle = '#8A958F';
+        ctx.fillText(fmtMD(iso), cx, 568);
+      } else {
+        ctx.beginPath(); ctx.arc(cx, cy, 51, 0, Math.PI * 2);
+        ctx.fillStyle = '#F6F0E3'; ctx.fill();
+        ctx.setLineDash([7, 6]); ctx.lineWidth = 3; ctx.strokeStyle = '#D8CDB6'; ctx.stroke(); ctx.setLineDash([]);
+        font(ctx, 900, 36); ctx.fillStyle = '#B9AE97'; ctx.textAlign = 'center';
+        ctx.fillText(String(i + 1), cx, cy + 2);
+        font(ctx, 800, 19); ctx.fillStyle = '#A79C86';
+        ctx.fillText(CT.day + ' ' + (i + 1), cx, 542);
+      }
+    }
+    ctx.textAlign = 'left';
+
+    /* info panel */
+    rr(ctx, L, 604, R - L, 384, 36);
+    ctx.fillStyle = '#FBF6EA'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#EDE2CD'; ctx.stroke();
+    var X = L + 36;
+
+    /* A — what is being cut */
+    font(ctx, 700, 21); ctx.fillStyle = '#8A958F';
+    ctx.fillText(CT.cutLabel, X, 650);
+    if (label) {
+      fitFont(ctx, label, 800, 40, 28, 800);
+      ctx.fillStyle = '#17261F';
+      ctx.fillText(label, X, 698);
+    } else {
+      font(ctx, 600, 30); ctx.fillStyle = '#A79C86';
+      ctx.fillText(CT.cutNone, X, 702);
+    }
+    ctx.strokeStyle = '#E8DDC8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, 726); ctx.lineTo(R - 36, 726); ctx.stroke();
+
+    /* B — expected saving (only the user's own input, never a statistic) */
+    font(ctx, 700, 21); ctx.fillStyle = '#8A958F';
+    ctx.fillText(CT.savedLabel, X, 764);
+    if (state.amount > 0 && done > 0) {
+      var money = fmtMoney(total);
+      fitFont(ctx, money, 900, 50, 30, 520);
+      ctx.fillStyle = '#0F9D6B';
+      ctx.fillText(money, X, 814);
+      font(ctx, 600, 21); ctx.fillStyle = '#6B7772';
+      ctx.fillText(CT.savedSub.replace('{amt}', fmtMoney(state.amount)).replace('{days}', String(done)), X, 850);
+    } else if (state.amount > 0 && done === 0) {
+      font(ctx, 600, 30); ctx.fillStyle = '#A79C86';
+      ctx.fillText(CT.savedZero, X, 814);
+    } else {
+      font(ctx, 600, 30); ctx.fillStyle = '#A79C86';
+      ctx.fillText(CT.savedNone, X, 814);
+    }
+    ctx.strokeStyle = '#E8DDC8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, 878); ctx.lineTo(R - 36, 878); ctx.stroke();
+
+    /* C — today's saving note */
+    font(ctx, 700, 21); ctx.fillStyle = '#8A958F';
+    ctx.fillText(CT.memoLabel, X, 912);
+    var memo = state.memo.trim();
+    if (memo) {
+      var qt = '\u201C' + memo + '\u201D';
+      fitOneLine(ctx, qt, 600, [30, 28, 26, 24, 22, 20], 810);
+      ctx.fillStyle = '#2A3A34';
+      ctx.fillText(qt, X, 952);
+    } else {
+      font(ctx, 600, 26); ctx.fillStyle = '#A79C86';
+      ctx.fillText(CT.memoNone, X, 952);
+    }
+
+    /* footer */
+    font(ctx, 800, 24); ctx.fillStyle = '#16241F';
+    ctx.fillText(CT.footUrl, L, 1020);
+    font(ctx, 700, 22); ctx.fillStyle = '#6B7772';
+    ctx.textAlign = 'right';
+    ctx.fillText(CT.footRight, R, 1020);
+    ctx.textAlign = 'left';
+
+    return c;
+  }
+
+  function saveImage() {
+    var run = function () {
+      var c;
+      try { c = renderShareCard(); } catch (e) { toast(CFG.tSaveFail); return; }
+      var done = doneCount();
+      var name = CFG.filePrefix + (done >= DAYS ? '-complete' : '-day' + done) + '.png';
+      var deliver = function (url, revoke) {
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        toast(CFG.tSaved);
+      };
+      if (c.toBlob) {
+        c.toBlob(function (blob) {
+          if (!blob) { deliver(c.toDataURL('image/png'), false); return; }
+          deliver(URL.createObjectURL(blob), true);
+        }, 'image/png');
+      } else {
+        deliver(c.toDataURL('image/png'), false);
+      }
+    };
+    var fontsReady = Promise.resolve();
+    try {
+      if (document.fonts && document.fonts.load) {
+        fontsReady = Promise.all([
+          document.fonts.load('900 78px "Pretendard Variable"', CFG.fontSample),
+          document.fonts.load('800 40px "Pretendard Variable"', CFG.fontSample),
+          document.fonts.load('700 24px "Pretendard Variable"', CFG.fontSample),
+          document.fonts.load('600 28px "Pretendard Variable"', CFG.fontSample)
+        ]).then(function () { return document.fonts.ready; });
+      }
+    } catch (e) { fontsReady = Promise.resolve(); }
+    fontsReady.then(run, run);
+  }
+  el.saveBtn.addEventListener('click', saveImage);
+
+  /* ── Boot ─────────────────────────────────────────────── */
+  load();
+  el.customInput.value = state.custom;
+  el.amountInput.value = state.amount > 0 ? String(state.amount) : '';
+  el.memoInput.value = state.memo;
+  render();
+
+  /* test / debug hook (harmless) */
+  window.__days7 = {
+    renderShareCard: renderShareCard,
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    storageKey: KEY,
+    showPreview: function () {
+      var old = document.getElementById('sharePreview');
+      if (old) old.remove();
+      var c = renderShareCard();
+      c.id = 'sharePreview';
+      c.style.cssText = 'display:block;width:100%;max-width:520px;height:auto;margin:12px auto 0;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.18)';
+      el.page.appendChild(c);
+      return true;
+    }
+  };
+})();
+
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8dab5b59abce4a3faa662ab0fb6bf832"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

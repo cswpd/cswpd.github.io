@@ -1288,10 +1288,10 @@ html.can-native-share .share-native { display: inline-flex; }
 .eb-cta i { font-style: normal; }
 .eb-cta-short { display: none; }
 .event-banner:hover .eb-cta { gap: 9px; }
-/* ── Web toys row (치우개 30초 웹 미니게임 · 웹 LED 전광판) ────────── */
+/* ── Web toys row (치우개 30초 웹 미니게임 · 웹 LED 전광판 · 7일 무소비 도장판) ── */
 .web-toys {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 12px;
 }
@@ -1332,6 +1332,14 @@ html.can-native-share .share-native { display: inline-flex; }
   --wt-bg: #12261f;
   --wt-shadow: rgba(42, 154, 147, 0.65);
 }
+.web-toy-7days {
+  --wt-accent: #ffb020;
+  --wt-line: rgba(255, 150, 70, 0.40);
+  --wt-line-hover: rgba(255, 176, 32, 0.74);
+  --wt-glow: rgba(255, 122, 89, 0.22);
+  --wt-bg: #2a1a0e;
+  --wt-shadow: rgba(255, 120, 60, 0.6);
+}
 .wt-icon {
   flex: none;
   width: 48px;
@@ -1350,6 +1358,12 @@ html.can-native-share .share-native { display: inline-flex; }
   border-color: rgba(34, 211, 238, 0.4);
   color: #e6fbff;
   box-shadow: 0 10px 22px -12px rgba(34, 211, 238, 0.65);
+}
+.wt-icon-7days {
+  background: linear-gradient(135deg, #ffc46b, #ff7a59);
+  border-color: rgba(255, 176, 32, 0.42);
+  color: #2a1500;
+  box-shadow: 0 10px 22px -12px rgba(255, 150, 60, 0.65);
 }
 .wt-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .wt-eyebrow {
@@ -1776,6 +1790,7 @@ html[lang="ko"] [data-lang="en"], html[lang="en"] [data-lang="ko"] { display: no
   .hero-grid { gap: 40px; }
   .about-grid { gap: 40px; }
   .doc-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 30px; }
+  .web-toys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 920px) {
